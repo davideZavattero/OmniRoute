@@ -1,0 +1,1 @@
+{"error":{"message":"Unable to determine provider for model 'auto-intelligente'. Use a provider/model prefix (e.g. openai/auto-intelligente) or ensure the model is added as a combo entry.","type":"invalid_request_error","code":"bad_request"}}

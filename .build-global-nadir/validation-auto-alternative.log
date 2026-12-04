@@ -1,0 +1,632 @@
+[bootstrap] ℹ️  The following OAuth integrations are not configured:
+[bootstrap]    • Antigravity OAuth (ANTIGRAVITY_OAUTH_CLIENT_SECRET) — set in .env or /app/data/server.env
+[bootstrap]    • Qoder OAuth (QODER_OAUTH_CLIENT_SECRET) — set in .env or /app/data/server.env
+[bootstrap]    These providers will not work until configured.
+▲ Next.js 16.4.2
+- Local:         http://localhost:20128
+- Network:       http://0.0.0.0:20128
+✓ Ready in 0ms
+✓ Running next.config took 2ms
+[DB] Driver: better-sqlite3 | file: /app/data/storage.sqlite
+[DB] Changing cache_size from 65536KB to 16384KB
+[DB] cache_size changed to 16384KB
+[DB] auto_vacuum drift detected (configured=INCREMENTAL, live=NONE); scheduling reconcile on the next vacuum-scheduler run
+[DB] SQLite database ready: /app/data/storage.sqlite (DATA_DIR=/app/data, SQLITE_FILE=/app/data/storage.sqlite)
+[STARTUP] Global fetch proxy patch initialized
+[STARTUP] Quota fetchers registered
+[REDIS] REDIS_URL is not set in production. Using in-memory rate limiting.
+[proxyLogger] Loaded 200 proxy logs from SQLite
+[Shutdown] Cleanup registered with the custom server shutdown owner.
+[STARTUP] Spend batch writer started
+[STARTUP] Guardrail registry initialized
+[STARTUP] Builtin skill handlers registered
+[STARTUP] Quota cache background refresh started
+[ProviderLimitsSync] Scheduler started — interval: 70m
+[STARTUP] Provider limits sync scheduler started
+[STARTUP] Quota session recovery scheduler started (opt-in)
+[INFO] [QuotaAutoPing] scheduler started
+[STARTUP] Quota auto-ping scheduler started (opt-in, no-op until enabled)
+[INFO] [CodexWakeups] scheduler started
+[STARTUP] Codex wakeup scheduler started (no-op until a task is created)
+[INFO] [QuotaAutoPing] codex: ping model resolved {"model":"gpt-6-astra"}
+[ModelSync] Scheduler started — interval: 6h (phase offset +45m)
+[STARTUP] Cloud/model sync background bootstrap initialized
+[BATCH] Initializing batch processor polling...
+[STARTUP] Batch processor started
+[CREDENTIALS] No external credentials file found, using defaults.
+[MODELS_DEV] Starting periodic sync every 86400s
+[STARTUP] Runtime settings hydrated: payloadRules, modelAliases, backgroundDegradation, cliCompatProviders, cacheControl, usageTracking, healthCheckLogs, thoughtSignature, modelsDevSync, corsOrigins, ccBridgeTransforms, systemTransforms, systemPrompt, authzBypass, bannedSignals, cliVersionOverrides
+[STARTUP] Global System Prompt restored from settings
+[STARTUP] Model alias seed: applied=0, skipped=5, removed=0, failed=0
+[HOT_RELOAD] Runtime config hot-reload started (poll=5000ms, fsWatch=on)
+[CredentialHealth] Starting credential health check (initial delay 30s, interval 3600s)
+[STARTUP] Credential health scheduler started
+[COMPLIANCE] Audit log table initialized
+[STARTUP] Scheduled VACUUM initialized (#4437)
+[Cleanup] Background cleanup scheduler started (every 6 hours).
+[AutoRefreshDaemon] Started — checking 0 credentials every 900s
+[PRICING_SYNC] Disabled (set PRICING_SYNC_ENABLED=true to enable)
+[INFO] [MEMORY_MANAGER] Registered backend {"id":"sqlite","displayName":"SQLite"}
+[ConnectionRecovery] Starting proactive cooldown recovery (tick every 60s)
+[OpenRouterProviderStats] Starting periodic sync every 86400s
+[STARTUP] OpenRouter provider stats sync initialized
+[ARENA_ELO_SYNC] Starting periodic sync every 86400s
+[STARTUP] Live dashboard WebSocket daemon bootstrap invoked
+[STARTUP] Arena ELO sync initialized
+[LiveWS] Seeded latest compression run from analytics: ea073ba0-5e81-4ee5-bc4c-940a422c7a98
+[INFO] [MEMORY_MANAGER] Configured backends {"primary":"sqlite","fallbacks":[]}
+[INFO] [SQLITE_BACKEND] sqlite.backend.initialized
+[INFO] [MEMORY_MANAGER] Initialized backend {"id":"sqlite"}
+[STARTUP] Embedded services bootstrap complete
+[EmbedWsProxy] Listening on 127.0.0.1:20131
+[LiveWS] Dashboard WebSocket server listening on 127.0.0.1:20132
+[STARTUP] Model catalog cache warmed
+[STARTUP] OpenRouter model catalog cache warmed
+[ProxyRefusalMemory] module loaded more than once (duplicated bundle copy)
+[REDIS] REDIS_URL is not set in production. Using in-memory rate limiting.
+[ARENA_ELO_SYNC] Failed to fetch "text" leaderboard: Arena API fetch failed for "text" [429]: <!DOCTYPE html>
+[ARENA_ELO_SYNC] Failed to fetch "code" leaderboard: Arena API fetch failed for "code" [429]: <!DOCTYPE html>
+[REDIS] REDIS_URL is not set in production. Using in-memory rate limiting.
+[MODELS_DEV] Initial sync complete: 11077 pricing entries, 11515 capabilities from 328 providers
+[OpenRouterProviderStats] Initial sync complete: 137 providers
+kill deprecated models complete.
+[CredentialHealth] Testing 104/109 connections...
+[Cleanup] Starting auto-cleanup...
+[Cleanup] Deleted 0 quota_snapshots older than 90 days
+[Cleanup] Deleted 0 call_logs older than 90 days
+[Aggregation] usage_history rollup: 0 rows for dates before 2025-11-14
+[Cleanup] Deleted 0 usage_history older than 365 days
+[Cleanup] Deleted 0 compression_analytics older than 30 days
+[Cleanup] Deleted 0 compression_engine_breakdown older than 30 days
+[Cleanup] Deleted 0 mcp_tool_audit older than 30 days
+[Cleanup] Deleted 0 config_audit_log older than 30 days
+[Cleanup] Deleted 0 a2a_task_events older than 30 days
+[Cleanup] Deleted 0 memory_entries older than 180 days
+[Cleanup] Deleted 0 domain_cost_history older than 30 days
+[Cleanup] Deleted 0 compression_cache_stats older than 30 days
+[Cleanup] Deleted 0 xp_audit_log older than 30 days
+[Cleanup] Deleted 0 compression_run_telemetry older than 30 days
+[Cleanup] Deleted 0 proxy_logs older than 90 days
+[Cleanup] Deleted 0 expired ccr_blocks
+[Cleanup] Deleted 0 conversation_turn_nodes older than 30 days
+[Cleanup] Deleted 0 orphaned agentic_conversations older than 30 days
+[Cleanup] Batch auto-cleanup disabled (BATCH_AND_FILE_AUTO_CLEANUP_ENABLED=false); skipping.
+[Cleanup] Expired-file auto-cleanup disabled (BATCH_AND_FILE_AUTO_CLEANUP_ENABLED=false); skipping.
+[Cleanup] Auto-cleanup complete: 0 deleted, 0 errors
+[Cleanup] Space reclamation after startup cleanup: auto_vacuum=NONE — 11321 free page(s) left for the scheduled VACUUM.
+[CredentialHealth] ❌ cline/02b37f07-c1c9-448c-92b8-5ca06268e306 — Local CLI runtime is not installed [236ms] (failure #1, next check in 600s)
+[HEALTHZ] GET /healthz event-loop lag 369ms (HTTP 200 is not healthy; busy != ready)
+[CredentialHealth] ❌ deepseek-web/529b3845-1f29-42f2-b185-c64193edd1d1 — userToken is invalid or expired — get a fresh one from localStorage [402ms] (failure #1, next check in 600s)
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "claude-web" (connection 44aa53a5-96fc-4765-ac21-e830911717ec). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[CredentialHealth] ❌ claude-web/44aa53a5-96fc-4765-ac21-e830911717ec — Missing API key [15ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ opencode-zen/71b36908-2db4-401d-a6a7-71d05e8f068c — Missing API key [15ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ nscale/538949b4-1d23-4647-ac4e-e5d0c50599d7 — Invalid API key [143ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ kimi-web/6d49e934-1d5c-4040-a69f-5dd326e06888 — Kimi session is invalid or expired — re-login at https://www.kimi.ai and paste a fresh access_token [650ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ reka/9f59efc4-4982-48ea-a779-66b581444a5f — Invalid API key [661ms] (failure #1, next check in 600s)
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "lmarena" (connection 2270ca25-89f6-4965-996b-684c66f97a1c). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "huggingface" (connection 4fe2d236-866d-4b37-b5a5-1704d4623517). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "kimi" (connection 5a8303c8-87eb-4f98-8f32-186ae1f95771). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "huggingchat" (connection 36f75345-a5cd-48c4-a03f-f7240f7def68). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[CredentialHealth] ❌ lmarena/2270ca25-89f6-4965-996b-684c66f97a1c — Missing API key [15ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ kimi/5a8303c8-87eb-4f98-8f32-186ae1f95771 — Missing API key [16ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ huggingface/4fe2d236-866d-4b37-b5a5-1704d4623517 — Missing API key [17ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ huggingchat/36f75345-a5cd-48c4-a03f-f7240f7def68 — Cookie required for web-cookie provider [18ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ oneminai/570fefd8-2209-4eb5-ae93-c9cdc8fa0a7d — Invalid API key [310ms] (failure #1, next check in 600s)
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "gemini-web" (connection d5c57b72-31e7-4907-9a44-4c4cfe366f7d). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[CredentialHealth] ❌ gemini-web/d5c57b72-31e7-4907-9a44-4c4cfe366f7d — Missing API key [19ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ cline/2a9d01c6-3671-430d-8095-2d848620ff68 — Local CLI runtime is not installed [20ms] (failure #1, next check in 600s)
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "gemini-web" (connection cbb11535-c515-410d-b988-fa8c89bb71ba). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[CredentialHealth] ❌ gemini-web/cbb11535-c515-410d-b988-fa8c89bb71ba — Missing API key [23ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ kimi-web/a19ebbe1-0637-423d-a9a6-896f77446299 — Kimi session is invalid or expired — re-login at https://www.kimi.ai and paste a fresh access_token [693ms] (failure #1, next check in 600s)
+[ARENA_ELO_SYNC] Sync failed: All Arena leaderboard fetches failed: Arena API fetch failed for "text" [429]: <!DOCTYPE html>; Arena API fetch failed for "code" [429]: <!DOCTYPE html> | Hugging Face fallback failed: HF datasets-server "overall" [501]; HF datasets-server "coding" [501]
+[ProxyHealth] Starting proxy health scheduler (interval: 600000ms)
+[HealthCheck] Refreshing kimi-coding/587fed8d-323c-4cf9-b2f7-fcd72477e9b0 (token expiring soon)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kimi Coding token
+[HealthCheck] ✓ kimi-coding/587fed8d-323c-4cf9-b2f7-fcd72477e9b0 refreshed
+[ConnectionRecovery] proactively restored 13 connection(s) with elapsed cooldown
+{"level":30,"time":"2026-11-14T23:54:14.480Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account d5c57b72 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.480Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 570fefd8 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.481Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 36f75345 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.481Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 2270ca25 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.482Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 5a8303c8 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.482Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 4fe2d236 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.483Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 9f59efc4 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.483Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 6d49e934 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.484Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 538949b4 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.484Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 71b36908 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.485Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 44aa53a5 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.485Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 529b3845 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.486Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 02b37f07 error cleared"}
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:f3e4562e745b576dae6b6b4... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:854a55c2d03e242ce093050... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:21a4692f5a992fb9d11cd4b... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:51fa86b8ae4890e55ca6f2b... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:7d9d7a38a79e6ba660beb24... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:33120713fcca9f1cc623249... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:7bcf455597fd9b9019c45cf... Auth tag validation likely failed.
+23:54:23.725 [AUTO] auto/subscription: no plan-included connection has verified quota headroom; returning an empty pool rather than falling back to paid capacity.
+23:54:23.970 [AUTO] auto/zai matched no connected models; returning an empty pool.
+[ModelSync] Codex profile auto-sync skipped for arcee-ai: catalog_http_503
+[ModelSync] Claude profile auto-sync skipped for arcee-ai: catalog_http_503
+[ModelSync] Codex profile auto-sync skipped for arcee-ai: catalog_http_503
+[ModelSync] Claude profile auto-sync skipped for arcee-ai: catalog_http_503
+[ModelSync] Starting model sync cycle — 58 connection(s)
+[ModelSync] main (529b3845): ✓ 14 models
+[ModelSync] main (4fe2d236): sync returned 424
+[ModelSync] main (36f75345): sync returned 424
+[ModelSync] main (538949b4): sync returned 502
+[ModelSync] main (b97e1a66): ✓ 0 models
+[ModelSync] main (c230e102): ✓ 11 models
+[ModelSync] main (8a8b5505): ✓ 2 models
+[ModelSync] main (e9260baf): ✓ 9 models
+[ModelSync] google (6424c820): ✓ 6 models
+[ModelSync] Davide Zavattero (02b37f07): ✓ 440 models
+23:54:30.204 [SYNC] 22 combo step(s) pin models missing from the ollama-cloud catalog: Chat/Medium -> ollama-cloud/minimax-m2.7, Chat/Medium -> ollama-cloud/mistral-large-3:675b, Chat/Medium -> ollama-cloud/nemotron-3-nano:30b, Chat/Medium -> ollama-cloud/deepseek-v4-flash, Chat/Medium -> ollama-cloud/deepseek-v4-flash-high, Chat/Medium -> ollama-cloud/deepseek-v4-flash-low, Chat/Medium -> ollama-cloud/deepseek-v4-flash-max, Chat/Medium -> ollama-cloud/deepseek-v4-flash-medium, Chat/Medium -> ollama-cloud/deepseek-v4-flash-none, Chat/Medium -> ollama-cloud/deepseek-v4-pro, Chat/Medium -> ollama-cloud/deepseek-v4-pro-high, Chat/Medium -> ollama-cloud/deepseek-v4-pro-low, Chat/Medium -> ollama-cloud/deepseek-v4-pro-max, Chat/Medium -> ollama-cloud/deepseek-v4-pro-medium, Chat/Medium -> ollama-cloud/deepseek-v4-pro-none, Chat/Medium -> ollama-cloud/glm-5.1, Chat/Medium -> ollama-cloud/glm-5.1-high, Chat/Medium -> ollama-cloud/glm-5.1-low, Chat/Medium -> ollama-cloud/glm-5.1-max, Chat/Medium -> ollama-cloud/glm-5.1-medium, Chat/Medium -> ollama-cloud/glm-5.1-none, Chat/Medium -> ollama-cloud/qwen3.5:397b
+[ModelSync] main (911c4210): ✓ 24 models
+23:54:30.497 [SYNC] 46 combo step(s) pin models missing from the github catalog: Chat/Medium -> github/auto, Chat/Medium -> github/auto, Chat/Medium -> github/claude-sonnet-5, Chat/Medium -> github/claude-sonnet-5-high, Chat/Medium -> github/claude-sonnet-5-max, Chat/Medium -> github/claude-sonnet-5-medium, Chat/Medium -> github/claude-sonnet-5-5, Chat/Medium -> github/claude-sonnet-5-5-high, Chat/Medium -> github/claude-sonnet-5-5-low, Chat/Medium -> github/claude-sonnet-5-5-medium, Chat/Medium -> github/claude-sonnet-5-5-xhigh, Chat/Medium -> github/gemini-3.8-flash, Chat/Medium -> github/gemini-3.8-flash-high, Chat/Medium -> github/gemini-3.8-flash-low, Chat/Medium -> github/gemini-3.8-flash-medium, Chat/Medium -> github/gpt-5.6-luna, Chat/Medium -> github/gpt-5.6-luna-high, Chat/Medium -> github/gpt-5.6-luna-low, Chat/Medium -> github/gpt-5.6-luna-max, Chat/Medium -> github/gpt-5.6-luna-medium, Chat/Medium -> github/gpt-5.6-luna-none, Chat/Medium -> github/gpt-5.6-luna-xhigh, Chat/Medium -> github/gpt-5.6-sol, Chat/Medium -> github/gpt-5.6-sol-high, Chat/Medium -> github/gpt-5.6-sol-low, Chat/Medium -> github/gpt-5.6-sol-max, Chat/Medium -> github/gpt-5.6-sol-medium, Chat/Medium -> github/gpt-5.6-sol-none, Chat/Medium -> github/gpt-5.6-sol-xhigh, Chat/Medium -> github/gpt-5.6-terra, Chat/Medium -> github/gpt-5.6-terra-high, Chat/Medium -> github/gpt-5.6-terra-low, Chat/Medium -> github/gpt-5.6-terra-max, Chat/Medium -> github/gpt-5.6-terra-medium, Chat/Medium -> github/gpt-5.6-terra-none, Chat/Medium -> github/gpt-5.6-terra-xhigh, Chat/Medium -> github/gpt-6-astra, Chat/Medium -> github/gpt-6-astra-high, Chat/Medium -> github/gpt-6-astra-low, Chat/Medium -> github/gpt-6-astra-medium, Chat/Medium -> github/gpt-6-astra-xhigh, Chat/Medium -> github/grok-4.6, Chat/Medium -> github/kimi-k3, Chat/Medium -> github/kimi-k3-high, Chat/Medium -> github/kimi-k3-low, Chat/Medium -> github/kimi-k3-max
+[ModelSync] github (61c9d98a): ✓ 2 models
+[modelMetadataRegistry] findInsensitive: 8 case-insensitive key collision(s) — keeping first-seen value, later ones discarded. Keys: "moonshotai/kimi-k3.1-pro" ("moonshotai/kimi-k3.1-pro" vs "moonshotai/Kimi-K3.1-Pro"), "moonshotai/kimi-k3" ("moonshotai/kimi-k3" vs "moonshotai/Kimi-K3"), "qwen/qwen3.5-397b-a17b" ("qwen/qwen3.5-397b-a17b" vs "Qwen/Qwen3.5-397B-A17B"), "qwen/qwen3.5-9b" ("qwen/qwen3.5-9b" vs "Qwen/Qwen3.5-9B"), "qwen/qwen3.7-max" ("qwen/qwen3.7-max" vs "Qwen/Qwen3.7-Max"), …
+[ModelSync] github (b3c2dbf7): ✓ 21 models
+23:54:30.804 [SYNC] 14 combo step(s) pin models missing from the antigravity catalog: Chat/Rapido -> antigravity/gemini-3.1-pro-low, Chat/Rapido -> antigravity/gemini-pro-agent, Chat/Rapido -> agy/gemini-3.1-pro-low, Chat/Rapido -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-pro-agent, Chat/Ultimate -> antigravity/gemini-pro-agent, Chat/Ultimate -> agy/gemini-3.1-pro-low, Chat/Ultimate -> antigravity/gemini-3.1-pro-low, Chat/Ultimate -> antigravity/gemini-4-argon-high, Chat/Ultimate -> antigravity/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-high, Chat/Medium-v4 -> antigravity/gemini-3.7-flash-medium, Chat/Medium-v4 -> antigravity/gemini-pro-agent
+[ModelSync] davidezavattero6@gmail.com (9b768585): ✓ 14 models
+[ModelSync] main (6ba55af2): ✓ 6 models
+23:54:31.297 [SYNC] 168 combo step(s) pin models missing from the zenmux catalog: Chat/Medium -> zenmux/claude-sonnet, Chat/Medium -> zenmux/claude-sonnet-high, Chat/Medium -> zenmux/claude-sonnet-low, Chat/Medium -> zenmux/claude-sonnet-medium, Chat/Medium -> zenmux/claude-sonnet-preview, Chat/Medium -> zenmux/claude-sonnet-turbo, Chat/Medium -> zenmux/claude-sonnet-v4, Chat/Medium -> zenmux/claude-sonnet-v3, Chat/Medium -> zenmux/claude-opus, Chat/Medium -> zenmux/claude-opus-high, Chat/Medium -> zenmux/claude-opus-low, Chat/Medium -> zenmux/claude-opus-medium, Chat/Medium -> zenmux/claude-opus-preview, Chat/Medium -> zenmux/claude-opus-turbo, Chat/Medium -> zenmux/claude-opus-v4, Chat/Medium -> zenmux/claude-opus-v3, Chat/Medium -> zenmux/claude-haiku, Chat/Medium -> zenmux/claude-haiku-high, Chat/Medium -> zenmux/claude-haiku-low, Chat/Medium -> zenmux/claude-haiku-medium, Chat/Medium -> zenmux/claude-haiku-preview, Chat/Medium -> zenmux/claude-haiku-turbo, Chat/Medium -> zenmux/claude-haiku-v4, Chat/Medium -> zenmux/claude-haiku-v3, Chat/Medium -> zenmux/gemini-flash, Chat/Medium -> zenmux/gemini-flash-high, Chat/Medium -> zenmux/gemini-flash-low, Chat/Medium -> zenmux/gemini-flash-medium, Chat/Medium -> zenmux/gemini-flash-preview, Chat/Medium -> zenmux/gemini-flash-turbo, Chat/Medium -> zenmux/gemini-flash-v4, Chat/Medium -> zenmux/gemini-flash-v3, Chat/Medium -> zenmux/gemini-pro, Chat/Medium -> zenmux/gemini-pro-high, Chat/Medium -> zenmux/gemini-pro-low, Chat/Medium -> zenmux/gemini-pro-medium, Chat/Medium -> zenmux/gemini-pro-preview, Chat/Medium -> zenmux/gemini-pro-turbo, Chat/Medium -> zenmux/gemini-pro-v4, Chat/Medium -> zenmux/gemini-pro-v3, Chat/Medium -> zenmux/gemini-argon, Chat/Medium -> zenmux/gemini-argon-high, Chat/Medium -> zenmux/gemini-argon-low, Chat/Medium -> zenmux/gemini-argon-medium, Chat/Medium -> zenmux/gemini-argon-preview, Chat/Medium -> zenmux/gemini-argon-turbo, Chat/Medium -> zenmux/gemini-argon-v4, Chat/Medium -> zenmux/gemini-argon-v3, Chat/Medium -> zenmux/deepseek-chat, Chat/Medium -> zenmux/deepseek-chat-high, Chat/Medium -> zenmux/deepseek-chat-low, Chat/Medium -> zenmux/deepseek-chat-medium, Chat/Medium -> zenmux/deepseek-chat-preview, Chat/Medium -> zenmux/deepseek-chat-turbo, Chat/Medium -> zenmux/deepseek-chat-v4, Chat/Medium -> zenmux/deepseek-chat-v3, Chat/Medium -> zenmux/deepseek-pro, Chat/Medium -> zenmux/deepseek-pro-high, Chat/Medium -> zenmux/deepseek-pro-low, Chat/Medium -> zenmux/deepseek-pro-medium, Chat/Medium -> zenmux/deepseek-pro-preview, Chat/Medium -> zenmux/deepseek-pro-turbo, Chat/Medium -> zenmux/deepseek-pro-v4, Chat/Medium -> zenmux/deepseek-pro-v3, Chat/Medium -> zenmux/deepseek-r1, Chat/Medium -> zenmux/deepseek-r1-high, Chat/Medium -> zenmux/deepseek-r1-low, Chat/Medium -> zenmux/deepseek-r1-medium, Chat/Medium -> zenmux/deepseek-r1-preview, Chat/Medium -> zenmux/deepseek-r1-turbo, Chat/Medium -> zenmux/deepseek-r1-v4, Chat/Medium -> zenmux/deepseek-r1-v3, Chat/Medium -> zenmux/deepseek-flash, Chat/Medium -> zenmux/deepseek-flash-high, Chat/Medium -> zenmux/deepseek-flash-low, Chat/Medium -> zenmux/deepseek-flash-medium, Chat/Medium -> zenmux/deepseek-flash-preview, Chat/Medium -> zenmux/deepseek-flash-turbo, Chat/Medium -> zenmux/deepseek-flash-v4, Chat/Medium -> zenmux/deepseek-flash-v3, Chat/Medium -> zenmux/gpt-5, Chat/Medium -> zenmux/gpt-5-high, Chat/Medium -> zenmux/gpt-5-low, Chat/Medium -> zenmux/gpt-5-medium, Chat/Medium -> zenmux/gpt-5-preview, Chat/Medium -> zenmux/gpt-5-turbo, Chat/Medium -> zenmux/gpt-5-v4, Chat/Medium -> zenmux/gpt-5-v3, Chat/Medium -> zenmux/gpt-6, Chat/Medium -> zenmux/gpt-6-high, Chat/Medium -> zenmux/gpt-6-low, Chat/Medium -> zenmux/gpt-6-medium, Chat/Medium -> zenmux/gpt-6-preview, Chat/Medium -> zenmux/gpt-6-turbo, Chat/Medium -> zenmux/gpt-6-v4, Chat/Medium -> zenmux/gpt-6-v3, Chat/Medium -> zenmux/gpt-4o, Chat/Medium -> zenmux/gpt-4o-high, Chat/Medium -> zenmux/gpt-4o-low, Chat/Medium -> zenmux/gpt-4o-medium, Chat/Medium -> zenmux/gpt-4o-preview, Chat/Medium -> zenmux/gpt-4o-turbo, Chat/Medium -> zenmux/gpt-4o-v4, Chat/Medium -> zenmux/gpt-4o-v3, Chat/Medium -> zenmux/kimi-k3, Chat/Medium -> zenmux/kimi-k3-high, Chat/Medium -> zenmux/kimi-k3-low, Chat/Medium -> zenmux/kimi-k3-medium, Chat/Medium -> zenmux/kimi-k3-preview, Chat/Medium -> zenmux/kimi-k3-turbo, Chat/Medium -> zenmux/kimi-k3-v4, Chat/Medium -> zenmux/kimi-k3-v3, Chat/Medium -> zenmux/kimi-k2.7, Chat/Medium -> zenmux/kimi-k2.7-high, Chat/Medium -> zenmux/kimi-k2.7-low, Chat/Medium -> zenmux/kimi-k2.7-medium, Chat/Medium -> zenmux/kimi-k2.7-preview, Chat/Medium -> zenmux/kimi-k2.7-turbo, Chat/Medium -> zenmux/kimi-k2.7-v4, Chat/Medium -> zenmux/kimi-k2.7-v3, Chat/Medium -> zenmux/qwen3-flash, Chat/Medium -> zenmux/qwen3-flash-high, Chat/Medium -> zenmux/qwen3-flash-low, Chat/Medium -> zenmux/qwen3-flash-medium, Chat/Medium -> zenmux/qwen3-flash-preview, Chat/Medium -> zenmux/qwen3-flash-turbo, Chat/Medium -> zenmux/qwen3-flash-v4, Chat/Medium -> zenmux/qwen3-flash-v3, Chat/Medium -> zenmux/qwen3-max, Chat/Medium -> zenmux/qwen3-max-high, Chat/Medium -> zenmux/qwen3-max-low, Chat/Medium -> zenmux/qwen3-max-medium, Chat/Medium -> zenmux/qwen3-max-preview, Chat/Medium -> zenmux/qwen3-max-turbo, Chat/Medium -> zenmux/qwen3-max-v4, Chat/Medium -> zenmux/qwen3-max-v3, Chat/Medium -> zenmux/glm-5, Chat/Medium -> zenmux/glm-5-high, Chat/Medium -> zenmux/glm-5-low, Chat/Medium -> zenmux/glm-5-medium, Chat/Medium -> zenmux/glm-5-preview, Chat/Medium -> zenmux/glm-5-turbo, Chat/Medium -> zenmux/glm-5-v4, Chat/Medium -> zenmux/glm-5-v3, Chat/Medium -> zenmux/grok-4, Chat/Medium -> zenmux/grok-4-high, Chat/Medium -> zenmux/grok-4-low, Chat/Medium -> zenmux/grok-4-medium, Chat/Medium -> zenmux/grok-4-preview, Chat/Medium -> zenmux/grok-4-turbo, Chat/Medium -> zenmux/grok-4-v4, Chat/Medium -> zenmux/grok-4-v3, Chat/Medium -> zenmux/llama-4, Chat/Medium -> zenmux/llama-4-high, Chat/Medium -> zenmux/llama-4-low, Chat/Medium -> zenmux/llama-4-medium, Chat/Medium -> zenmux/llama-4-preview, Chat/Medium -> zenmux/llama-4-turbo, Chat/Medium -> zenmux/llama-4-v4, Chat/Medium -> zenmux/llama-4-v3, Chat/Medium -> zenmux/mistral-large, Chat/Medium -> zenmux/mistral-large-high, Chat/Medium -> zenmux/mistral-large-low, Chat/Medium -> zenmux/mistral-large-medium, Chat/Medium -> zenmux/mistral-large-preview, Chat/Medium -> zenmux/mistral-large-turbo, Chat/Medium -> zenmux/mistral-large-v4, Chat/Medium -> zenmux/mistral-large-v3
+[ModelSync] main (32abd8bf): ✓ 208 models
+23:54:31.465 [SYNC] 9 combo step(s) pin models missing from the openadapter catalog: Chat/Medium -> openadapter/free/inkling, Chat/Medium -> openadapter/free/inkling-small, Chat/Medium -> openadapter/free/laguna-s-2-1, Chat/Medium -> openadapter/free/laguna-xs-2-1, Chat/Medium -> openadapter/free/lfm-2-5-2-6b, Chat/Medium -> openadapter/free/nemotron-3-super-120b-a12b, Chat/Medium -> openadapter/free/nemotron-3-5-content-safety, Chat/Medium -> openadapter/free/xing4-0-29b-a4b, Chat/Medium -> openadapter/glm-4.7
+[ModelSync] main (a3840622): ✓ 102 models
+23:54:32.458 [SYNC] 168 combo step(s) pin models missing from the kilo-gateway catalog: Chat/Medium -> kilo-gateway/claude-sonnet, Chat/Medium -> kilo-gateway/claude-sonnet-high, Chat/Medium -> kilo-gateway/claude-sonnet-low, Chat/Medium -> kilo-gateway/claude-sonnet-medium, Chat/Medium -> kilo-gateway/claude-sonnet-preview, Chat/Medium -> kilo-gateway/claude-sonnet-turbo, Chat/Medium -> kilo-gateway/claude-sonnet-v4, Chat/Medium -> kilo-gateway/claude-sonnet-v3, Chat/Medium -> kilo-gateway/claude-opus, Chat/Medium -> kilo-gateway/claude-opus-high, Chat/Medium -> kilo-gateway/claude-opus-low, Chat/Medium -> kilo-gateway/claude-opus-medium, Chat/Medium -> kilo-gateway/claude-opus-preview, Chat/Medium -> kilo-gateway/claude-opus-turbo, Chat/Medium -> kilo-gateway/claude-opus-v4, Chat/Medium -> kilo-gateway/claude-opus-v3, Chat/Medium -> kilo-gateway/claude-haiku, Chat/Medium -> kilo-gateway/claude-haiku-high, Chat/Medium -> kilo-gateway/claude-haiku-low, Chat/Medium -> kilo-gateway/claude-haiku-medium, Chat/Medium -> kilo-gateway/claude-haiku-preview, Chat/Medium -> kilo-gateway/claude-haiku-turbo, Chat/Medium -> kilo-gateway/claude-haiku-v4, Chat/Medium -> kilo-gateway/claude-haiku-v3, Chat/Medium -> kilo-gateway/gemini-flash, Chat/Medium -> kilo-gateway/gemini-flash-high, Chat/Medium -> kilo-gateway/gemini-flash-low, Chat/Medium -> kilo-gateway/gemini-flash-medium, Chat/Medium -> kilo-gateway/gemini-flash-preview, Chat/Medium -> kilo-gateway/gemini-flash-turbo, Chat/Medium -> kilo-gateway/gemini-flash-v4, Chat/Medium -> kilo-gateway/gemini-flash-v3, Chat/Medium -> kilo-gateway/gemini-pro, Chat/Medium -> kilo-gateway/gemini-pro-high, Chat/Medium -> kilo-gateway/gemini-pro-low, Chat/Medium -> kilo-gateway/gemini-pro-medium, Chat/Medium -> kilo-gateway/gemini-pro-preview, Chat/Medium -> kilo-gateway/gemini-pro-turbo, Chat/Medium -> kilo-gateway/gemini-pro-v4, Chat/Medium -> kilo-gateway/gemini-pro-v3, Chat/Medium -> kilo-gateway/gemini-argon, Chat/Medium -> kilo-gateway/gemini-argon-high, Chat/Medium -> kilo-gateway/gemini-argon-low, Chat/Medium -> kilo-gateway/gemini-argon-medium, Chat/Medium -> kilo-gateway/gemini-argon-preview, Chat/Medium -> kilo-gateway/gemini-argon-turbo, Chat/Medium -> kilo-gateway/gemini-argon-v4, Chat/Medium -> kilo-gateway/gemini-argon-v3, Chat/Medium -> kilo-gateway/deepseek-chat, Chat/Medium -> kilo-gateway/deepseek-chat-high, Chat/Medium -> kilo-gateway/deepseek-chat-low, Chat/Medium -> kilo-gateway/deepseek-chat-medium, Chat/Medium -> kilo-gateway/deepseek-chat-preview, Chat/Medium -> kilo-gateway/deepseek-chat-turbo, Chat/Medium -> kilo-gateway/deepseek-chat-v4, Chat/Medium -> kilo-gateway/deepseek-chat-v3, Chat/Medium -> kilo-gateway/deepseek-pro, Chat/Medium -> kilo-gateway/deepseek-pro-high, Chat/Medium -> kilo-gateway/deepseek-pro-low, Chat/Medium -> kilo-gateway/deepseek-pro-medium, Chat/Medium -> kilo-gateway/deepseek-pro-preview, Chat/Medium -> kilo-gateway/deepseek-pro-turbo, Chat/Medium -> kilo-gateway/deepseek-pro-v4, Chat/Medium -> kilo-gateway/deepseek-pro-v3, Chat/Medium -> kilo-gateway/deepseek-r1, Chat/Medium -> kilo-gateway/deepseek-r1-high, Chat/Medium -> kilo-gateway/deepseek-r1-low, Chat/Medium -> kilo-gateway/deepseek-r1-medium, Chat/Medium -> kilo-gateway/deepseek-r1-preview, Chat/Medium -> kilo-gateway/deepseek-r1-turbo, Chat/Medium -> kilo-gateway/deepseek-r1-v4, Chat/Medium -> kilo-gateway/deepseek-r1-v3, Chat/Medium -> kilo-gateway/deepseek-flash, Chat/Medium -> kilo-gateway/deepseek-flash-high, Chat/Medium -> kilo-gateway/deepseek-flash-low, Chat/Medium -> kilo-gateway/deepseek-flash-medium, Chat/Medium -> kilo-gateway/deepseek-flash-preview, Chat/Medium -> kilo-gateway/deepseek-flash-turbo, Chat/Medium -> kilo-gateway/deepseek-flash-v4, Chat/Medium -> kilo-gateway/deepseek-flash-v3, Chat/Medium -> kilo-gateway/gpt-5, Chat/Medium -> kilo-gateway/gpt-5-high, Chat/Medium -> kilo-gateway/gpt-5-low, Chat/Medium -> kilo-gateway/gpt-5-medium, Chat/Medium -> kilo-gateway/gpt-5-preview, Chat/Medium -> kilo-gateway/gpt-5-turbo, Chat/Medium -> kilo-gateway/gpt-5-v4, Chat/Medium -> kilo-gateway/gpt-5-v3, Chat/Medium -> kilo-gateway/gpt-6, Chat/Medium -> kilo-gateway/gpt-6-high, Chat/Medium -> kilo-gateway/gpt-6-low, Chat/Medium -> kilo-gateway/gpt-6-medium, Chat/Medium -> kilo-gateway/gpt-6-preview, Chat/Medium -> kilo-gateway/gpt-6-turbo, Chat/Medium -> kilo-gateway/gpt-6-v4, Chat/Medium -> kilo-gateway/gpt-6-v3, Chat/Medium -> kilo-gateway/gpt-4o, Chat/Medium -> kilo-gateway/gpt-4o-high, Chat/Medium -> kilo-gateway/gpt-4o-low, Chat/Medium -> kilo-gateway/gpt-4o-medium, Chat/Medium -> kilo-gateway/gpt-4o-preview, Chat/Medium -> kilo-gateway/gpt-4o-turbo, Chat/Medium -> kilo-gateway/gpt-4o-v4, Chat/Medium -> kilo-gateway/gpt-4o-v3, Chat/Medium -> kilo-gateway/kimi-k3, Chat/Medium -> kilo-gateway/kimi-k3-high, Chat/Medium -> kilo-gateway/kimi-k3-low, Chat/Medium -> kilo-gateway/kimi-k3-medium, Chat/Medium -> kilo-gateway/kimi-k3-preview, Chat/Medium -> kilo-gateway/kimi-k3-turbo, Chat/Medium -> kilo-gateway/kimi-k3-v4, Chat/Medium -> kilo-gateway/kimi-k3-v3, Chat/Medium -> kilo-gateway/kimi-k2.7, Chat/Medium -> kilo-gateway/kimi-k2.7-high, Chat/Medium -> kilo-gateway/kimi-k2.7-low, Chat/Medium -> kilo-gateway/kimi-k2.7-medium, Chat/Medium -> kilo-gateway/kimi-k2.7-preview, Chat/Medium -> kilo-gateway/kimi-k2.7-turbo, Chat/Medium -> kilo-gateway/kimi-k2.7-v4, Chat/Medium -> kilo-gateway/kimi-k2.7-v3, Chat/Medium -> kilo-gateway/qwen3-flash, Chat/Medium -> kilo-gateway/qwen3-flash-high, Chat/Medium -> kilo-gateway/qwen3-flash-low, Chat/Medium -> kilo-gateway/qwen3-flash-medium, Chat/Medium -> kilo-gateway/qwen3-flash-preview, Chat/Medium -> kilo-gateway/qwen3-flash-turbo, Chat/Medium -> kilo-gateway/qwen3-flash-v4, Chat/Medium -> kilo-gateway/qwen3-flash-v3, Chat/Medium -> kilo-gateway/qwen3-max, Chat/Medium -> kilo-gateway/qwen3-max-high, Chat/Medium -> kilo-gateway/qwen3-max-low, Chat/Medium -> kilo-gateway/qwen3-max-medium, Chat/Medium -> kilo-gateway/qwen3-max-preview, Chat/Medium -> kilo-gateway/qwen3-max-turbo, Chat/Medium -> kilo-gateway/qwen3-max-v4, Chat/Medium -> kilo-gateway/qwen3-max-v3, Chat/Medium -> kilo-gateway/glm-5, Chat/Medium -> kilo-gateway/glm-5-high, Chat/Medium -> kilo-gateway/glm-5-low, Chat/Medium -> kilo-gateway/glm-5-medium, Chat/Medium -> kilo-gateway/glm-5-preview, Chat/Medium -> kilo-gateway/glm-5-turbo, Chat/Medium -> kilo-gateway/glm-5-v4, Chat/Medium -> kilo-gateway/glm-5-v3, Chat/Medium -> kilo-gateway/grok-4, Chat/Medium -> kilo-gateway/grok-4-high, Chat/Medium -> kilo-gateway/grok-4-low, Chat/Medium -> kilo-gateway/grok-4-medium, Chat/Medium -> kilo-gateway/grok-4-preview, Chat/Medium -> kilo-gateway/grok-4-turbo, Chat/Medium -> kilo-gateway/grok-4-v4, Chat/Medium -> kilo-gateway/grok-4-v3, Chat/Medium -> kilo-gateway/llama-4, Chat/Medium -> kilo-gateway/llama-4-high, Chat/Medium -> kilo-gateway/llama-4-low, Chat/Medium -> kilo-gateway/llama-4-medium, Chat/Medium -> kilo-gateway/llama-4-preview, Chat/Medium -> kilo-gateway/llama-4-turbo, Chat/Medium -> kilo-gateway/llama-4-v4, Chat/Medium -> kilo-gateway/llama-4-v3, Chat/Medium -> kilo-gateway/mistral-large, Chat/Medium -> kilo-gateway/mistral-large-high, Chat/Medium -> kilo-gateway/mistral-large-low, Chat/Medium -> kilo-gateway/mistral-large-medium, Chat/Medium -> kilo-gateway/mistral-large-preview, Chat/Medium -> kilo-gateway/mistral-large-turbo, Chat/Medium -> kilo-gateway/mistral-large-v4, Chat/Medium -> kilo-gateway/mistral-large-v3
+[ModelSync] t3 (32de9341): ✓ 473 models
+[ModelSync] googl (e4286923): ✓ 69 models
+[ModelSync] main (89b5d668): ✓ 42 models
+[ModelSync] main (6f7c383d): ✓ 36 models
+[ModelSync] Key 1 (897f343e): ✓ 754 models
+23:54:32.834 [SYNC] 5 combo step(s) pin models missing from the moonshot catalog: Chat/Rapido -> moonshot/moonshot-v1-8k, Chat/Rapido -> moonshot/moonshot-v1-auto, Chat/Ultimate -> moonshot/moonshot-v1-128k, Chat/Ultimate -> moonshot/moonshot-v1-8k, Chat/Ultimate -> moonshot/moonshot-v1-auto
+[ModelSync] main (70d82e68): ✓ 5 models
+23:54:32.981 [SYNC] 57 combo step(s) pin models missing from the pollinations catalog: Chat/Medium -> pollinations/community/CloudCompile/dots-studio-dots-3-note-preview:free, Chat/Medium -> pollinations/community/CloudCompile/nvidia-nemotron-3-ultra-550b-a55b:free, Chat/Medium -> pollinations/community/CloudCompile/recursive-flint-v1.0:free, Chat/Medium -> pollinations/community/gggff123/Glm-5.3, Chat/Medium -> pollinations/community/gggff123/gpt-5-nano, Chat/Medium -> pollinations/community/kreggscode/jev-test-triage, Chat/Medium -> pollinations/community/MarcosFRG/deepseek-v4.1-flash, Chat/Medium -> pollinations/community/MarcosFRG/gemma-4-31b, Chat/Medium -> pollinations/community/MarcosFRG/glm-5.3, Chat/Medium -> pollinations/community/pegalink/gemini-3.5-flash-lite, Chat/Medium -> pollinations/community/pegalink/jimmy, Chat/Medium -> pollinations/community/Saauf/minimax-m3.1-flash, Chat/Medium -> pollinations/community/Saauf/nemotron-3.5-super-vl, Chat/Medium -> pollinations/community/scriptsnsenses-sys/deepseek-v4-flash-0731, Chat/Medium -> pollinations/community/scriptsnsenses-sys/deepseek-v4.1-flash, Chat/Medium -> pollinations/community/sharktide/inferenceport-ai-lightning-image-turbo, Chat/Medium -> pollinations/community/sonofstrange/gpt-6.1-sol-quest, Chat/Medium -> pollinations/community/tomdacatto/grok-imagine, Chat/Medium -> pollinations/community/vendouple/deepseek-v4-pro, Chat/Medium -> pollinations/community/vendouple/animagine, Chat/Medium -> pollinations/community/vendouple/gemini-3.8-flash, Chat/Medium -> pollinations/community/vendouple/glm-5.3-flash, Chat/Medium -> pollinations/community/vendouple/nano-banana-pro, Chat/Medium -> pollinations/community/YoannDev90/vercel-beam:free, Chat/Medium -> pollinations/community/ZapGaming/llama3.1-8b-xturbo, Chat/Medium -> pollinations/community/ZapGaming/mix-router, Chat/Medium -> pollinations/lykon/dreamshaper-8-lcm, Chat/Medium -> pollinations/qwen/qwen3.8-2.4t-a95b, Chat/Medium -> pollinations/claude, Chat/Medium -> pollinations/claude-fast, Chat/Medium -> pollinations/deepseek, Chat/Medium -> pollinations/gemini, Chat/Medium -> pollinations/gemini-fast, Chat/Medium -> pollinations/gemini-flash-lite-3.1, Chat/Medium -> pollinations/gemini-large, Chat/Medium -> pollinations/gemini-search, Chat/Medium -> pollinations/glm, Chat/Medium -> pollinations/grok, Chat/Medium -> pollinations/grok-large, Chat/Medium -> pollinations/kimi, Chat/Medium -> pollinations/minimax, Chat/Medium -> pollinations/mistral, Chat/Medium -> pollinations/mistral-large, Chat/Medium -> pollinations/nova, Chat/Medium -> pollinations/nova-fast, Chat/Medium -> pollinations/openai, Chat/Medium -> pollinations/openai-fast, Chat/Medium -> pollinations/openai-large, Chat/Medium -> pollinations/perplexity-fast, Chat/Medium -> pollinations/perplexity-reasoning, Chat/Medium -> pollinations/polly, Chat/Medium -> pollinations/qwen-coder, Chat/Medium -> pollinations/qwen-coder-large, Chat/Medium -> pollinations/qwen-large, Chat/Medium -> pollinations/qwen-safety, Chat/Medium -> pollinations/qwen-vision, Chat/Medium -> pollinations/claude-large
+[ModelSync] main (413ec226): ✓ 180 models
+[ModelSync] main-4 (dfceec11): ✓ 754 models
+[HEALTHZ] GET /healthz event-loop lag 878ms (HTTP 200 is not healthy; busy != ready)
+[ModelSync] main (a8946295): ✓ 68 models
+[ModelSync] main (cc4f1864): ✓ 4 models
+[ModelSync] main (1ecb5bee): ✓ 750 models
+23:54:33.767 [SYNC] 1 combo step(s) pin models missing from the openrouter catalog: Chat/Ultimate -> openrouter/deepseek/deepseek-r1
+[ModelSync] proloco (0498a78a): ✓ 380 models
+[ModelSync] main (4bbe88ba): ✓ 5 models
+[ModelSync] main (5cdc00be): ✓ 38 models
+[ModelSync] main (a0ac5926): ✓ 25 models
+[ModelSync] main (2357b308): ✓ 9 models
+[ModelSync] Key 2 (5170e7cb): ✓ 754 models
+[ModelSync] amazon-q (21b7a451): ✓ 1 models
+[ModelSync] kimi-coding (c29299a8): ✓ 6 models
+[ModelSync] main (ef6f6ac7): sync returned 400
+[ModelSync] main-2 (b8baa94a): ✓ 151 models
+[ModelSync] github (105211b1): ✓ 6 models
+Error fetching models from provider { provider: 'blackbox', errorText: '' }
+[ModelSync] main (47dc4c1a): sync returned 502
+[ModelSync] kimi-coding (587fed8d): ✓ 6 models
+23:54:35.636 [SYNC] 6 combo step(s) pin models missing from the agy catalog: Chat/Rapido -> agy/gemini-3.1-pro-low, Chat/Rapido -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-3.1-pro-low, Chat/Ultimate -> agy/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-high
+[ModelSync] davidezavattero6@gmail.com (b90e28a4): ✓ 14 models
+[ModelSync] github (347a2b4c): sync returned 502
+23:54:36.524 [SYNC] 1 combo step(s) pin models missing from the openrouter catalog: Chat/Ultimate -> openrouter/deepseek/deepseek-r1
+[ModelSync] github (b4fc5ed3): ✓ 380 models
+23:54:36.707 [SYNC] 14 combo step(s) pin models missing from the antigravity catalog: Chat/Rapido -> antigravity/gemini-3.1-pro-low, Chat/Rapido -> antigravity/gemini-pro-agent, Chat/Rapido -> agy/gemini-3.1-pro-low, Chat/Rapido -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-pro-agent, Chat/Ultimate -> antigravity/gemini-pro-agent, Chat/Ultimate -> agy/gemini-3.1-pro-low, Chat/Ultimate -> antigravity/gemini-3.1-pro-low, Chat/Ultimate -> antigravity/gemini-4-argon-high, Chat/Ultimate -> antigravity/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-high, Chat/Medium-v4 -> antigravity/gemini-3.7-flash-medium, Chat/Medium-v4 -> antigravity/gemini-pro-agent
+[ModelSync] davide@prolocoprali.it (52207893): ✓ 10 models
+[ModelSync] main (f4a7a47f): ✓ 37 models
+[ModelSync] main (1464c513): ✓ 21 models
+[ModelSync] main-2 (56f5f3ca): ✓ 2 models
+[ModelSync] amazon-q (4d98df50): ✓ 1 models
+[ModelSync] Davide Zavattero (2a9d01c6): ✓ 440 models
+[ModelSync] amazon-q (d7bf0b3c): ✓ 1 models
+[ModelSync] amazon-q (71f997d6): ✓ 1 models
+23:54:37.581 [SYNC] 6 combo step(s) pin models missing from the agy catalog: Chat/Rapido -> agy/gemini-3.1-pro-low, Chat/Rapido -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-3.1-pro-low, Chat/Ultimate -> agy/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-high
+[ModelSync] davide@prolocoprali.it (c4430370): ✓ 10 models
+[ModelSync] amazon-q (63436c0f): ✓ 1 models
+[ModelSync] amazon-q (d96ff985): ✓ 1 models
+23:54:38.353 [SYNC] 168 combo step(s) pin models missing from the kilo-gateway catalog: Chat/Medium -> kilo-gateway/claude-sonnet, Chat/Medium -> kilo-gateway/claude-sonnet-high, Chat/Medium -> kilo-gateway/claude-sonnet-low, Chat/Medium -> kilo-gateway/claude-sonnet-medium, Chat/Medium -> kilo-gateway/claude-sonnet-preview, Chat/Medium -> kilo-gateway/claude-sonnet-turbo, Chat/Medium -> kilo-gateway/claude-sonnet-v4, Chat/Medium -> kilo-gateway/claude-sonnet-v3, Chat/Medium -> kilo-gateway/claude-opus, Chat/Medium -> kilo-gateway/claude-opus-high, Chat/Medium -> kilo-gateway/claude-opus-low, Chat/Medium -> kilo-gateway/claude-opus-medium, Chat/Medium -> kilo-gateway/claude-opus-preview, Chat/Medium -> kilo-gateway/claude-opus-turbo, Chat/Medium -> kilo-gateway/claude-opus-v4, Chat/Medium -> kilo-gateway/claude-opus-v3, Chat/Medium -> kilo-gateway/claude-haiku, Chat/Medium -> kilo-gateway/claude-haiku-high, Chat/Medium -> kilo-gateway/claude-haiku-low, Chat/Medium -> kilo-gateway/claude-haiku-medium, Chat/Medium -> kilo-gateway/claude-haiku-preview, Chat/Medium -> kilo-gateway/claude-haiku-turbo, Chat/Medium -> kilo-gateway/claude-haiku-v4, Chat/Medium -> kilo-gateway/claude-haiku-v3, Chat/Medium -> kilo-gateway/gemini-flash, Chat/Medium -> kilo-gateway/gemini-flash-high, Chat/Medium -> kilo-gateway/gemini-flash-low, Chat/Medium -> kilo-gateway/gemini-flash-medium, Chat/Medium -> kilo-gateway/gemini-flash-preview, Chat/Medium -> kilo-gateway/gemini-flash-turbo, Chat/Medium -> kilo-gateway/gemini-flash-v4, Chat/Medium -> kilo-gateway/gemini-flash-v3, Chat/Medium -> kilo-gateway/gemini-pro, Chat/Medium -> kilo-gateway/gemini-pro-high, Chat/Medium -> kilo-gateway/gemini-pro-low, Chat/Medium -> kilo-gateway/gemini-pro-medium, Chat/Medium -> kilo-gateway/gemini-pro-preview, Chat/Medium -> kilo-gateway/gemini-pro-turbo, Chat/Medium -> kilo-gateway/gemini-pro-v4, Chat/Medium -> kilo-gateway/gemini-pro-v3, Chat/Medium -> kilo-gateway/gemini-argon, Chat/Medium -> kilo-gateway/gemini-argon-high, Chat/Medium -> kilo-gateway/gemini-argon-low, Chat/Medium -> kilo-gateway/gemini-argon-medium, Chat/Medium -> kilo-gateway/gemini-argon-preview, Chat/Medium -> kilo-gateway/gemini-argon-turbo, Chat/Medium -> kilo-gateway/gemini-argon-v4, Chat/Medium -> kilo-gateway/gemini-argon-v3, Chat/Medium -> kilo-gateway/deepseek-chat, Chat/Medium -> kilo-gateway/deepseek-chat-high, Chat/Medium -> kilo-gateway/deepseek-chat-low, Chat/Medium -> kilo-gateway/deepseek-chat-medium, Chat/Medium -> kilo-gateway/deepseek-chat-preview, Chat/Medium -> kilo-gateway/deepseek-chat-turbo, Chat/Medium -> kilo-gateway/deepseek-chat-v4, Chat/Medium -> kilo-gateway/deepseek-chat-v3, Chat/Medium -> kilo-gateway/deepseek-pro, Chat/Medium -> kilo-gateway/deepseek-pro-high, Chat/Medium -> kilo-gateway/deepseek-pro-low, Chat/Medium -> kilo-gateway/deepseek-pro-medium, Chat/Medium -> kilo-gateway/deepseek-pro-preview, Chat/Medium -> kilo-gateway/deepseek-pro-turbo, Chat/Medium -> kilo-gateway/deepseek-pro-v4, Chat/Medium -> kilo-gateway/deepseek-pro-v3, Chat/Medium -> kilo-gateway/deepseek-r1, Chat/Medium -> kilo-gateway/deepseek-r1-high, Chat/Medium -> kilo-gateway/deepseek-r1-low, Chat/Medium -> kilo-gateway/deepseek-r1-medium, Chat/Medium -> kilo-gateway/deepseek-r1-preview, Chat/Medium -> kilo-gateway/deepseek-r1-turbo, Chat/Medium -> kilo-gateway/deepseek-r1-v4, Chat/Medium -> kilo-gateway/deepseek-r1-v3, Chat/Medium -> kilo-gateway/deepseek-flash, Chat/Medium -> kilo-gateway/deepseek-flash-high, Chat/Medium -> kilo-gateway/deepseek-flash-low, Chat/Medium -> kilo-gateway/deepseek-flash-medium, Chat/Medium -> kilo-gateway/deepseek-flash-preview, Chat/Medium -> kilo-gateway/deepseek-flash-turbo, Chat/Medium -> kilo-gateway/deepseek-flash-v4, Chat/Medium -> kilo-gateway/deepseek-flash-v3, Chat/Medium -> kilo-gateway/gpt-5, Chat/Medium -> kilo-gateway/gpt-5-high, Chat/Medium -> kilo-gateway/gpt-5-low, Chat/Medium -> kilo-gateway/gpt-5-medium, Chat/Medium -> kilo-gateway/gpt-5-preview, Chat/Medium -> kilo-gateway/gpt-5-turbo, Chat/Medium -> kilo-gateway/gpt-5-v4, Chat/Medium -> kilo-gateway/gpt-5-v3, Chat/Medium -> kilo-gateway/gpt-6, Chat/Medium -> kilo-gateway/gpt-6-high, Chat/Medium -> kilo-gateway/gpt-6-low, Chat/Medium -> kilo-gateway/gpt-6-medium, Chat/Medium -> kilo-gateway/gpt-6-preview, Chat/Medium -> kilo-gateway/gpt-6-turbo, Chat/Medium -> kilo-gateway/gpt-6-v4, Chat/Medium -> kilo-gateway/gpt-6-v3, Chat/Medium -> kilo-gateway/gpt-4o, Chat/Medium -> kilo-gateway/gpt-4o-high, Chat/Medium -> kilo-gateway/gpt-4o-low, Chat/Medium -> kilo-gateway/gpt-4o-medium, Chat/Medium -> kilo-gateway/gpt-4o-preview, Chat/Medium -> kilo-gateway/gpt-4o-turbo, Chat/Medium -> kilo-gateway/gpt-4o-v4, Chat/Medium -> kilo-gateway/gpt-4o-v3, Chat/Medium -> kilo-gateway/kimi-k3, Chat/Medium -> kilo-gateway/kimi-k3-high, Chat/Medium -> kilo-gateway/kimi-k3-low, Chat/Medium -> kilo-gateway/kimi-k3-medium, Chat/Medium -> kilo-gateway/kimi-k3-preview, Chat/Medium -> kilo-gateway/kimi-k3-turbo, Chat/Medium -> kilo-gateway/kimi-k3-v4, Chat/Medium -> kilo-gateway/kimi-k3-v3, Chat/Medium -> kilo-gateway/kimi-k2.7, Chat/Medium -> kilo-gateway/kimi-k2.7-high, Chat/Medium -> kilo-gateway/kimi-k2.7-low, Chat/Medium -> kilo-gateway/kimi-k2.7-medium, Chat/Medium -> kilo-gateway/kimi-k2.7-preview, Chat/Medium -> kilo-gateway/kimi-k2.7-turbo, Chat/Medium -> kilo-gateway/kimi-k2.7-v4, Chat/Medium -> kilo-gateway/kimi-k2.7-v3, Chat/Medium -> kilo-gateway/qwen3-flash, Chat/Medium -> kilo-gateway/qwen3-flash-high, Chat/Medium -> kilo-gateway/qwen3-flash-low, Chat/Medium -> kilo-gateway/qwen3-flash-medium, Chat/Medium -> kilo-gateway/qwen3-flash-preview, Chat/Medium -> kilo-gateway/qwen3-flash-turbo, Chat/Medium -> kilo-gateway/qwen3-flash-v4, Chat/Medium -> kilo-gateway/qwen3-flash-v3, Chat/Medium -> kilo-gateway/qwen3-max, Chat/Medium -> kilo-gateway/qwen3-max-high, Chat/Medium -> kilo-gateway/qwen3-max-low, Chat/Medium -> kilo-gateway/qwen3-max-medium, Chat/Medium -> kilo-gateway/qwen3-max-preview, Chat/Medium -> kilo-gateway/qwen3-max-turbo, Chat/Medium -> kilo-gateway/qwen3-max-v4, Chat/Medium -> kilo-gateway/qwen3-max-v3, Chat/Medium -> kilo-gateway/glm-5, Chat/Medium -> kilo-gateway/glm-5-high, Chat/Medium -> kilo-gateway/glm-5-low, Chat/Medium -> kilo-gateway/glm-5-medium, Chat/Medium -> kilo-gateway/glm-5-preview, Chat/Medium -> kilo-gateway/glm-5-turbo, Chat/Medium -> kilo-gateway/glm-5-v4, Chat/Medium -> kilo-gateway/glm-5-v3, Chat/Medium -> kilo-gateway/grok-4, Chat/Medium -> kilo-gateway/grok-4-high, Chat/Medium -> kilo-gateway/grok-4-low, Chat/Medium -> kilo-gateway/grok-4-medium, Chat/Medium -> kilo-gateway/grok-4-preview, Chat/Medium -> kilo-gateway/grok-4-turbo, Chat/Medium -> kilo-gateway/grok-4-v4, Chat/Medium -> kilo-gateway/grok-4-v3, Chat/Medium -> kilo-gateway/llama-4, Chat/Medium -> kilo-gateway/llama-4-high, Chat/Medium -> kilo-gateway/llama-4-low, Chat/Medium -> kilo-gateway/llama-4-medium, Chat/Medium -> kilo-gateway/llama-4-preview, Chat/Medium -> kilo-gateway/llama-4-turbo, Chat/Medium -> kilo-gateway/llama-4-v4, Chat/Medium -> kilo-gateway/llama-4-v3, Chat/Medium -> kilo-gateway/mistral-large, Chat/Medium -> kilo-gateway/mistral-large-high, Chat/Medium -> kilo-gateway/mistral-large-low, Chat/Medium -> kilo-gateway/mistral-large-medium, Chat/Medium -> kilo-gateway/mistral-large-preview, Chat/Medium -> kilo-gateway/mistral-large-turbo, Chat/Medium -> kilo-gateway/mistral-large-v4, Chat/Medium -> kilo-gateway/mistral-large-v3
+[ModelSync] main-2 (d0037447): ✓ 473 models
+[ModelSync] main (5750691f): ✓ 151 models
+23:54:38.568 [SYNC] 1 combo step(s) pin models missing from the openrouter catalog: Chat/Ultimate -> openrouter/deepseek/deepseek-r1
+[ModelSync] main (1b466577): ✓ 380 models
+[ModelSync] Cycle complete: 52/58 synced in 9345ms
+{"level":40,"time":"2026-11-14T23:54:57.746Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":1,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 1 entry"}
+[HealthCheck] cline/Davide Zavattero has no refresh token; marking expired (needs re-auth)
+[HEALTHZ] GET /healthz event-loop lag 715ms (HTTP 200 is not healthy; busy != ready)
+[modelMetadataRegistry] findInsensitive: 8 case-insensitive key collision(s) — keeping first-seen value, later ones discarded. Keys: "moonshotai/kimi-k3.1-pro" ("moonshotai/kimi-k3.1-pro" vs "moonshotai/Kimi-K3.1-Pro"), "moonshotai/kimi-k3" ("moonshotai/kimi-k3" vs "moonshotai/Kimi-K3"), "qwen/qwen3.5-397b-a17b" ("qwen/qwen3.5-397b-a17b" vs "Qwen/Qwen3.5-397B-A17B"), "qwen/qwen3.5-9b" ("qwen/qwen3.5-9b" vs "Qwen/Qwen3.5-9B"), "qwen/qwen3.7-max" ("qwen/qwen3.7-max" vs "Qwen/Qwen3.7-Max"), …
+[ConnectionRecovery] proactively restored 3 connection(s) with elapsed cooldown
+{"level":30,"time":"2026-11-14T23:55:14.522Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 2a9d01c6 error cleared"}
+{"level":30,"time":"2026-11-14T23:55:14.523Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account a19ebbe1 error cleared"}
+{"level":30,"time":"2026-11-14T23:55:14.523Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account cbb11535 error cleared"}
+[LocalHealthCheck] Starting local provider health check (initial delay 15s)
+[HealthCheck] Refreshing kimi-coding/c29299a8-7b9d-4804-9a1c-4d64fd315821 (token expiring soon)
+[HealthCheck] cline/Davide Zavattero has no refresh token; marking expired (needs re-auth)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kimi Coding token
+[HealthCheck] ✓ kimi-coding/c29299a8-7b9d-4804-9a1c-4d64fd315821 refreshed
+[proxyLogger] Loaded 200 proxy logs from SQLite
+[SSE] Translators initialized
+[INFO] [PLUGIN_SCANNER] scanner.dir_resolved {"dir":"/home/node/.omniroute/plugins","source":"home"}
+[INFO] [PLUGIN_MANAGER] manager.loadAll {"count":0}
+[bottleneck-patch] Applied doExpire fix for Bottleneck v2.19.5
+[bottleneck-patch] Applied _startHeartbeat fix for Bottleneck v2.19.5
+🛡️ [RATE-LIMIT] Loaded 3 explicit + 85 auto-enabled protection(s)
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-14T23:56:32.368Z","service":"omniroute","module":"sse","tag":"HTTP","method":"POST","path":"/v1/chat/completions | openrouter/openrouter/auto | 1 msgs","msg":"📥 POST /v1/chat/completions | openrouter/openrouter/auto | 1 msgs"}
+{"level":40,"time":"2026-11-14T23:56:32.375Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":4355,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 4355 entries"}
+{"level":30,"time":"2026-11-14T23:56:32.397Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: openrouter, Model: openrouter/auto"}
+{"level":30,"time":"2026-11-14T23:56:32.417Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-14T23:56:32.418Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using openrouter account: ***..."}
+[RATE-LIMIT] cid=d5c1f0fb-368c-4cb5-868b-de3e65cbc5c0 provider=openrouter remainingForQueue=30000ms
+[HEALTHZ] GET /healthz event-loop lag 522ms (HTTP 200 is not healthy; busy != ready)
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448"}
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448"}
+[SpendWriter] Flushed 1 cost entry across 1 key(s)
+[DB] WAL passive checkpoint (logFrames=507 checkpointedFrames=507 walMb=4)
+[HealthCheck] Refreshing antigravity/dav*************@******com (token expiring soon)
+[HealthCheck] Refreshing antigravity/dav***@************.it (token expiring soon)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Google token
+[HealthCheck] ✓ antigravity/dav*************@******com refreshed
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Google token
+[HealthCheck] ✓ antigravity/dav***@************.it refreshed
+{"level":40,"time":"2026-11-14T23:58:59.995Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":1,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 1 entry"}
+[DB] WAL passive checkpoint (logFrames=148 checkpointedFrames=148 walMb=4)
+{"level":30,"time":"2026-11-15T00:03:02.737Z","service":"omniroute","module":"sse","tag":"HTTP","method":"POST","path":"/v1/chat/completions | auto | 1 msgs","msg":"📥 POST /v1/chat/completions | auto | 1 msgs"}
+{"level":30,"time":"2026-11-15T00:03:02.822Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Zero-config routing variant: default (model=auto)"}
+[HEALTHZ] event loop stalled 7.5s (rss=909041664, heapUsed=325561232, inflight=0)
+{"level":30,"time":"2026-11-15T00:03:07.166Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Virtual auto-combo created: auto (65 candidates)"}
+{"level":30,"time":"2026-11-15T00:03:07.168Z","service":"omniroute","module":"sse","tag":"CHAT","msg":"Combo \"auto\" [auto] with 4363 models"}
+{"level":40,"time":"2026-11-15T00:03:07.174Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":1,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 1 entry"}
+{"level":30,"time":"2026-11-15T00:03:07.379Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"auto with nested resolution: 4363 total targets"}
+{"level":30,"time":"2026-11-15T00:03:09.622Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Complexity-aware routing: level=trivial score=1 minTier=free tools=false"}
+[HealthCheck] Refreshing amazon-q/71f997d6-d3cc-4461-b919-22a003091b66 (token expiring soon)
+[HEALTHZ] GET /healthz event-loop lag 8326ms (HTTP 200 is not healthy; busy != ready)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kiro social token
+[HealthCheck] ✓ amazon-q/71f997d6-d3cc-4461-b919-22a003091b66 refreshed
+[combo] bootstrap latency dominant (7570/7598, pool-median: 7570, constant: 0) — scoring runs on guesses
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-15T00:03:15.325Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Auto selection: kilo-gateway/cohere/north-mini-code:free | intent=medium task=default | strategy=score | ScoreStrategy: score=0.867"}
+{"level":30,"time":"2026-11-15T00:03:17.396Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Context-aware fallback: kept 11922/11924 targets for request requirements"}
+{"level":30,"time":"2026-11-15T00:03:17.411Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:03:17.413Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 1/11922: kilo-gateway/cohere/north-mini-code:free"}
+{"level":30,"time":"2026-11-15T00:03:17.420Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: kilo-gateway, Model: cohere/north-mini-code:free"}
+{"level":30,"time":"2026-11-15T00:03:17.422Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:03:17.440Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:03:17.440Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+❌ kilo-gateway [401]: Your authentication token is invalid. Please sign in again.
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","reason":"no_enabled_skills"}
+{"level":40,"time":"2026-11-15T00:03:17.617Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on https://api.kilo.ai/api/gateway/chat/completions - API key may be invalid"}
+{"level":40,"time":"2026-11-15T00:03:17.623Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on connection 32de9341 - key marked as failed (failure #1)"}
+{"level":30,"time":"2026-11-15T00:03:17.697Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Provider kilo-gateway connection 32de9341-dcd5-4e67-98a9-f51beb07327d auth failure (401) — marking for skip on remaining targets (#8133)"}
+{"level":40,"time":"2026-11-15T00:03:17.698Z","service":"omniroute","module":"sse","tag":"COMBO","status":401,"errorBody":"[401]: Your authentication token is invalid. Please sign in again.","msg":"Model kilo-gateway/cohere/north-mini-code:free failed, trying next"}
+{"level":30,"time":"2026-11-15T00:03:17.705Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:03:17.705Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 2/11922: kilo-gateway/cohere/north-mini-code:free"}
+{"level":30,"time":"2026-11-15T00:03:17.710Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: kilo-gateway, Model: cohere/north-mini-code:free"}
+{"level":30,"time":"2026-11-15T00:03:17.711Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:03:17.716Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:03:17.717Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448"}
+[INFO] [GAMIFICATION] events.bonus_awarded {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","action":"streak_bonus","amount":4,"streak":2}
+{"level":30,"time":"2026-11-15T00:03:19.908Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Model kilo-gateway/cohere/north-mini-code:free succeeded (2508ms, 1 fallbacks)"}
+{"level":30,"time":"2026-11-15T00:03:19.921Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"combo trace combo-50663ef9-67f0-412e-9758-8569cf5383cf terminal={\"status\":200,\"errorClass\":null} decisions=11922"}
+[HEALTHZ] GET /healthz event-loop lag 3305ms (HTTP 200 is not healthy; busy != ready)
+{"level":30,"time":"2026-11-15T00:04:01.340Z","service":"omniroute","module":"sse","tag":"HTTP","method":"POST","path":"/v1/chat/completions | auto | 1 msgs","msg":"📥 POST /v1/chat/completions | auto | 1 msgs"}
+{"level":30,"time":"2026-11-15T00:04:01.401Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Zero-config routing variant: default (model=auto)"}
+[HEALTHZ] event loop stalled 6.7s (rss=910348288, heapUsed=373927248, inflight=0)
+{"level":30,"time":"2026-11-15T00:04:05.287Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Virtual auto-combo created: auto (65 candidates)"}
+{"level":30,"time":"2026-11-15T00:04:05.289Z","service":"omniroute","module":"sse","tag":"CHAT","msg":"Combo \"auto\" [auto] with 4363 models"}
+{"level":30,"time":"2026-11-15T00:04:05.465Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"auto with nested resolution: 4363 total targets"}
+{"level":30,"time":"2026-11-15T00:04:07.258Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Complexity-aware routing: level=trivial score=1 minTier=free tools=false"}
+{"level":40,"time":"2026-11-15T00:04:07.270Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":85480,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 85480 entries"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-15T00:04:10.554Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Auto selection: kilo-gateway/nvidia/nemotron-3-ultra-550b-a55b:free | intent=code task=coding | strategy=score | ScoreStrategy: score=0.872"}
+{"level":30,"time":"2026-11-15T00:04:12.909Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Context-aware fallback: kept 11452/11454 targets for request requirements"}
+{"level":30,"time":"2026-11-15T00:04:12.919Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:209ba... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:04:12.919Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 1/11452: kilo-gateway/nvidia/nemotron-3-ultra-550b-a55b:free"}
+{"level":30,"time":"2026-11-15T00:04:12.924Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: kilo-gateway, Model: nvidia/nemotron-3-ultra-550b-a55b:free"}
+{"level":30,"time":"2026-11-15T00:04:12.925Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:04:12.932Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:04:12.932Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 1000000 (source=target)"}
+[HEALTHZ] GET /healthz event-loop lag 7420ms (HTTP 200 is not healthy; busy != ready)
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448"}
+{"level":30,"time":"2026-11-15T00:04:14.384Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Model kilo-gateway/nvidia/nemotron-3-ultra-550b-a55b:free succeeded (1473ms, 0 fallbacks)"}
+{"level":30,"time":"2026-11-15T00:04:14.395Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"combo trace combo-e080ed78-602c-45b4-b500-b5eee5084780 terminal={\"status\":200,\"errorClass\":null} decisions=11452"}
+{"level":30,"time":"2026-11-15T00:04:32.810Z","service":"omniroute","module":"sse","tag":"HTTP","method":"POST","path":"/v1/chat/completions | auto | 1 msgs","msg":"📥 POST /v1/chat/completions | auto | 1 msgs"}
+{"level":30,"time":"2026-11-15T00:04:32.871Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Zero-config routing variant: default (model=auto)"}
+[HEALTHZ] event loop stalled 7.2s (rss=925589504, heapUsed=350536480, inflight=0)
+{"level":30,"time":"2026-11-15T00:04:37.167Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Virtual auto-combo created: auto (65 candidates)"}
+{"level":30,"time":"2026-11-15T00:04:37.169Z","service":"omniroute","module":"sse","tag":"CHAT","msg":"Combo \"auto\" [auto] with 4363 models"}
+{"level":30,"time":"2026-11-15T00:04:37.346Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"auto with nested resolution: 4363 total targets"}
+{"level":30,"time":"2026-11-15T00:04:39.209Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Complexity-aware routing: level=trivial score=1 minTier=free tools=false"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-15T00:04:43.123Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Auto selection: kilo-gateway/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | intent=medium task=default | strategy=score | ScoreStrategy: score=0.867"}
+{"level":30,"time":"2026-11-15T00:04:45.097Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Context-aware fallback: kept 11452/11454 targets for request requirements"}
+{"level":30,"time":"2026-11-15T00:04:45.106Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:432d6... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:04:45.106Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 1/11452: kilo-gateway/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"}
+{"level":30,"time":"2026-11-15T00:04:45.112Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: kilo-gateway, Model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"}
+{"level":30,"time":"2026-11-15T00:04:45.113Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:04:45.119Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:04:45.120Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+[HEALTHZ] GET /healthz event-loop lag 7910ms (HTTP 200 is not healthy; busy != ready)
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448"}
+{"level":30,"time":"2026-11-15T00:04:45.822Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Model kilo-gateway/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free succeeded (723ms, 0 fallbacks)"}
+{"level":30,"time":"2026-11-15T00:04:45.837Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"combo trace combo-ff8a6061-0f0a-492a-baea-066012e04070 terminal={\"status\":200,\"errorClass\":null} decisions=11452"}
+[HealthCheck] Refreshing kimi-coding/587fed8d-323c-4cf9-b2f7-fcd72477e9b0 (token expiring soon)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kimi Coding token
+[HealthCheck] ✓ kimi-coding/587fed8d-323c-4cf9-b2f7-fcd72477e9b0 refreshed
+[RATE-LIMIT] Evicting idle limiter: deepinfra:b8baa94a-a857-4840-a126-3e1509d69b47 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: amazon-q:21b7a451-2744-48cd-aea6-f0b54808084a (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: api-airforce:5170e7cb-9e1d-4627-868b-4165292b5fa0 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: minimax:2357b308-8f42-4655-89d6-972ad1be9483 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: hcnsec:a0ac5926-8d27-46b3-b658-a05f1991cfcb (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: modelscope:5cdc00be-3622-483f-8be6-cf804e4111c6 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: hyperbolic:4bbe88ba-145b-429c-8e0f-e759042391f1 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: openrouter:0498a78a-9ed4-47f8-916e-da5d7cfb70af (inactive for 608s)
+[RATE-LIMIT] Evicting idle limiter: requesty:1ecb5bee-9755-443d-a9f3-7e4f748e7d3a (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: openai-compatible-chat-681d2f74-27e9-4a72-bdee-e8a1a1c35cfd:cc4f1864-9dd3-402a-b4ca-25c59791e170 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: llm7:a8946295-abbd-4f48-9bc9-2e5eef3aab7b (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: api-airforce:dfceec11-2d35-4965-9004-5dcd543113c7 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: moonshot:70d82e68-0409-4767-b8d7-162b64f8a608 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: api-airforce:897f343e-9f0f-42b6-ad83-b92e76b960b6 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: mistral:6f7c383d-97a3-4fbb-858b-f8b4b41496dd (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: gemini:89b5d668-c349-432b-aea6-c2661c01ebc6 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: bai:e4286923-f0f1-4fd8-9532-df7166251e25 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: openadapter:a3840622-47c2-449c-8559-eda716811c1a (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: zenmux:32abd8bf-5cc6-4762-bb5c-84868c751ddc (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: kimi-coding-apikey:6ba55af2-eff2-4ecc-9b3f-a3eed577c384 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: baseten:b3c2dbf7-af36-4ad4-a17e-1ccdb2bacf6e (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: ollama-cloud:911c4210-2fd8-4846-8b82-262f7121af6d (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: arcee-ai:6424c820-da19-49e8-a07b-154c8d1934b4 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: deepseek-web:529b3845-1f29-42f2-b185-c64193edd1d1 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: claude-web:44aa53a5-96fc-4765-ac21-e830911717ec (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: opencode-zen:71b36908-2db4-401d-a6a7-71d05e8f068c (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: nscale:538949b4-1d23-4647-ac4e-e5d0c50599d7 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: reka:9f59efc4-4982-48ea-a779-66b581444a5f (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: kimi-web:6d49e934-1d5c-4040-a69f-5dd326e06888 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: kimi:5a8303c8-87eb-4f98-8f32-186ae1f95771 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: huggingface:4fe2d236-866d-4b37-b5a5-1704d4623517 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: lmarena:2270ca25-89f6-4965-996b-684c66f97a1c (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: huggingchat:36f75345-a5cd-48c4-a03f-f7240f7def68 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: oneminai:570fefd8-2209-4eb5-ae93-c9cdc8fa0a7d (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: gemini-web:d5c57b72-31e7-4907-9a44-4c4cfe366f7d (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: openvecta:32c71280-1700-4799-84ed-50ad1f2a757f (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: freemodel-dev:005d088a-7b25-48e2-aed8-9b0fb93ce613 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: cheaperinference:ab8f2922-fa59-4ea7-84b8-011edc605e9e (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: byteplus:5d6484a0-5e72-4703-a282-ff5365b94cad (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: novita:6edb47f8-6755-4421-9a28-e0785f475306 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: stability-ai:3da013ff-6232-433d-8f0a-9f87d87eaf55 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: groq:be8ce4b5-f019-4249-a86c-84f3dc873f2a (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: inworld:0fef7623-7d95-488b-9c1a-5b1867e995df (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: zenmux-free:eafdf553-df0d-46ba-a3c7-2d804022902e (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: fireworks:5453b042-fd7c-4697-8911-a071dbcb297f (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: zai-web:b97e1a66-e821-470c-a6bb-e90527b3b9bc (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: cohere:c1f08be1-822f-42f9-a8fc-41393d0916b7 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: voyage-ai:c230e102-b167-4374-98c1-65d1c157af63 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: assemblyai:35258cb7-8596-461d-b1fc-af7ccc4db8c2 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: deepseek:7d041c09-6d2d-4963-b3aa-f5d003945036 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: longcat:b7207f93-7ffc-459a-af4b-5bd6d7b4b4fc (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: nlpcloud:2c86de56-bd83-499f-bef8-52a8645a4cb0 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: bytez:9f42d5e4-fa6f-4165-b5af-9ddbf3b68f9b (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: jina-ai:e9260baf-0c83-465c-baeb-4c02db175025 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: friendliai:51ac7203-3134-41cf-95b7-efecbe89b56a (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: runwayml:efac31c7-22a9-42e3-b949-2b91897d14f1 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: cloudflare-ai:a25defbc-6425-47ac-a019-3287b34fceaa (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: morph:9e6371c5-be88-443b-b253-cdf968027cfc (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: copilot-m365-web:c7a0f5cd-061f-43f6-89cf-7b4bda3b7500 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: aion:0ee5a920-e41e-4a68-be20-7c4f79d66d5a (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: cerebras:563528ad-099d-4b62-b226-325b6ca2f8e6 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: jina-reader:46b8801e-5c6e-4c4d-b3ed-f5b5b97d8a40 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: cartesia:8fa6d696-39f4-414e-9796-287cb6fe25fc (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: blackbox:47dc4c1a-15d4-4d14-9b39-a0674fc6d4c6 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: exa-search:9d1a5d52-b67a-4252-8b0d-5ea9293ab3ea (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: firecrawl:938a92d6-4269-4306-b3d5-3c39927809a7 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: github-models:ef6f6ac7-b6c4-4131-91f7-2ca9d4001e75 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: tavily-search:f3478422-f2fe-4696-b1d0-4ede1ea81114 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: serper-search:24273011-a849-48fc-a456-abdeabf8144b (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: gemini-web:cbb11535-c515-410d-b988-fa8c89bb71ba (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: kimi-web:a19ebbe1-0637-423d-a9a6-896f77446299 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: deepinfra:5750691f-3939-42bc-bafb-7f47d96d8a50 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: amazon-q:4d98df50-7fae-40bf-bdfd-9349c817094d (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: deepseek:56f5f3ca-6250-4278-9d6a-357701a7a790 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: baseten:1464c513-8949-45b8-90b0-123acc0cf384 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: openvecta:f4a7a47f-f43c-4d98-8de3-0d284b3f9d83 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: openrouter:b4fc5ed3-e44b-4eeb-9e15-83dd022bdb97 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: arcee-ai:105211b1-d2cd-4da4-a7ff-b7d47573f98e (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: groq:a43dfde2-c810-4f1c-a46d-fc00634429ca (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: morph:368f237d-a9e0-42a8-9c53-c719305a28e3 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: openrouter:1b466577-7855-4635-aac2-e3014cd655dc (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: amazon-q:d7bf0b3c-f211-4c7e-81c3-b37cdb98e0c3 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: amazon-q:71f997d6-d3cc-4461-b919-22a003091b66 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: amazon-q:63436c0f-f11d-4342-8784-cf996a579228 (inactive for 609s)
+[RATE-LIMIT] Evicting idle limiter: amazon-q:d96ff985-b308-4c09-9f21-5ae42d35e428 (inactive for 609s)
+[RATE-LIMIT] Evicted idle limiters: 85 (oldest idle 609s)
+{"level":30,"time":"2026-11-15T00:06:54.964Z","service":"omniroute","module":"sse","tag":"HTTP","method":"POST","path":"/v1/chat/completions | auto | 1 msgs","msg":"📥 POST /v1/chat/completions | auto | 1 msgs"}
+{"level":40,"time":"2026-11-15T00:06:54.967Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":81484,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 81484 entries"}
+{"level":30,"time":"2026-11-15T00:06:55.021Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Zero-config routing variant: default (model=auto)"}
+[HEALTHZ] event loop stalled 6.4s (rss=935419904, heapUsed=391789832, inflight=0)
+[HealthCheck] Refreshing kimi-coding/c29299a8-7b9d-4804-9a1c-4d64fd315821 (token expiring soon)
+{"level":30,"time":"2026-11-15T00:06:58.707Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Virtual auto-combo created: auto (65 candidates)"}
+{"level":30,"time":"2026-11-15T00:06:58.708Z","service":"omniroute","module":"sse","tag":"CHAT","msg":"Combo \"auto\" [auto] with 4363 models"}
+{"level":30,"time":"2026-11-15T00:06:58.877Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"auto with nested resolution: 4363 total targets"}
+{"level":30,"time":"2026-11-15T00:07:00.677Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Complexity-aware routing: level=trivial score=1 minTier=free tools=false"}
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kimi Coding token
+[HealthCheck] ✓ kimi-coding/c29299a8-7b9d-4804-9a1c-4d64fd315821 refreshed
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-15T00:07:05.349Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Auto strategy: quota cutoff skipped 9/7129 account candidates"}
+{"level":30,"time":"2026-11-15T00:07:05.397Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Auto selection: kilo-gateway/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | intent=medium task=default | strategy=score | ScoreStrategy: score=0.895"}
+{"level":30,"time":"2026-11-15T00:07:07.290Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Context-aware fallback: kept 11443/11445 targets for request requirements"}
+{"level":30,"time":"2026-11-15T00:07:07.300Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:07:07.301Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 1/11443: kilo-gateway/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"}
+{"level":30,"time":"2026-11-15T00:07:07.306Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: kilo-gateway, Model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"}
+{"level":30,"time":"2026-11-15T00:07:07.307Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:07:07.315Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:07:07.316Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc"}
+[INFO] [GAMIFICATION] events.badge_unlocked {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","badgeId":"first-token"}
+[INFO] [GAMIFICATION] events.bonus_awarded {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","action":"badge_unlock","amount":10,"badgeId":"first-token"}
+{"level":30,"time":"2026-11-15T00:07:07.950Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Model kilo-gateway/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free succeeded (658ms, 0 fallbacks)"}
+{"level":30,"time":"2026-11-15T00:07:07.961Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"combo trace combo-8980798e-d339-4c88-800e-08a9f6bd2de4 terminal={\"status\":200,\"errorClass\":null} decisions=11443"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-15T00:07:07.970Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: kilo-gateway, Model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"}
+{"level":30,"time":"2026-11-15T00:07:07.972Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:07:07.972Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:07:07.980Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:07:07.981Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+{"level":40,"time":"2026-11-15T00:07:08.131Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on https://api.kilo.ai/api/gateway/chat/completions - API key may be invalid"}
+❌ kilo-gateway [401]: Your authentication token is invalid. Please sign in again.
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","reason":"no_enabled_skills"}
+{"level":40,"time":"2026-11-15T00:07:08.134Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on connection a2052242 - key marked as failed (failure #1)"}
+{"level":40,"time":"2026-11-15T00:07:08.211Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account a2052242... unavailable (401), trying fallback"}
+{"level":30,"time":"2026-11-15T00:07:08.213Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:07:08.213Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:07:08.219Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:07:08.219Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+❌ kilo-gateway [401]: Your authentication token is invalid. Please sign in again.
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc","reason":"no_enabled_skills"}
+{"level":40,"time":"2026-11-15T00:07:08.386Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on https://api.kilo.ai/api/gateway/chat/completions - API key may be invalid"}
+{"level":40,"time":"2026-11-15T00:07:08.388Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on connection 61886d76 - key marked as failed (failure #1)"}
+{"level":40,"time":"2026-11-15T00:07:08.447Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 61886d76... unavailable (401), trying fallback"}
+{"level":30,"time":"2026-11-15T00:07:08.448Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:07:08.448Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:07:08.453Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:07:08.454Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+[HEALTHZ] GET /healthz event-loop lag 7252ms (HTTP 200 is not healthy; busy != ready)
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc"}
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"01a0e5c9-9251-40cf-acc5-da32efd19adc"}
+[DB] WAL passive checkpoint (logFrames=990 checkpointedFrames=990 walMb=4)
+[HealthCheck] Refreshing amazon-q/63436c0f-f11d-4342-8784-cf996a579228 (token expiring soon)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kiro social token
+[HealthCheck] ✓ amazon-q/63436c0f-f11d-4342-8784-cf996a579228 refreshed
+{"level":40,"time":"2026-11-15T00:10:06.315Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":56089,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 56089 entries"}
+{"level":30,"time":"2026-11-15T00:10:31.998Z","service":"omniroute","module":"sse","tag":"HTTP","method":"POST","path":"/v1/chat/completions | auto | 1 msgs","msg":"📥 POST /v1/chat/completions | auto | 1 msgs"}
+{"level":30,"time":"2026-11-15T00:10:32.095Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Zero-config routing variant: default (model=auto)"}
+[HEALTHZ] event loop stalled 7.4s (rss=804765696, heapUsed=361538480, inflight=0)
+{"level":30,"time":"2026-11-15T00:10:36.298Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Virtual auto-combo created: auto (64 candidates)"}
+{"level":30,"time":"2026-11-15T00:10:36.300Z","service":"omniroute","module":"sse","tag":"CHAT","msg":"Combo \"auto\" [auto] with 3812 models"}
+{"level":30,"time":"2026-11-15T00:10:36.479Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"auto with nested resolution: 3812 total targets"}
+{"level":30,"time":"2026-11-15T00:10:38.256Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Complexity-aware routing: level=trivial score=1 minTier=free tools=false"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-15T00:10:42.801Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Auto strategy: quota cutoff skipped 9/6314 account candidates"}
+{"level":30,"time":"2026-11-15T00:10:42.851Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Auto selection: api-airforce/gemini-2.5-flash | intent=medium task=default | strategy=score | ScoreStrategy: score=0.788"}
+{"level":30,"time":"2026-11-15T00:10:44.619Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Context-aware fallback: kept 10077/10079 targets for request requirements"}
+{"level":30,"time":"2026-11-15T00:10:44.630Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:10:44.631Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 1/10077: api-airforce/gemini-2.5-flash"}
+{"level":30,"time":"2026-11-15T00:10:44.636Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: api-airforce, Model: gemini-2.5-flash"}
+{"level":30,"time":"2026-11-15T00:10:44.638Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using api-airforce account: ***..."}
+{"level":30,"time":"2026-11-15T00:10:44.653Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:10:44.653Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 1048576 (source=target)"}
+[RATE-LIMIT] cid=96508e0e-f7e6-4131-996a-71d853c4fc2a provider=api-airforce remainingForQueue=30000ms
+[provider] Node 5170e7cb-9e1d-4627-868b-4165292b5fa0 exhausted quota (402)
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","reason":"no_enabled_skills"}
+[RATE-LIMIT] cid=96508e0e-f7e6-4131-996a-71d853c4fc2a provider=cheaperinference remainingForQueue=30000ms
+{"level":50,"time":"2026-11-15T00:10:44.792Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"402 on connection 5170e7cb - key primary marked invalid (insufficient balance)"}
+{"level":30,"time":"2026-11-15T00:10:44.871Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"5170e7cb terminal status=credits_exhausted, skipping cooldown overwrite"}
+{"level":30,"time":"2026-11-15T00:10:44.876Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Provider api-airforce quota exhausted — marking for skip on remaining targets (#1731)"}
+{"level":40,"time":"2026-11-15T00:10:44.877Z","service":"omniroute","module":"sse","tag":"COMBO","status":402,"errorBody":"[402]: Model 'gemini-2.5-flash' requires an active subscription or a positive Pay-As-You-Go balance. Subscribe or top up at https://api.airforce/dashboard, or pick a free model from https://api.airforce/models.","msg":"Model api-airforce/gemini-2.5-flash failed, trying next"}
+{"level":30,"time":"2026-11-15T00:10:44.878Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/gemini-2.5-flash — provider api-airforce marked exhausted this request (#1731)"}
+{"level":30,"time":"2026-11-15T00:10:44.878Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/gemini-2.5-flash — provider api-airforce marked exhausted this request (#1731)"}
+{"level":30,"time":"2026-11-15T00:10:44.880Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:10:44.880Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 4/10077: cheaperinference/gemini-2.5-flash"}
+{"level":30,"time":"2026-11-15T00:10:44.881Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: cheaperinference, Model: gemini-2.5-flash"}
+{"level":30,"time":"2026-11-15T00:10:44.882Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using cheaperinference account: ***..."}
+{"level":30,"time":"2026-11-15T00:10:44.888Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:10:44.888Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 1048576 (source=target)"}
+[provider] Node ab8f2922-fa59-4ea7-84b8-011edc605e9e model-only quota exhausted (402) for gemini-2.5-flash - 120s (cooldown_scope=model, ttl_source=inferred, connection stays active)
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","reason":"no_enabled_skills"}
+[RATE-LIMIT] cid=96508e0e-f7e6-4131-996a-71d853c4fc2a provider=gemini remainingForQueue=30000ms
+{"level":40,"time":"2026-11-15T00:10:45.515Z","service":"omniroute","module":"sse","tag":"COMBO","status":402,"errorBody":"[402]: Insufficient wallet balance for this request.","msg":"Model cheaperinference/gemini-2.5-flash failed, trying next"}
+{"level":30,"time":"2026-11-15T00:10:45.517Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:10:45.517Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 5/10077: gemini/gemini-2.5-flash"}
+{"level":30,"time":"2026-11-15T00:10:45.518Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: gemini, Model: gemini-2.5-flash"}
+{"level":30,"time":"2026-11-15T00:10:45.520Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using gemini account: ***..."}
+{"level":30,"time":"2026-11-15T00:10:45.524Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:10:45.525Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 1048576 (source=target)"}
+[provider] Node 89b5d668-c349-432b-aea6-c2661c01ebc6 model not found (404) for gemini-2.5-flash - locking model for 120s (connection stays active)
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","reason":"no_enabled_skills"}
+[RATE-LIMIT] cid=96508e0e-f7e6-4131-996a-71d853c4fc2a provider=openadapter remainingForQueue=29999ms
+{"level":30,"time":"2026-11-15T00:10:45.849Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Model-only lockout for gemini:gemini-2.5-flash — 404 not_found 1800s (failureCount=1, connection stays active)"}
+{"level":40,"time":"2026-11-15T00:10:45.850Z","service":"omniroute","module":"sse","tag":"COMBO","status":404,"errorBody":"[404]: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).","msg":"Model gemini/gemini-2.5-flash failed, trying next"}
+{"level":30,"time":"2026-11-15T00:10:45.851Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/deepseek-chat — connection 5170e7cb-9e1d-4627-868b-4165292b5fa0 status=credits_exhausted"}
+{"level":30,"time":"2026-11-15T00:10:45.851Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/deepseek-chat — provider api-airforce marked exhausted this request (#1731)"}
+{"level":30,"time":"2026-11-15T00:10:45.851Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/deepseek-chat — provider api-airforce marked exhausted this request (#1731)"}
+{"level":30,"time":"2026-11-15T00:10:45.851Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/kimi-k2.5 — connection 5170e7cb-9e1d-4627-868b-4165292b5fa0 status=credits_exhausted"}
+{"level":30,"time":"2026-11-15T00:10:45.852Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/kimi-k2.5 — provider api-airforce marked exhausted this request (#1731)"}
+{"level":30,"time":"2026-11-15T00:10:45.852Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/kimi-k2.5 — provider api-airforce marked exhausted this request (#1731)"}
+{"level":30,"time":"2026-11-15T00:10:45.853Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:10:45.854Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 12/10077: openadapter/Kimi-K2.5"}
+{"level":30,"time":"2026-11-15T00:10:45.855Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: openadapter, Model: Kimi-K2.5"}
+{"level":30,"time":"2026-11-15T00:10:45.855Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using openadapter account: ***..."}
+{"level":30,"time":"2026-11-15T00:10:45.860Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:10:45.861Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 262144 (source=target)"}
+❌ openadapter [403]: Model 'Kimi-K2.5' is a top-tier model and isn't included in the free plan. Upgrade to access it.
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","reason":"no_enabled_skills"}
+[RATE-LIMIT] cid=96508e0e-f7e6-4131-996a-71d853c4fc2a provider=gemini remainingForQueue=30000ms
+{"level":30,"time":"2026-11-15T00:10:46.366Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Provider openadapter connection a3840622-47c2-449c-8559-eda716811c1a auth failure (403) — marking for skip on remaining targets (#8133)"}
+{"level":40,"time":"2026-11-15T00:10:46.366Z","service":"omniroute","module":"sse","tag":"COMBO","status":403,"errorBody":"[403]: Model 'Kimi-K2.5' is a top-tier model and isn't included in the free plan. Upgrade to access it.","msg":"Model openadapter/Kimi-K2.5 failed, trying next"}
+{"level":30,"time":"2026-11-15T00:10:46.368Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:10:46.368Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 13/10077: gemini/antigravity-preview-latest"}
+{"level":30,"time":"2026-11-15T00:10:46.369Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: gemini, Model: antigravity-preview-latest"}
+{"level":30,"time":"2026-11-15T00:10:46.369Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using gemini account: ***..."}
+{"level":30,"time":"2026-11-15T00:10:46.375Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:10:46.375Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 1048576 (source=target)"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","reason":"no_enabled_skills"}
+[RATE-LIMIT] cid=96508e0e-f7e6-4131-996a-71d853c4fc2a provider=oneminai remainingForQueue=30000ms
+{"level":40,"time":"2026-11-15T00:10:46.917Z","service":"omniroute","module":"sse","tag":"COMBO","status":400,"errorBody":"[400]: Function calling is not enabled for models/antigravity-preview-latest","msg":"Model gemini/antigravity-preview-latest failed, trying next"}
+{"level":30,"time":"2026-11-15T00:10:46.917Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/gpt-4o-mini — connection 5170e7cb-9e1d-4627-868b-4165292b5fa0 status=credits_exhausted"}
+{"level":30,"time":"2026-11-15T00:10:46.917Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/gpt-4o-mini — provider api-airforce marked exhausted this request (#1731)"}
+{"level":30,"time":"2026-11-15T00:10:46.917Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Skipping api-airforce/gpt-4o-mini — provider api-airforce marked exhausted this request (#1731)"}
+{"level":30,"time":"2026-11-15T00:10:46.919Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:10:46.919Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 17/10077: oneminai/gpt-4o-mini"}
+{"level":30,"time":"2026-11-15T00:10:46.920Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: oneminai, Model: gpt-4o-mini"}
+{"level":30,"time":"2026-11-15T00:10:46.921Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using oneminai account: ***..."}
+{"level":30,"time":"2026-11-15T00:10:46.926Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:10:46.926Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 128000 (source=target)"}
+{"level":40,"time":"2026-11-15T00:10:46.929Z","service":"omniroute","module":"sse","tag":"PARAMS","msg":"Stripped unsupported params for gpt-4o-mini: tools"}
+[HEALTHZ] GET /healthz event-loop lag 7592ms (HTTP 200 is not healthy; busy != ready)
+{"level":40,"time":"2026-11-15T00:10:47.220Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on connection 570fefd8 - key marked as failed (failure #1)"}
+❌ oneminai [401]: 1min.ai API failed with status 401
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","reason":"no_enabled_skills"}
+[RATE-LIMIT] cid=96508e0e-f7e6-4131-996a-71d853c4fc2a provider=openrouter remainingForQueue=30000ms
+{"level":50,"time":"2026-11-15T00:10:50.227Z","service":"omniroute","module":"sse","tag":"TOKEN_REFRESH","msg":"All 3 retry attempts failed for oneminai"}
+{"level":30,"time":"2026-11-15T00:10:50.250Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Provider oneminai connection 570fefd8-2209-4eb5-ae93-c9cdc8fa0a7d auth failure (401) — marking for skip on remaining targets (#8133)"}
+{"level":40,"time":"2026-11-15T00:10:50.250Z","service":"omniroute","module":"sse","tag":"COMBO","status":401,"errorBody":"[401]: 1min.ai API failed with status 401","msg":"Model oneminai/gpt-4o-mini failed, trying next"}
+{"level":30,"time":"2026-11-15T00:10:50.261Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:10:50.261Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 18/10077: openrouter/baidu/ernie-5.5-flash-preview:free"}
+{"level":30,"time":"2026-11-15T00:10:50.316Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: openrouter, Model: baidu/ernie-5.5-flash-preview:free"}
+{"level":30,"time":"2026-11-15T00:10:50.317Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using openrouter account: ***..."}
+{"level":30,"time":"2026-11-15T00:10:50.322Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:10:50.322Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 1024000 (source=target)"}
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b"}
+[INFO] [GAMIFICATION] events.badge_unlocked {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","badgeId":"first-token"}
+[INFO] [GAMIFICATION] events.bonus_awarded {"apiKeyId":"96bbb30c-c76a-4152-8d53-a17113b1440b","action":"badge_unlock","amount":10,"badgeId":"first-token"}
+{"level":30,"time":"2026-11-15T00:10:51.379Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Model openrouter/baidu/ernie-5.5-flash-preview:free succeeded (6757ms, 17 fallbacks)"}
+{"level":30,"time":"2026-11-15T00:10:51.390Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"combo trace combo-ebf81201-dafc-4749-b3b6-48bae10ee479 terminal={\"status\":200,\"errorClass\":null} decisions=10077"}

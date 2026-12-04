@@ -129,12 +129,12 @@ export const MAX_COMBO_DEPTH = 3;
 // nested-combo expansion is a real DoS/perf risk.
 export const MAX_COMBO_DEPTH_HARD_CAP = 10;
 export const MAX_FALLBACK_WAIT_MS = 5000;
-export const MAX_GLOBAL_ATTEMPTS = 30;
+export const MAX_GLOBAL_ATTEMPTS = 300;
 // Absolute safety ceiling for the operator-configured shared attempt budget
 // (#11134). config.maxGlobalAttempts can raise the default (30) or lower it,
 // but never above this cap — an unbounded attempt budget is the same runaway
 // background-request DoS risk that motivated MAX_COMBO_DEPTH_HARD_CAP.
-export const MAX_GLOBAL_ATTEMPTS_HARD_CAP = 200;
+export const MAX_GLOBAL_ATTEMPTS_HARD_CAP = 300;
 
 // A malformed/unsupported request shape (e.g. an incompatible tool-call
 // history for a provider's translation layer) fails the SAME way against

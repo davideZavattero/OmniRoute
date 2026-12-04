@@ -4,6 +4,7 @@ import { getStoredAutoComboByName, resolveStoredAutoCombo } from "@/lib/combos/s
 import { isBuiltInAutoRoute } from "@omniroute/open-sse/services/autoCombo/builtinCatalog";
 import { getModelAliases, getCustomModels } from "@/lib/db/models";
 import { getComboById, getComboByNameInsensitive } from "@/lib/db/combos";
+import { hasResolvableComboTargets } from "@/lib/combos/globalNadir";
 import { getCachedComboByName } from "@/lib/db/readCache";
 import { getCachedProviderNodes, getCachedSettings } from "@/lib/db/readCache";
 
@@ -753,37 +754,16 @@ function hasComboModels(models: unknown): boolean {
 export async function getCombo(modelStr) {
   if (typeof modelStr !== "string" || isBuiltInAutoRoute(modelStr)) return null;
   if (isReservedComboName(modelStr)) return getStoredAutoComboByName(modelStr);
-  // Try exact match first (supports combos actually named "combo/ANY")
   let combo = await getCachedComboByName(modelStr);
-  if (hasComboModels(combo?.models)) {
-    return combo;
-  }
-
-  // Fallback: Strip combo/ prefix if present
+  if (hasComboModels(combo?.models) && hasResolvableComboTargets(combo)) return combo;
   if (modelStr.startsWith("combo/")) {
-    const nameToSearch = modelStr.substring(6);
-    combo = await getCachedComboByName(nameToSearch);
-    if (hasComboModels(combo?.models)) {
-      return combo;
-    }
+    combo = await getCachedComboByName(modelStr.substring(6));
+    if (hasComboModels(combo?.models) && hasResolvableComboTargets(combo)) return combo;
   }
-
-  // #4446: the opencode-plugin publishes combos as ModelV2 `id: combo.id`, and
-  // the OpenCode `--model` dispatch path forwards a lowercased bare slug. The
-  // exact, case-sensitive name match above misses both a combo addressed by its
-  // stored id (UUID/slug) and a lowercased display name (e.g. "master-light" for
-  // a combo named "MASTER-LIGHT"). These two fallbacks only run after the exact
-  // match fails, so they never re-route a combo that already resolves today.
   combo = await getComboById(modelStr);
-  if (hasComboModels(combo?.models)) {
-    return combo;
-  }
-
+  if (hasComboModels(combo?.models) && hasResolvableComboTargets(combo)) return combo;
   combo = await getComboByNameInsensitive(modelStr);
-  if (hasComboModels(combo?.models)) {
-    return combo;
-  }
-
+  if (hasComboModels(combo?.models) && hasResolvableComboTargets(combo)) return combo;
   return await getComboByClientNamespacedName(modelStr);
 }
 
@@ -837,10 +817,10 @@ async function getComboByClientNamespacedName(modelStr: unknown) {
   }
 
   let combo = await getCachedComboByName(baseName);
-  if (!combo || !Array.isArray(combo.models) || combo.models.length === 0) {
+  if (!hasResolvableComboTargets(combo)) {
     combo = await getComboByNameInsensitive(baseName);
   }
-  if (combo && Array.isArray(combo.models) && combo.models.length > 0) {
+  if (hasResolvableComboTargets(combo)) {
     console.info(`[MODEL] "${modelStr}" → combo "${combo.name}" (client namespace stripped)`);
     return combo;
   }
@@ -876,7 +856,7 @@ export async function getComboForModel(modelStr) {
   try {
     const { resolveComboForModel } = await import("@/lib/db/modelComboMappings");
     const mapped = await resolveComboForModel(baseModelStr || modelStr);
-    if (mapped && (mapped as any).models?.length > 0) {
+    if (hasResolvableComboTargets(mapped)) {
       return mapped;
     }
   } catch {

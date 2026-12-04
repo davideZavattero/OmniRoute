@@ -40,7 +40,11 @@ import { isCommonChatGptWebRetiredProviderId } from "@/shared/constants/chatgptW
 import { filterChatSelectableModels } from "../modelEndpointPolicy.ts";
 import { DEFAULT_INTENT_CONFIG, type IntentClassifierConfig } from "../intentClassifier.ts";
 import { getTaskFitness } from "../autoCombo/taskFitness.ts";
+
 import { stripHarnessWrappers } from "../specificityRules.ts";
+
+import { isAutoMetaRouterCandidate } from "../autoCombo/autoPoolEligibility.ts";
+
 import {
   calculateFactors,
   calculateScore,
@@ -568,6 +572,7 @@ export async function expandAutoComboCandidatePool(
         ? Array.from(userVisibleIds)
         : getProviderModels(providerId).map((m) => m.id);
       for (const modelId of expandIds) {
+        if (isAutoMetaRouterCandidate(providerId, modelId)) continue;
         const modelStr = `${providerId}/${modelId}`;
         if (!seenModelStrs.has(modelStr)) {
           seenModelStrs.add(modelStr);
@@ -700,6 +705,7 @@ function pushConnectionBoundTargets(
   providerConnections: readonly ActiveConnectionRecord[]
 ): void {
   for (const modelId of modelIds) {
+    if (isAutoMetaRouterCandidate(providerId, modelId)) continue;
     const modelStr = `${providerId}/${modelId}`;
     for (const connection of providerConnections) {
       const identity = `${modelStr}\0${connection.id}`;

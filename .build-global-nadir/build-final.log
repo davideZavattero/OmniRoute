@@ -1,0 +1,132 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 27.05kB done
+#1 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "REQUIRE_API_KEY") (line 287)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:26.12.1-trixie-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 4.20kB done
+#3 DONE 0.0s
+
+#4 [base 1/4] FROM docker.io/library/node:26.12.1-trixie-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0
+#4 resolve docker.io/library/node:26.12.1-trixie-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.35MB 4.7s done
+#5 DONE 4.8s
+
+#6 [base 4/4] RUN set -eux;   npm install -g npm@latest;   npm install --prefix /tmp/npm-cve-patch --no-audit --no-fund --ignore-scripts     --install-strategy=nested     brace-expansion@5.0.12 ip-address@10.7.4 postcss-selector-parser@7.1.6 tar@7.5.22 undici@6.29.1;   for pkg in brace-expansion ip-address postcss-selector-parser tar undici; do     test -d "/usr/local/lib/node_modules/npm/node_modules/$pkg";     rm -rf "/usr/local/lib/node_modules/npm/node_modules/$pkg";     cp -R "/tmp/npm-cve-patch/node_modules/$pkg"       "/usr/local/lib/node_modules/npm/node_modules/$pkg";   done;   rm -rf /tmp/npm-cve-patch;   node -e "for (const p of ['brace-expansion','ip-address','postcss-selector-parser','tar','undici']) console.log(p, require('/usr/local/lib/node_modules/npm/node_modules/'+p+'/package.json').version);";   npm --version;   npm cache clean --force
+#6 CACHED
+
+#7 [builder  1/10] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-cache,target=/var/cache/apt,sharing=locked   --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-lists,target=/var/lib/apt/lists,sharing=locked   apt-get update   && apt-get install -y --no-install-recommends python3 make g++   && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [builder  5/10] COPY scripts/build/postinstallSupport.mjs ./scripts/build/postinstallSupport.mjs
+#8 CACHED
+
+#9 [base 2/4] WORKDIR /app
+#9 CACHED
+
+#10 [builder  2/10] COPY package*.json ./
+#10 CACHED
+
+#11 [builder  4/10] COPY scripts/build/postinstall.mjs ./scripts/build/postinstall.mjs
+#11 CACHED
+
+#12 [builder  6/10] COPY scripts/build/native-binary-compat.mjs ./scripts/build/native-binary-compat.mjs
+#12 CACHED
+
+#13 [builder  3/10] COPY open-sse/package.json ./open-sse/package.json
+#13 CACHED
+
+#14 [builder  7/10] RUN test -f package-lock.json   || (echo "package-lock.json is required for reproducible Docker builds" >&2 && exit 1)
+#14 CACHED
+
+#15 [base 3/4] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-cache,target=/var/cache/apt,sharing=locked   --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-lists,target=/var/lib/apt/lists,sharing=locked   sed -i -E "s|https?://deb.debian.org|http://deb.debian.org|g" /etc/apt/sources.list.d/debian.sources   && if [ -n "" ]; then npm config set registry ""; fi   && apt-get update   && apt-get upgrade -y   && apt-get install -y --no-install-recommends libsecret-1-0 ca-certificates   && rm -rf /var/lib/apt/lists/*
+#15 CACHED
+
+#16 [builder  8/10] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-npm-cache,target=/root/.npm   npm ci --include=optional --no-audit --no-fund --legacy-peer-deps --ignore-scripts   && (cd node_modules/better-sqlite3       && if [ -n "" ]; then export NODEJS_ORG_MIRROR=""; fi       && node /usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js rebuild --force_build=1)   && test -f node_modules/better-sqlite3/build/Release/better_sqlite3.node   && node -e "require('better-sqlite3')(':memory:').close()"   && node -e "const wreq=require('wreq-js'); if(typeof wreq.createTransport!=='function') process.exit(1)"
+#16 CACHED
+
+#17 [builder  9/10] COPY . ./
+#17 DONE 4.6s
+
+#18 [builder 10/10] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-next-cache,target=/app/.build/next/cache   mkdir -p /app/data   && npm run build   && node --input-type=module -e "import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; const standaloneRoot = '/app/.build/next/standalone/node_modules/'; const require = createRequire('/app/.build/next/standalone/package.json'); for (const pkg of ['@atjsh/llmlingua-2', '@huggingface/transformers', 'js-tiktoken']) { const resolved = require.resolve(pkg); if (!resolved.startsWith(standaloneRoot)) throw new Error(pkg + ' resolved outside standalone: ' + resolved); await import(pathToFileURL(resolved).href); } const onnxRuntime = require.resolve('onnxruntime-node'); if (!onnxRuntime.startsWith(standaloneRoot)) throw new Error('onnxruntime-node resolved outside standalone: ' + onnxRuntime); await import(pathToFileURL(onnxRuntime).href);"
+#18 0.523 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#18 0.533 npm notice run omniroute@3.8.53 prebuild
+#18 0.533 npm notice run npm run check:native-deps
+#18 0.622 npm warn Unknown env config "onnxruntime-node-install". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+#18 0.635 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#18 0.640 npm notice run omniroute@3.8.53 check:native-deps
+#18 0.640 npm notice run node scripts/check/check-native-deps.mjs
+#18 0.680 [check-native-deps] OK — all 32 externalised packages resolve (8 optional deps checked).
+#18 0.690 npm notice run omniroute@3.8.53 build
+#18 0.690 npm notice run node scripts/build/build-next-isolated.mjs
+#18 1.550 ▲ Next.js 16.4.2 (webpack)
+#18 2.003 [MDX] generated files in 32.39311500000008ms
+#18 2.024 ✓ Running next.config.mjs took 473ms
+#18 2.040 - Experiments (use with caution):
+#18 2.040   · optimizePackageImports
+#18 2.040   · proxyClientMaxBodySize: "512mb"
+#18 2.040   · proxyTimeout: 600000
+#18 2.040   · serverActions
+#18 2.040   ✓ webpackBuildWorker
+#18 2.040   ✓ webpackMemoryOptimizations
+#18 2.040 
+#18 2.173   Creating an optimized production build ...
+#18 243.0 
+#18 243.0 <--- Last few GCs --->
+#18 243.0 
+#18 243.0 [77:0x230a0000]   239864 ms: Mark-Compact 3905.1 (4146.5) -> 3901.7 (4143.8) MB, pooled: 33.8 MB, 919.64 / 0.00 ms (average mu = 0.057, current mu = 0.071) allocation failure; scavenge might not succeed
+#18 243.0 [77:0x230a0000]   240858 ms: Mark-Compact 3909.6 (4147.0) -> 3906.4 (4144.5) MB, pooled: 36.0 MB, 920.04 / 0.00 ms (average mu = 0.066, current mu = 0.075) allocation failure; scavenge might not succeed
+#18 243.0 
+#18 243.0 FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+#18 243.0 ----- Native stack trace -----
+#18 243.0 
+#18 243.0  1: 0x841e50  [/usr/local/bin/node]
+#18 243.0  2: 0x8420bd node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/usr/local/bin/node]
+#18 243.0  3: 0xcd4e4b  [/usr/local/bin/node]
+#18 243.0  4: 0xf44785  [/usr/local/bin/node]
+#18 243.0  5: 0xf4298c  [/usr/local/bin/node]
+#18 243.0  6: 0xf35a24  [/usr/local/bin/node]
+#18 243.1  7: 0xf3584c  [/usr/local/bin/node]
+#18 243.1  8: 0xf351df  [/usr/local/bin/node]
+#18 243.1  9: 0xf0fafd  [/usr/local/bin/node]
+#18 243.1 10: 0xef8250  [/usr/local/bin/node]
+#18 243.1 11: 0xd03f9b  [/usr/local/bin/node]
+#18 243.1 12: 0xcfc914 v8::String::ValueView::ValueView(v8::Isolate*, v8::Local<v8::String>) [/usr/local/bin/node]
+#18 243.1 13: 0x9a587d  [/usr/local/bin/node]
+#18 243.1 14: 0x7fe9b358fbda 
+#18 248.2 Next.js build worker exited with code: null and signal: SIGABRT
+#18 ERROR: process "/bin/sh -c mkdir -p /app/data   && npm run build   && node --input-type=module -e \"import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; const standaloneRoot = '/app/.build/next/standalone/node_modules/'; const require = createRequire('/app/.build/next/standalone/package.json'); for (const pkg of ['@atjsh/llmlingua-2', '@huggingface/transformers', 'js-tiktoken']) { const resolved = require.resolve(pkg); if (!resolved.startsWith(standaloneRoot)) throw new Error(pkg + ' resolved outside standalone: ' + resolved); await import(pathToFileURL(resolved).href); } const onnxRuntime = require.resolve('onnxruntime-node'); if (!onnxRuntime.startsWith(standaloneRoot)) throw new Error('onnxruntime-node resolved outside standalone: ' + onnxRuntime); await import(pathToFileURL(onnxRuntime).href);\"" did not complete successfully: exit code: 1
+------
+ > [builder 10/10] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-next-cache,target=/app/.build/next/cache   mkdir -p /app/data   && npm run build   && node --input-type=module -e "import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; const standaloneRoot = '/app/.build/next/standalone/node_modules/'; const require = createRequire('/app/.build/next/standalone/package.json'); for (const pkg of ['@atjsh/llmlingua-2', '@huggingface/transformers', 'js-tiktoken']) { const resolved = require.resolve(pkg); if (!resolved.startsWith(standaloneRoot)) throw new Error(pkg + ' resolved outside standalone: ' + resolved); await import(pathToFileURL(resolved).href); } const onnxRuntime = require.resolve('onnxruntime-node'); if (!onnxRuntime.startsWith(standaloneRoot)) throw new Error('onnxruntime-node resolved outside standalone: ' + onnxRuntime); await import(pathToFileURL(onnxRuntime).href);":
+243.0  6: 0xf35a24  [/usr/local/bin/node]
+243.1  7: 0xf3584c  [/usr/local/bin/node]
+243.1  8: 0xf351df  [/usr/local/bin/node]
+243.1  9: 0xf0fafd  [/usr/local/bin/node]
+243.1 10: 0xef8250  [/usr/local/bin/node]
+243.1 11: 0xd03f9b  [/usr/local/bin/node]
+243.1 12: 0xcfc914 v8::String::ValueView::ValueView(v8::Isolate*, v8::Local<v8::String>) [/usr/local/bin/node]
+243.1 13: 0x9a587d  [/usr/local/bin/node]
+243.1 14: 0x7fe9b358fbda 
+248.2 Next.js build worker exited with code: null and signal: SIGABRT
+------
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "REQUIRE_API_KEY") (line 287)
+Dockerfile:247
+--------------------
+ 246 |     # It holds only the SWC cache unless OMNIROUTE_WEBPACK_BUILD_CACHE=1.
+ 247 | >>> RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-next-cache,target=/app/.build/next/cache \
+ 248 | >>>   mkdir -p /app/data \
+ 249 | >>>   && npm run build \
+ 250 | >>>   && node --input-type=module -e "import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; const standaloneRoot = '/app/.build/next/standalone/node_modules/'; const require = createRequire('/app/.build/next/standalone/package.json'); for (const pkg of ['@atjsh/llmlingua-2', '@huggingface/transformers', 'js-tiktoken']) { const resolved = require.resolve(pkg); if (!resolved.startsWith(standaloneRoot)) throw new Error(pkg + ' resolved outside standalone: ' + resolved); await import(pathToFileURL(resolved).href); } const onnxRuntime = require.resolve('onnxruntime-node'); if (!onnxRuntime.startsWith(standaloneRoot)) throw new Error('onnxruntime-node resolved outside standalone: ' + onnxRuntime); await import(pathToFileURL(onnxRuntime).href);"
+ 251 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c mkdir -p /app/data   && npm run build   && node --input-type=module -e \"import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; const standaloneRoot = '/app/.build/next/standalone/node_modules/'; const require = createRequire('/app/.build/next/standalone/package.json'); for (const pkg of ['@atjsh/llmlingua-2', '@huggingface/transformers', 'js-tiktoken']) { const resolved = require.resolve(pkg); if (!resolved.startsWith(standaloneRoot)) throw new Error(pkg + ' resolved outside standalone: ' + resolved); await import(pathToFileURL(resolved).href); } const onnxRuntime = require.resolve('onnxruntime-node'); if (!onnxRuntime.startsWith(standaloneRoot)) throw new Error('onnxruntime-node resolved outside standalone: ' + onnxRuntime); await import(pathToFileURL(onnxRuntime).href);\"" did not complete successfully: exit code: 1

@@ -1,0 +1,314 @@
+[bootstrap] ℹ️  The following OAuth integrations are not configured:
+[bootstrap]    • Antigravity OAuth (ANTIGRAVITY_OAUTH_CLIENT_SECRET) — set in .env or /app/data/server.env
+[bootstrap]    • Qoder OAuth (QODER_OAUTH_CLIENT_SECRET) — set in .env or /app/data/server.env
+[bootstrap]    These providers will not work until configured.
+▲ Next.js 16.4.2
+- Local:         http://localhost:20128
+- Network:       http://0.0.0.0:20128
+✓ Ready in 0ms
+✓ Running next.config took 2ms
+[DB] Driver: better-sqlite3 | file: /app/data/storage.sqlite
+[DB] Changing cache_size from 65536KB to 16384KB
+[DB] cache_size changed to 16384KB
+[DB] auto_vacuum drift detected (configured=INCREMENTAL, live=NONE); scheduling reconcile on the next vacuum-scheduler run
+[DB] SQLite database ready: /app/data/storage.sqlite (DATA_DIR=/app/data, SQLITE_FILE=/app/data/storage.sqlite)
+[STARTUP] Global fetch proxy patch initialized
+[STARTUP] Quota fetchers registered
+[REDIS] REDIS_URL is not set in production. Using in-memory rate limiting.
+[proxyLogger] Loaded 200 proxy logs from SQLite
+[Shutdown] Cleanup registered with the custom server shutdown owner.
+[STARTUP] Spend batch writer started
+[STARTUP] Guardrail registry initialized
+[STARTUP] Builtin skill handlers registered
+[STARTUP] Quota cache background refresh started
+[ProviderLimitsSync] Scheduler started — interval: 70m
+[STARTUP] Provider limits sync scheduler started
+[STARTUP] Quota session recovery scheduler started (opt-in)
+[INFO] [QuotaAutoPing] scheduler started
+[STARTUP] Quota auto-ping scheduler started (opt-in, no-op until enabled)
+[INFO] [CodexWakeups] scheduler started
+[STARTUP] Codex wakeup scheduler started (no-op until a task is created)
+[INFO] [QuotaAutoPing] codex: ping model resolved {"model":"gpt-6-astra"}
+[ModelSync] Scheduler started — interval: 6h (phase offset +45m)
+[STARTUP] Cloud/model sync background bootstrap initialized
+[BATCH] Initializing batch processor polling...
+[STARTUP] Batch processor started
+[CREDENTIALS] No external credentials file found, using defaults.
+[MODELS_DEV] Starting periodic sync every 86400s
+[STARTUP] Runtime settings hydrated: payloadRules, modelAliases, backgroundDegradation, cliCompatProviders, cacheControl, usageTracking, healthCheckLogs, thoughtSignature, modelsDevSync, corsOrigins, ccBridgeTransforms, systemTransforms, systemPrompt, authzBypass, bannedSignals, cliVersionOverrides
+[STARTUP] Global System Prompt restored from settings
+[STARTUP] Model alias seed: applied=0, skipped=5, removed=0, failed=0
+[HOT_RELOAD] Runtime config hot-reload started (poll=5000ms, fsWatch=on)
+[CredentialHealth] Starting credential health check (initial delay 30s, interval 3600s)
+[STARTUP] Credential health scheduler started
+[COMPLIANCE] Audit log table initialized
+[STARTUP] Scheduled VACUUM initialized (#4437)
+[Cleanup] Background cleanup scheduler started (every 6 hours).
+[AutoRefreshDaemon] Started — checking 0 credentials every 900s
+[PRICING_SYNC] Disabled (set PRICING_SYNC_ENABLED=true to enable)
+[INFO] [MEMORY_MANAGER] Registered backend {"id":"sqlite","displayName":"SQLite"}
+[ConnectionRecovery] Starting proactive cooldown recovery (tick every 60s)
+[OpenRouterProviderStats] Starting periodic sync every 86400s
+[STARTUP] OpenRouter provider stats sync initialized
+[ARENA_ELO_SYNC] Starting periodic sync every 86400s
+[STARTUP] Live dashboard WebSocket daemon bootstrap invoked
+[STARTUP] Arena ELO sync initialized
+[LiveWS] Seeded latest compression run from analytics: ea073ba0-5e81-4ee5-bc4c-940a422c7a98
+[INFO] [MEMORY_MANAGER] Configured backends {"primary":"sqlite","fallbacks":[]}
+[INFO] [SQLITE_BACKEND] sqlite.backend.initialized
+[INFO] [MEMORY_MANAGER] Initialized backend {"id":"sqlite"}
+[STARTUP] Embedded services bootstrap complete
+[EmbedWsProxy] Listening on 127.0.0.1:20131
+[LiveWS] Dashboard WebSocket server listening on 127.0.0.1:20132
+[STARTUP] Model catalog cache warmed
+[STARTUP] OpenRouter model catalog cache warmed
+[ProxyRefusalMemory] module loaded more than once (duplicated bundle copy)
+[REDIS] REDIS_URL is not set in production. Using in-memory rate limiting.
+[ARENA_ELO_SYNC] Failed to fetch "text" leaderboard: Arena API fetch failed for "text" [429]: <!DOCTYPE html>
+[ARENA_ELO_SYNC] Failed to fetch "code" leaderboard: Arena API fetch failed for "code" [429]: <!DOCTYPE html>
+[REDIS] REDIS_URL is not set in production. Using in-memory rate limiting.
+[MODELS_DEV] Initial sync complete: 11077 pricing entries, 11515 capabilities from 328 providers
+[OpenRouterProviderStats] Initial sync complete: 137 providers
+kill deprecated models complete.
+[CredentialHealth] Testing 104/109 connections...
+[Cleanup] Starting auto-cleanup...
+[Cleanup] Deleted 0 quota_snapshots older than 90 days
+[Cleanup] Deleted 0 call_logs older than 90 days
+[Aggregation] usage_history rollup: 0 rows for dates before 2025-11-14
+[Cleanup] Deleted 0 usage_history older than 365 days
+[Cleanup] Deleted 0 compression_analytics older than 30 days
+[Cleanup] Deleted 0 compression_engine_breakdown older than 30 days
+[Cleanup] Deleted 0 mcp_tool_audit older than 30 days
+[Cleanup] Deleted 0 config_audit_log older than 30 days
+[Cleanup] Deleted 0 a2a_task_events older than 30 days
+[Cleanup] Deleted 0 memory_entries older than 180 days
+[Cleanup] Deleted 0 domain_cost_history older than 30 days
+[Cleanup] Deleted 0 compression_cache_stats older than 30 days
+[Cleanup] Deleted 0 xp_audit_log older than 30 days
+[Cleanup] Deleted 0 compression_run_telemetry older than 30 days
+[Cleanup] Deleted 0 proxy_logs older than 90 days
+[Cleanup] Deleted 0 expired ccr_blocks
+[Cleanup] Deleted 0 conversation_turn_nodes older than 30 days
+[Cleanup] Deleted 0 orphaned agentic_conversations older than 30 days
+[Cleanup] Batch auto-cleanup disabled (BATCH_AND_FILE_AUTO_CLEANUP_ENABLED=false); skipping.
+[Cleanup] Expired-file auto-cleanup disabled (BATCH_AND_FILE_AUTO_CLEANUP_ENABLED=false); skipping.
+[Cleanup] Auto-cleanup complete: 0 deleted, 0 errors
+[Cleanup] Space reclamation after startup cleanup: auto_vacuum=NONE — 11321 free page(s) left for the scheduled VACUUM.
+[CredentialHealth] ❌ cline/02b37f07-c1c9-448c-92b8-5ca06268e306 — Local CLI runtime is not installed [236ms] (failure #1, next check in 600s)
+[HEALTHZ] GET /healthz event-loop lag 369ms (HTTP 200 is not healthy; busy != ready)
+[CredentialHealth] ❌ deepseek-web/529b3845-1f29-42f2-b185-c64193edd1d1 — userToken is invalid or expired — get a fresh one from localStorage [402ms] (failure #1, next check in 600s)
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "claude-web" (connection 44aa53a5-96fc-4765-ac21-e830911717ec). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[CredentialHealth] ❌ claude-web/44aa53a5-96fc-4765-ac21-e830911717ec — Missing API key [15ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ opencode-zen/71b36908-2db4-401d-a6a7-71d05e8f068c — Missing API key [15ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ nscale/538949b4-1d23-4647-ac4e-e5d0c50599d7 — Invalid API key [143ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ kimi-web/6d49e934-1d5c-4040-a69f-5dd326e06888 — Kimi session is invalid or expired — re-login at https://www.kimi.ai and paste a fresh access_token [650ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ reka/9f59efc4-4982-48ea-a779-66b581444a5f — Invalid API key [661ms] (failure #1, next check in 600s)
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "lmarena" (connection 2270ca25-89f6-4965-996b-684c66f97a1c). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "huggingface" (connection 4fe2d236-866d-4b37-b5a5-1704d4623517). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "kimi" (connection 5a8303c8-87eb-4f98-8f32-186ae1f95771). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "huggingchat" (connection 36f75345-a5cd-48c4-a03f-f7240f7def68). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[CredentialHealth] ❌ lmarena/2270ca25-89f6-4965-996b-684c66f97a1c — Missing API key [15ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ kimi/5a8303c8-87eb-4f98-8f32-186ae1f95771 — Missing API key [16ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ huggingface/4fe2d236-866d-4b37-b5a5-1704d4623517 — Missing API key [17ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ huggingchat/36f75345-a5cd-48c4-a03f-f7240f7def68 — Cookie required for web-cookie provider [18ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ oneminai/570fefd8-2209-4eb5-ae93-c9cdc8fa0a7d — Invalid API key [310ms] (failure #1, next check in 600s)
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "gemini-web" (connection d5c57b72-31e7-4907-9a44-4c4cfe366f7d). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[CredentialHealth] ❌ gemini-web/d5c57b72-31e7-4907-9a44-4c4cfe366f7d — Missing API key [19ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ cline/2a9d01c6-3671-430d-8095-2d848620ff68 — Local CLI runtime is not installed [20ms] (failure #1, next check in 600s)
+[Encryption] Failed to decrypt credential(s) [apiKey] for provider "gemini-web" (connection cbb11535-c515-410d-b988-fa8c89bb71ba). Re-authenticate this account, or verify STORAGE_ENCRYPTION_KEY matches the key used to store it.
+[CredentialHealth] ❌ gemini-web/cbb11535-c515-410d-b988-fa8c89bb71ba — Missing API key [23ms] (failure #1, next check in 600s)
+[CredentialHealth] ❌ kimi-web/a19ebbe1-0637-423d-a9a6-896f77446299 — Kimi session is invalid or expired — re-login at https://www.kimi.ai and paste a fresh access_token [693ms] (failure #1, next check in 600s)
+[ARENA_ELO_SYNC] Sync failed: All Arena leaderboard fetches failed: Arena API fetch failed for "text" [429]: <!DOCTYPE html>; Arena API fetch failed for "code" [429]: <!DOCTYPE html> | Hugging Face fallback failed: HF datasets-server "overall" [501]; HF datasets-server "coding" [501]
+[ProxyHealth] Starting proxy health scheduler (interval: 600000ms)
+[HealthCheck] Refreshing kimi-coding/587fed8d-323c-4cf9-b2f7-fcd72477e9b0 (token expiring soon)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kimi Coding token
+[HealthCheck] ✓ kimi-coding/587fed8d-323c-4cf9-b2f7-fcd72477e9b0 refreshed
+[ConnectionRecovery] proactively restored 13 connection(s) with elapsed cooldown
+{"level":30,"time":"2026-11-14T23:54:14.480Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account d5c57b72 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.480Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 570fefd8 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.481Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 36f75345 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.481Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 2270ca25 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.482Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 5a8303c8 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.482Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 4fe2d236 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.483Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 9f59efc4 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.483Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 6d49e934 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.484Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 538949b4 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.484Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 71b36908 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.485Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 44aa53a5 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.485Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 529b3845 error cleared"}
+{"level":30,"time":"2026-11-14T23:54:14.486Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 02b37f07 error cleared"}
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:f3e4562e745b576dae6b6b4... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:854a55c2d03e242ce093050... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:21a4692f5a992fb9d11cd4b... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:51fa86b8ae4890e55ca6f2b... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:7d9d7a38a79e6ba660beb24... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:33120713fcca9f1cc623249... Auth tag validation likely failed.
+[Encryption] Decryption failed. Ciphertext prefix: enc:v1:7bcf455597fd9b9019c45cf... Auth tag validation likely failed.
+23:54:23.725 [AUTO] auto/subscription: no plan-included connection has verified quota headroom; returning an empty pool rather than falling back to paid capacity.
+23:54:23.970 [AUTO] auto/zai matched no connected models; returning an empty pool.
+[ModelSync] Codex profile auto-sync skipped for arcee-ai: catalog_http_503
+[ModelSync] Claude profile auto-sync skipped for arcee-ai: catalog_http_503
+[ModelSync] Codex profile auto-sync skipped for arcee-ai: catalog_http_503
+[ModelSync] Claude profile auto-sync skipped for arcee-ai: catalog_http_503
+[ModelSync] Starting model sync cycle — 58 connection(s)
+[ModelSync] main (529b3845): ✓ 14 models
+[ModelSync] main (4fe2d236): sync returned 424
+[ModelSync] main (36f75345): sync returned 424
+[ModelSync] main (538949b4): sync returned 502
+[ModelSync] main (b97e1a66): ✓ 0 models
+[ModelSync] main (c230e102): ✓ 11 models
+[ModelSync] main (8a8b5505): ✓ 2 models
+[ModelSync] main (e9260baf): ✓ 9 models
+[ModelSync] google (6424c820): ✓ 6 models
+[ModelSync] Davide Zavattero (02b37f07): ✓ 440 models
+23:54:30.204 [SYNC] 22 combo step(s) pin models missing from the ollama-cloud catalog: Chat/Medium -> ollama-cloud/minimax-m2.7, Chat/Medium -> ollama-cloud/mistral-large-3:675b, Chat/Medium -> ollama-cloud/nemotron-3-nano:30b, Chat/Medium -> ollama-cloud/deepseek-v4-flash, Chat/Medium -> ollama-cloud/deepseek-v4-flash-high, Chat/Medium -> ollama-cloud/deepseek-v4-flash-low, Chat/Medium -> ollama-cloud/deepseek-v4-flash-max, Chat/Medium -> ollama-cloud/deepseek-v4-flash-medium, Chat/Medium -> ollama-cloud/deepseek-v4-flash-none, Chat/Medium -> ollama-cloud/deepseek-v4-pro, Chat/Medium -> ollama-cloud/deepseek-v4-pro-high, Chat/Medium -> ollama-cloud/deepseek-v4-pro-low, Chat/Medium -> ollama-cloud/deepseek-v4-pro-max, Chat/Medium -> ollama-cloud/deepseek-v4-pro-medium, Chat/Medium -> ollama-cloud/deepseek-v4-pro-none, Chat/Medium -> ollama-cloud/glm-5.1, Chat/Medium -> ollama-cloud/glm-5.1-high, Chat/Medium -> ollama-cloud/glm-5.1-low, Chat/Medium -> ollama-cloud/glm-5.1-max, Chat/Medium -> ollama-cloud/glm-5.1-medium, Chat/Medium -> ollama-cloud/glm-5.1-none, Chat/Medium -> ollama-cloud/qwen3.5:397b
+[ModelSync] main (911c4210): ✓ 24 models
+23:54:30.497 [SYNC] 46 combo step(s) pin models missing from the github catalog: Chat/Medium -> github/auto, Chat/Medium -> github/auto, Chat/Medium -> github/claude-sonnet-5, Chat/Medium -> github/claude-sonnet-5-high, Chat/Medium -> github/claude-sonnet-5-max, Chat/Medium -> github/claude-sonnet-5-medium, Chat/Medium -> github/claude-sonnet-5-5, Chat/Medium -> github/claude-sonnet-5-5-high, Chat/Medium -> github/claude-sonnet-5-5-low, Chat/Medium -> github/claude-sonnet-5-5-medium, Chat/Medium -> github/claude-sonnet-5-5-xhigh, Chat/Medium -> github/gemini-3.8-flash, Chat/Medium -> github/gemini-3.8-flash-high, Chat/Medium -> github/gemini-3.8-flash-low, Chat/Medium -> github/gemini-3.8-flash-medium, Chat/Medium -> github/gpt-5.6-luna, Chat/Medium -> github/gpt-5.6-luna-high, Chat/Medium -> github/gpt-5.6-luna-low, Chat/Medium -> github/gpt-5.6-luna-max, Chat/Medium -> github/gpt-5.6-luna-medium, Chat/Medium -> github/gpt-5.6-luna-none, Chat/Medium -> github/gpt-5.6-luna-xhigh, Chat/Medium -> github/gpt-5.6-sol, Chat/Medium -> github/gpt-5.6-sol-high, Chat/Medium -> github/gpt-5.6-sol-low, Chat/Medium -> github/gpt-5.6-sol-max, Chat/Medium -> github/gpt-5.6-sol-medium, Chat/Medium -> github/gpt-5.6-sol-none, Chat/Medium -> github/gpt-5.6-sol-xhigh, Chat/Medium -> github/gpt-5.6-terra, Chat/Medium -> github/gpt-5.6-terra-high, Chat/Medium -> github/gpt-5.6-terra-low, Chat/Medium -> github/gpt-5.6-terra-max, Chat/Medium -> github/gpt-5.6-terra-medium, Chat/Medium -> github/gpt-5.6-terra-none, Chat/Medium -> github/gpt-5.6-terra-xhigh, Chat/Medium -> github/gpt-6-astra, Chat/Medium -> github/gpt-6-astra-high, Chat/Medium -> github/gpt-6-astra-low, Chat/Medium -> github/gpt-6-astra-medium, Chat/Medium -> github/gpt-6-astra-xhigh, Chat/Medium -> github/grok-4.6, Chat/Medium -> github/kimi-k3, Chat/Medium -> github/kimi-k3-high, Chat/Medium -> github/kimi-k3-low, Chat/Medium -> github/kimi-k3-max
+[ModelSync] github (61c9d98a): ✓ 2 models
+[modelMetadataRegistry] findInsensitive: 8 case-insensitive key collision(s) — keeping first-seen value, later ones discarded. Keys: "moonshotai/kimi-k3.1-pro" ("moonshotai/kimi-k3.1-pro" vs "moonshotai/Kimi-K3.1-Pro"), "moonshotai/kimi-k3" ("moonshotai/kimi-k3" vs "moonshotai/Kimi-K3"), "qwen/qwen3.5-397b-a17b" ("qwen/qwen3.5-397b-a17b" vs "Qwen/Qwen3.5-397B-A17B"), "qwen/qwen3.5-9b" ("qwen/qwen3.5-9b" vs "Qwen/Qwen3.5-9B"), "qwen/qwen3.7-max" ("qwen/qwen3.7-max" vs "Qwen/Qwen3.7-Max"), …
+[ModelSync] github (b3c2dbf7): ✓ 21 models
+23:54:30.804 [SYNC] 14 combo step(s) pin models missing from the antigravity catalog: Chat/Rapido -> antigravity/gemini-3.1-pro-low, Chat/Rapido -> antigravity/gemini-pro-agent, Chat/Rapido -> agy/gemini-3.1-pro-low, Chat/Rapido -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-pro-agent, Chat/Ultimate -> antigravity/gemini-pro-agent, Chat/Ultimate -> agy/gemini-3.1-pro-low, Chat/Ultimate -> antigravity/gemini-3.1-pro-low, Chat/Ultimate -> antigravity/gemini-4-argon-high, Chat/Ultimate -> antigravity/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-high, Chat/Medium-v4 -> antigravity/gemini-3.7-flash-medium, Chat/Medium-v4 -> antigravity/gemini-pro-agent
+[ModelSync] davidezavattero6@gmail.com (9b768585): ✓ 14 models
+[ModelSync] main (6ba55af2): ✓ 6 models
+23:54:31.297 [SYNC] 168 combo step(s) pin models missing from the zenmux catalog: Chat/Medium -> zenmux/claude-sonnet, Chat/Medium -> zenmux/claude-sonnet-high, Chat/Medium -> zenmux/claude-sonnet-low, Chat/Medium -> zenmux/claude-sonnet-medium, Chat/Medium -> zenmux/claude-sonnet-preview, Chat/Medium -> zenmux/claude-sonnet-turbo, Chat/Medium -> zenmux/claude-sonnet-v4, Chat/Medium -> zenmux/claude-sonnet-v3, Chat/Medium -> zenmux/claude-opus, Chat/Medium -> zenmux/claude-opus-high, Chat/Medium -> zenmux/claude-opus-low, Chat/Medium -> zenmux/claude-opus-medium, Chat/Medium -> zenmux/claude-opus-preview, Chat/Medium -> zenmux/claude-opus-turbo, Chat/Medium -> zenmux/claude-opus-v4, Chat/Medium -> zenmux/claude-opus-v3, Chat/Medium -> zenmux/claude-haiku, Chat/Medium -> zenmux/claude-haiku-high, Chat/Medium -> zenmux/claude-haiku-low, Chat/Medium -> zenmux/claude-haiku-medium, Chat/Medium -> zenmux/claude-haiku-preview, Chat/Medium -> zenmux/claude-haiku-turbo, Chat/Medium -> zenmux/claude-haiku-v4, Chat/Medium -> zenmux/claude-haiku-v3, Chat/Medium -> zenmux/gemini-flash, Chat/Medium -> zenmux/gemini-flash-high, Chat/Medium -> zenmux/gemini-flash-low, Chat/Medium -> zenmux/gemini-flash-medium, Chat/Medium -> zenmux/gemini-flash-preview, Chat/Medium -> zenmux/gemini-flash-turbo, Chat/Medium -> zenmux/gemini-flash-v4, Chat/Medium -> zenmux/gemini-flash-v3, Chat/Medium -> zenmux/gemini-pro, Chat/Medium -> zenmux/gemini-pro-high, Chat/Medium -> zenmux/gemini-pro-low, Chat/Medium -> zenmux/gemini-pro-medium, Chat/Medium -> zenmux/gemini-pro-preview, Chat/Medium -> zenmux/gemini-pro-turbo, Chat/Medium -> zenmux/gemini-pro-v4, Chat/Medium -> zenmux/gemini-pro-v3, Chat/Medium -> zenmux/gemini-argon, Chat/Medium -> zenmux/gemini-argon-high, Chat/Medium -> zenmux/gemini-argon-low, Chat/Medium -> zenmux/gemini-argon-medium, Chat/Medium -> zenmux/gemini-argon-preview, Chat/Medium -> zenmux/gemini-argon-turbo, Chat/Medium -> zenmux/gemini-argon-v4, Chat/Medium -> zenmux/gemini-argon-v3, Chat/Medium -> zenmux/deepseek-chat, Chat/Medium -> zenmux/deepseek-chat-high, Chat/Medium -> zenmux/deepseek-chat-low, Chat/Medium -> zenmux/deepseek-chat-medium, Chat/Medium -> zenmux/deepseek-chat-preview, Chat/Medium -> zenmux/deepseek-chat-turbo, Chat/Medium -> zenmux/deepseek-chat-v4, Chat/Medium -> zenmux/deepseek-chat-v3, Chat/Medium -> zenmux/deepseek-pro, Chat/Medium -> zenmux/deepseek-pro-high, Chat/Medium -> zenmux/deepseek-pro-low, Chat/Medium -> zenmux/deepseek-pro-medium, Chat/Medium -> zenmux/deepseek-pro-preview, Chat/Medium -> zenmux/deepseek-pro-turbo, Chat/Medium -> zenmux/deepseek-pro-v4, Chat/Medium -> zenmux/deepseek-pro-v3, Chat/Medium -> zenmux/deepseek-r1, Chat/Medium -> zenmux/deepseek-r1-high, Chat/Medium -> zenmux/deepseek-r1-low, Chat/Medium -> zenmux/deepseek-r1-medium, Chat/Medium -> zenmux/deepseek-r1-preview, Chat/Medium -> zenmux/deepseek-r1-turbo, Chat/Medium -> zenmux/deepseek-r1-v4, Chat/Medium -> zenmux/deepseek-r1-v3, Chat/Medium -> zenmux/deepseek-flash, Chat/Medium -> zenmux/deepseek-flash-high, Chat/Medium -> zenmux/deepseek-flash-low, Chat/Medium -> zenmux/deepseek-flash-medium, Chat/Medium -> zenmux/deepseek-flash-preview, Chat/Medium -> zenmux/deepseek-flash-turbo, Chat/Medium -> zenmux/deepseek-flash-v4, Chat/Medium -> zenmux/deepseek-flash-v3, Chat/Medium -> zenmux/gpt-5, Chat/Medium -> zenmux/gpt-5-high, Chat/Medium -> zenmux/gpt-5-low, Chat/Medium -> zenmux/gpt-5-medium, Chat/Medium -> zenmux/gpt-5-preview, Chat/Medium -> zenmux/gpt-5-turbo, Chat/Medium -> zenmux/gpt-5-v4, Chat/Medium -> zenmux/gpt-5-v3, Chat/Medium -> zenmux/gpt-6, Chat/Medium -> zenmux/gpt-6-high, Chat/Medium -> zenmux/gpt-6-low, Chat/Medium -> zenmux/gpt-6-medium, Chat/Medium -> zenmux/gpt-6-preview, Chat/Medium -> zenmux/gpt-6-turbo, Chat/Medium -> zenmux/gpt-6-v4, Chat/Medium -> zenmux/gpt-6-v3, Chat/Medium -> zenmux/gpt-4o, Chat/Medium -> zenmux/gpt-4o-high, Chat/Medium -> zenmux/gpt-4o-low, Chat/Medium -> zenmux/gpt-4o-medium, Chat/Medium -> zenmux/gpt-4o-preview, Chat/Medium -> zenmux/gpt-4o-turbo, Chat/Medium -> zenmux/gpt-4o-v4, Chat/Medium -> zenmux/gpt-4o-v3, Chat/Medium -> zenmux/kimi-k3, Chat/Medium -> zenmux/kimi-k3-high, Chat/Medium -> zenmux/kimi-k3-low, Chat/Medium -> zenmux/kimi-k3-medium, Chat/Medium -> zenmux/kimi-k3-preview, Chat/Medium -> zenmux/kimi-k3-turbo, Chat/Medium -> zenmux/kimi-k3-v4, Chat/Medium -> zenmux/kimi-k3-v3, Chat/Medium -> zenmux/kimi-k2.7, Chat/Medium -> zenmux/kimi-k2.7-high, Chat/Medium -> zenmux/kimi-k2.7-low, Chat/Medium -> zenmux/kimi-k2.7-medium, Chat/Medium -> zenmux/kimi-k2.7-preview, Chat/Medium -> zenmux/kimi-k2.7-turbo, Chat/Medium -> zenmux/kimi-k2.7-v4, Chat/Medium -> zenmux/kimi-k2.7-v3, Chat/Medium -> zenmux/qwen3-flash, Chat/Medium -> zenmux/qwen3-flash-high, Chat/Medium -> zenmux/qwen3-flash-low, Chat/Medium -> zenmux/qwen3-flash-medium, Chat/Medium -> zenmux/qwen3-flash-preview, Chat/Medium -> zenmux/qwen3-flash-turbo, Chat/Medium -> zenmux/qwen3-flash-v4, Chat/Medium -> zenmux/qwen3-flash-v3, Chat/Medium -> zenmux/qwen3-max, Chat/Medium -> zenmux/qwen3-max-high, Chat/Medium -> zenmux/qwen3-max-low, Chat/Medium -> zenmux/qwen3-max-medium, Chat/Medium -> zenmux/qwen3-max-preview, Chat/Medium -> zenmux/qwen3-max-turbo, Chat/Medium -> zenmux/qwen3-max-v4, Chat/Medium -> zenmux/qwen3-max-v3, Chat/Medium -> zenmux/glm-5, Chat/Medium -> zenmux/glm-5-high, Chat/Medium -> zenmux/glm-5-low, Chat/Medium -> zenmux/glm-5-medium, Chat/Medium -> zenmux/glm-5-preview, Chat/Medium -> zenmux/glm-5-turbo, Chat/Medium -> zenmux/glm-5-v4, Chat/Medium -> zenmux/glm-5-v3, Chat/Medium -> zenmux/grok-4, Chat/Medium -> zenmux/grok-4-high, Chat/Medium -> zenmux/grok-4-low, Chat/Medium -> zenmux/grok-4-medium, Chat/Medium -> zenmux/grok-4-preview, Chat/Medium -> zenmux/grok-4-turbo, Chat/Medium -> zenmux/grok-4-v4, Chat/Medium -> zenmux/grok-4-v3, Chat/Medium -> zenmux/llama-4, Chat/Medium -> zenmux/llama-4-high, Chat/Medium -> zenmux/llama-4-low, Chat/Medium -> zenmux/llama-4-medium, Chat/Medium -> zenmux/llama-4-preview, Chat/Medium -> zenmux/llama-4-turbo, Chat/Medium -> zenmux/llama-4-v4, Chat/Medium -> zenmux/llama-4-v3, Chat/Medium -> zenmux/mistral-large, Chat/Medium -> zenmux/mistral-large-high, Chat/Medium -> zenmux/mistral-large-low, Chat/Medium -> zenmux/mistral-large-medium, Chat/Medium -> zenmux/mistral-large-preview, Chat/Medium -> zenmux/mistral-large-turbo, Chat/Medium -> zenmux/mistral-large-v4, Chat/Medium -> zenmux/mistral-large-v3
+[ModelSync] main (32abd8bf): ✓ 208 models
+23:54:31.465 [SYNC] 9 combo step(s) pin models missing from the openadapter catalog: Chat/Medium -> openadapter/free/inkling, Chat/Medium -> openadapter/free/inkling-small, Chat/Medium -> openadapter/free/laguna-s-2-1, Chat/Medium -> openadapter/free/laguna-xs-2-1, Chat/Medium -> openadapter/free/lfm-2-5-2-6b, Chat/Medium -> openadapter/free/nemotron-3-super-120b-a12b, Chat/Medium -> openadapter/free/nemotron-3-5-content-safety, Chat/Medium -> openadapter/free/xing4-0-29b-a4b, Chat/Medium -> openadapter/glm-4.7
+[ModelSync] main (a3840622): ✓ 102 models
+23:54:32.458 [SYNC] 168 combo step(s) pin models missing from the kilo-gateway catalog: Chat/Medium -> kilo-gateway/claude-sonnet, Chat/Medium -> kilo-gateway/claude-sonnet-high, Chat/Medium -> kilo-gateway/claude-sonnet-low, Chat/Medium -> kilo-gateway/claude-sonnet-medium, Chat/Medium -> kilo-gateway/claude-sonnet-preview, Chat/Medium -> kilo-gateway/claude-sonnet-turbo, Chat/Medium -> kilo-gateway/claude-sonnet-v4, Chat/Medium -> kilo-gateway/claude-sonnet-v3, Chat/Medium -> kilo-gateway/claude-opus, Chat/Medium -> kilo-gateway/claude-opus-high, Chat/Medium -> kilo-gateway/claude-opus-low, Chat/Medium -> kilo-gateway/claude-opus-medium, Chat/Medium -> kilo-gateway/claude-opus-preview, Chat/Medium -> kilo-gateway/claude-opus-turbo, Chat/Medium -> kilo-gateway/claude-opus-v4, Chat/Medium -> kilo-gateway/claude-opus-v3, Chat/Medium -> kilo-gateway/claude-haiku, Chat/Medium -> kilo-gateway/claude-haiku-high, Chat/Medium -> kilo-gateway/claude-haiku-low, Chat/Medium -> kilo-gateway/claude-haiku-medium, Chat/Medium -> kilo-gateway/claude-haiku-preview, Chat/Medium -> kilo-gateway/claude-haiku-turbo, Chat/Medium -> kilo-gateway/claude-haiku-v4, Chat/Medium -> kilo-gateway/claude-haiku-v3, Chat/Medium -> kilo-gateway/gemini-flash, Chat/Medium -> kilo-gateway/gemini-flash-high, Chat/Medium -> kilo-gateway/gemini-flash-low, Chat/Medium -> kilo-gateway/gemini-flash-medium, Chat/Medium -> kilo-gateway/gemini-flash-preview, Chat/Medium -> kilo-gateway/gemini-flash-turbo, Chat/Medium -> kilo-gateway/gemini-flash-v4, Chat/Medium -> kilo-gateway/gemini-flash-v3, Chat/Medium -> kilo-gateway/gemini-pro, Chat/Medium -> kilo-gateway/gemini-pro-high, Chat/Medium -> kilo-gateway/gemini-pro-low, Chat/Medium -> kilo-gateway/gemini-pro-medium, Chat/Medium -> kilo-gateway/gemini-pro-preview, Chat/Medium -> kilo-gateway/gemini-pro-turbo, Chat/Medium -> kilo-gateway/gemini-pro-v4, Chat/Medium -> kilo-gateway/gemini-pro-v3, Chat/Medium -> kilo-gateway/gemini-argon, Chat/Medium -> kilo-gateway/gemini-argon-high, Chat/Medium -> kilo-gateway/gemini-argon-low, Chat/Medium -> kilo-gateway/gemini-argon-medium, Chat/Medium -> kilo-gateway/gemini-argon-preview, Chat/Medium -> kilo-gateway/gemini-argon-turbo, Chat/Medium -> kilo-gateway/gemini-argon-v4, Chat/Medium -> kilo-gateway/gemini-argon-v3, Chat/Medium -> kilo-gateway/deepseek-chat, Chat/Medium -> kilo-gateway/deepseek-chat-high, Chat/Medium -> kilo-gateway/deepseek-chat-low, Chat/Medium -> kilo-gateway/deepseek-chat-medium, Chat/Medium -> kilo-gateway/deepseek-chat-preview, Chat/Medium -> kilo-gateway/deepseek-chat-turbo, Chat/Medium -> kilo-gateway/deepseek-chat-v4, Chat/Medium -> kilo-gateway/deepseek-chat-v3, Chat/Medium -> kilo-gateway/deepseek-pro, Chat/Medium -> kilo-gateway/deepseek-pro-high, Chat/Medium -> kilo-gateway/deepseek-pro-low, Chat/Medium -> kilo-gateway/deepseek-pro-medium, Chat/Medium -> kilo-gateway/deepseek-pro-preview, Chat/Medium -> kilo-gateway/deepseek-pro-turbo, Chat/Medium -> kilo-gateway/deepseek-pro-v4, Chat/Medium -> kilo-gateway/deepseek-pro-v3, Chat/Medium -> kilo-gateway/deepseek-r1, Chat/Medium -> kilo-gateway/deepseek-r1-high, Chat/Medium -> kilo-gateway/deepseek-r1-low, Chat/Medium -> kilo-gateway/deepseek-r1-medium, Chat/Medium -> kilo-gateway/deepseek-r1-preview, Chat/Medium -> kilo-gateway/deepseek-r1-turbo, Chat/Medium -> kilo-gateway/deepseek-r1-v4, Chat/Medium -> kilo-gateway/deepseek-r1-v3, Chat/Medium -> kilo-gateway/deepseek-flash, Chat/Medium -> kilo-gateway/deepseek-flash-high, Chat/Medium -> kilo-gateway/deepseek-flash-low, Chat/Medium -> kilo-gateway/deepseek-flash-medium, Chat/Medium -> kilo-gateway/deepseek-flash-preview, Chat/Medium -> kilo-gateway/deepseek-flash-turbo, Chat/Medium -> kilo-gateway/deepseek-flash-v4, Chat/Medium -> kilo-gateway/deepseek-flash-v3, Chat/Medium -> kilo-gateway/gpt-5, Chat/Medium -> kilo-gateway/gpt-5-high, Chat/Medium -> kilo-gateway/gpt-5-low, Chat/Medium -> kilo-gateway/gpt-5-medium, Chat/Medium -> kilo-gateway/gpt-5-preview, Chat/Medium -> kilo-gateway/gpt-5-turbo, Chat/Medium -> kilo-gateway/gpt-5-v4, Chat/Medium -> kilo-gateway/gpt-5-v3, Chat/Medium -> kilo-gateway/gpt-6, Chat/Medium -> kilo-gateway/gpt-6-high, Chat/Medium -> kilo-gateway/gpt-6-low, Chat/Medium -> kilo-gateway/gpt-6-medium, Chat/Medium -> kilo-gateway/gpt-6-preview, Chat/Medium -> kilo-gateway/gpt-6-turbo, Chat/Medium -> kilo-gateway/gpt-6-v4, Chat/Medium -> kilo-gateway/gpt-6-v3, Chat/Medium -> kilo-gateway/gpt-4o, Chat/Medium -> kilo-gateway/gpt-4o-high, Chat/Medium -> kilo-gateway/gpt-4o-low, Chat/Medium -> kilo-gateway/gpt-4o-medium, Chat/Medium -> kilo-gateway/gpt-4o-preview, Chat/Medium -> kilo-gateway/gpt-4o-turbo, Chat/Medium -> kilo-gateway/gpt-4o-v4, Chat/Medium -> kilo-gateway/gpt-4o-v3, Chat/Medium -> kilo-gateway/kimi-k3, Chat/Medium -> kilo-gateway/kimi-k3-high, Chat/Medium -> kilo-gateway/kimi-k3-low, Chat/Medium -> kilo-gateway/kimi-k3-medium, Chat/Medium -> kilo-gateway/kimi-k3-preview, Chat/Medium -> kilo-gateway/kimi-k3-turbo, Chat/Medium -> kilo-gateway/kimi-k3-v4, Chat/Medium -> kilo-gateway/kimi-k3-v3, Chat/Medium -> kilo-gateway/kimi-k2.7, Chat/Medium -> kilo-gateway/kimi-k2.7-high, Chat/Medium -> kilo-gateway/kimi-k2.7-low, Chat/Medium -> kilo-gateway/kimi-k2.7-medium, Chat/Medium -> kilo-gateway/kimi-k2.7-preview, Chat/Medium -> kilo-gateway/kimi-k2.7-turbo, Chat/Medium -> kilo-gateway/kimi-k2.7-v4, Chat/Medium -> kilo-gateway/kimi-k2.7-v3, Chat/Medium -> kilo-gateway/qwen3-flash, Chat/Medium -> kilo-gateway/qwen3-flash-high, Chat/Medium -> kilo-gateway/qwen3-flash-low, Chat/Medium -> kilo-gateway/qwen3-flash-medium, Chat/Medium -> kilo-gateway/qwen3-flash-preview, Chat/Medium -> kilo-gateway/qwen3-flash-turbo, Chat/Medium -> kilo-gateway/qwen3-flash-v4, Chat/Medium -> kilo-gateway/qwen3-flash-v3, Chat/Medium -> kilo-gateway/qwen3-max, Chat/Medium -> kilo-gateway/qwen3-max-high, Chat/Medium -> kilo-gateway/qwen3-max-low, Chat/Medium -> kilo-gateway/qwen3-max-medium, Chat/Medium -> kilo-gateway/qwen3-max-preview, Chat/Medium -> kilo-gateway/qwen3-max-turbo, Chat/Medium -> kilo-gateway/qwen3-max-v4, Chat/Medium -> kilo-gateway/qwen3-max-v3, Chat/Medium -> kilo-gateway/glm-5, Chat/Medium -> kilo-gateway/glm-5-high, Chat/Medium -> kilo-gateway/glm-5-low, Chat/Medium -> kilo-gateway/glm-5-medium, Chat/Medium -> kilo-gateway/glm-5-preview, Chat/Medium -> kilo-gateway/glm-5-turbo, Chat/Medium -> kilo-gateway/glm-5-v4, Chat/Medium -> kilo-gateway/glm-5-v3, Chat/Medium -> kilo-gateway/grok-4, Chat/Medium -> kilo-gateway/grok-4-high, Chat/Medium -> kilo-gateway/grok-4-low, Chat/Medium -> kilo-gateway/grok-4-medium, Chat/Medium -> kilo-gateway/grok-4-preview, Chat/Medium -> kilo-gateway/grok-4-turbo, Chat/Medium -> kilo-gateway/grok-4-v4, Chat/Medium -> kilo-gateway/grok-4-v3, Chat/Medium -> kilo-gateway/llama-4, Chat/Medium -> kilo-gateway/llama-4-high, Chat/Medium -> kilo-gateway/llama-4-low, Chat/Medium -> kilo-gateway/llama-4-medium, Chat/Medium -> kilo-gateway/llama-4-preview, Chat/Medium -> kilo-gateway/llama-4-turbo, Chat/Medium -> kilo-gateway/llama-4-v4, Chat/Medium -> kilo-gateway/llama-4-v3, Chat/Medium -> kilo-gateway/mistral-large, Chat/Medium -> kilo-gateway/mistral-large-high, Chat/Medium -> kilo-gateway/mistral-large-low, Chat/Medium -> kilo-gateway/mistral-large-medium, Chat/Medium -> kilo-gateway/mistral-large-preview, Chat/Medium -> kilo-gateway/mistral-large-turbo, Chat/Medium -> kilo-gateway/mistral-large-v4, Chat/Medium -> kilo-gateway/mistral-large-v3
+[ModelSync] t3 (32de9341): ✓ 473 models
+[ModelSync] googl (e4286923): ✓ 69 models
+[ModelSync] main (89b5d668): ✓ 42 models
+[ModelSync] main (6f7c383d): ✓ 36 models
+[ModelSync] Key 1 (897f343e): ✓ 754 models
+23:54:32.834 [SYNC] 5 combo step(s) pin models missing from the moonshot catalog: Chat/Rapido -> moonshot/moonshot-v1-8k, Chat/Rapido -> moonshot/moonshot-v1-auto, Chat/Ultimate -> moonshot/moonshot-v1-128k, Chat/Ultimate -> moonshot/moonshot-v1-8k, Chat/Ultimate -> moonshot/moonshot-v1-auto
+[ModelSync] main (70d82e68): ✓ 5 models
+23:54:32.981 [SYNC] 57 combo step(s) pin models missing from the pollinations catalog: Chat/Medium -> pollinations/community/CloudCompile/dots-studio-dots-3-note-preview:free, Chat/Medium -> pollinations/community/CloudCompile/nvidia-nemotron-3-ultra-550b-a55b:free, Chat/Medium -> pollinations/community/CloudCompile/recursive-flint-v1.0:free, Chat/Medium -> pollinations/community/gggff123/Glm-5.3, Chat/Medium -> pollinations/community/gggff123/gpt-5-nano, Chat/Medium -> pollinations/community/kreggscode/jev-test-triage, Chat/Medium -> pollinations/community/MarcosFRG/deepseek-v4.1-flash, Chat/Medium -> pollinations/community/MarcosFRG/gemma-4-31b, Chat/Medium -> pollinations/community/MarcosFRG/glm-5.3, Chat/Medium -> pollinations/community/pegalink/gemini-3.5-flash-lite, Chat/Medium -> pollinations/community/pegalink/jimmy, Chat/Medium -> pollinations/community/Saauf/minimax-m3.1-flash, Chat/Medium -> pollinations/community/Saauf/nemotron-3.5-super-vl, Chat/Medium -> pollinations/community/scriptsnsenses-sys/deepseek-v4-flash-0731, Chat/Medium -> pollinations/community/scriptsnsenses-sys/deepseek-v4.1-flash, Chat/Medium -> pollinations/community/sharktide/inferenceport-ai-lightning-image-turbo, Chat/Medium -> pollinations/community/sonofstrange/gpt-6.1-sol-quest, Chat/Medium -> pollinations/community/tomdacatto/grok-imagine, Chat/Medium -> pollinations/community/vendouple/deepseek-v4-pro, Chat/Medium -> pollinations/community/vendouple/animagine, Chat/Medium -> pollinations/community/vendouple/gemini-3.8-flash, Chat/Medium -> pollinations/community/vendouple/glm-5.3-flash, Chat/Medium -> pollinations/community/vendouple/nano-banana-pro, Chat/Medium -> pollinations/community/YoannDev90/vercel-beam:free, Chat/Medium -> pollinations/community/ZapGaming/llama3.1-8b-xturbo, Chat/Medium -> pollinations/community/ZapGaming/mix-router, Chat/Medium -> pollinations/lykon/dreamshaper-8-lcm, Chat/Medium -> pollinations/qwen/qwen3.8-2.4t-a95b, Chat/Medium -> pollinations/claude, Chat/Medium -> pollinations/claude-fast, Chat/Medium -> pollinations/deepseek, Chat/Medium -> pollinations/gemini, Chat/Medium -> pollinations/gemini-fast, Chat/Medium -> pollinations/gemini-flash-lite-3.1, Chat/Medium -> pollinations/gemini-large, Chat/Medium -> pollinations/gemini-search, Chat/Medium -> pollinations/glm, Chat/Medium -> pollinations/grok, Chat/Medium -> pollinations/grok-large, Chat/Medium -> pollinations/kimi, Chat/Medium -> pollinations/minimax, Chat/Medium -> pollinations/mistral, Chat/Medium -> pollinations/mistral-large, Chat/Medium -> pollinations/nova, Chat/Medium -> pollinations/nova-fast, Chat/Medium -> pollinations/openai, Chat/Medium -> pollinations/openai-fast, Chat/Medium -> pollinations/openai-large, Chat/Medium -> pollinations/perplexity-fast, Chat/Medium -> pollinations/perplexity-reasoning, Chat/Medium -> pollinations/polly, Chat/Medium -> pollinations/qwen-coder, Chat/Medium -> pollinations/qwen-coder-large, Chat/Medium -> pollinations/qwen-large, Chat/Medium -> pollinations/qwen-safety, Chat/Medium -> pollinations/qwen-vision, Chat/Medium -> pollinations/claude-large
+[ModelSync] main (413ec226): ✓ 180 models
+[ModelSync] main-4 (dfceec11): ✓ 754 models
+[HEALTHZ] GET /healthz event-loop lag 878ms (HTTP 200 is not healthy; busy != ready)
+[ModelSync] main (a8946295): ✓ 68 models
+[ModelSync] main (cc4f1864): ✓ 4 models
+[ModelSync] main (1ecb5bee): ✓ 750 models
+23:54:33.767 [SYNC] 1 combo step(s) pin models missing from the openrouter catalog: Chat/Ultimate -> openrouter/deepseek/deepseek-r1
+[ModelSync] proloco (0498a78a): ✓ 380 models
+[ModelSync] main (4bbe88ba): ✓ 5 models
+[ModelSync] main (5cdc00be): ✓ 38 models
+[ModelSync] main (a0ac5926): ✓ 25 models
+[ModelSync] main (2357b308): ✓ 9 models
+[ModelSync] Key 2 (5170e7cb): ✓ 754 models
+[ModelSync] amazon-q (21b7a451): ✓ 1 models
+[ModelSync] kimi-coding (c29299a8): ✓ 6 models
+[ModelSync] main (ef6f6ac7): sync returned 400
+[ModelSync] main-2 (b8baa94a): ✓ 151 models
+[ModelSync] github (105211b1): ✓ 6 models
+Error fetching models from provider { provider: 'blackbox', errorText: '' }
+[ModelSync] main (47dc4c1a): sync returned 502
+[ModelSync] kimi-coding (587fed8d): ✓ 6 models
+23:54:35.636 [SYNC] 6 combo step(s) pin models missing from the agy catalog: Chat/Rapido -> agy/gemini-3.1-pro-low, Chat/Rapido -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-3.1-pro-low, Chat/Ultimate -> agy/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-high
+[ModelSync] davidezavattero6@gmail.com (b90e28a4): ✓ 14 models
+[ModelSync] github (347a2b4c): sync returned 502
+23:54:36.524 [SYNC] 1 combo step(s) pin models missing from the openrouter catalog: Chat/Ultimate -> openrouter/deepseek/deepseek-r1
+[ModelSync] github (b4fc5ed3): ✓ 380 models
+23:54:36.707 [SYNC] 14 combo step(s) pin models missing from the antigravity catalog: Chat/Rapido -> antigravity/gemini-3.1-pro-low, Chat/Rapido -> antigravity/gemini-pro-agent, Chat/Rapido -> agy/gemini-3.1-pro-low, Chat/Rapido -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-pro-agent, Chat/Ultimate -> antigravity/gemini-pro-agent, Chat/Ultimate -> agy/gemini-3.1-pro-low, Chat/Ultimate -> antigravity/gemini-3.1-pro-low, Chat/Ultimate -> antigravity/gemini-4-argon-high, Chat/Ultimate -> antigravity/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-high, Chat/Medium-v4 -> antigravity/gemini-3.7-flash-medium, Chat/Medium-v4 -> antigravity/gemini-pro-agent
+[ModelSync] davide@prolocoprali.it (52207893): ✓ 10 models
+[ModelSync] main (f4a7a47f): ✓ 37 models
+[ModelSync] main (1464c513): ✓ 21 models
+[ModelSync] main-2 (56f5f3ca): ✓ 2 models
+[ModelSync] amazon-q (4d98df50): ✓ 1 models
+[ModelSync] Davide Zavattero (2a9d01c6): ✓ 440 models
+[ModelSync] amazon-q (d7bf0b3c): ✓ 1 models
+[ModelSync] amazon-q (71f997d6): ✓ 1 models
+23:54:37.581 [SYNC] 6 combo step(s) pin models missing from the agy catalog: Chat/Rapido -> agy/gemini-3.1-pro-low, Chat/Rapido -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-pro-agent, Chat/Ultimate -> agy/gemini-3.1-pro-low, Chat/Ultimate -> agy/gemini-4-argon-medium, Chat/Ultimate -> agy/gemini-4-argon-high
+[ModelSync] davide@prolocoprali.it (c4430370): ✓ 10 models
+[ModelSync] amazon-q (63436c0f): ✓ 1 models
+[ModelSync] amazon-q (d96ff985): ✓ 1 models
+23:54:38.353 [SYNC] 168 combo step(s) pin models missing from the kilo-gateway catalog: Chat/Medium -> kilo-gateway/claude-sonnet, Chat/Medium -> kilo-gateway/claude-sonnet-high, Chat/Medium -> kilo-gateway/claude-sonnet-low, Chat/Medium -> kilo-gateway/claude-sonnet-medium, Chat/Medium -> kilo-gateway/claude-sonnet-preview, Chat/Medium -> kilo-gateway/claude-sonnet-turbo, Chat/Medium -> kilo-gateway/claude-sonnet-v4, Chat/Medium -> kilo-gateway/claude-sonnet-v3, Chat/Medium -> kilo-gateway/claude-opus, Chat/Medium -> kilo-gateway/claude-opus-high, Chat/Medium -> kilo-gateway/claude-opus-low, Chat/Medium -> kilo-gateway/claude-opus-medium, Chat/Medium -> kilo-gateway/claude-opus-preview, Chat/Medium -> kilo-gateway/claude-opus-turbo, Chat/Medium -> kilo-gateway/claude-opus-v4, Chat/Medium -> kilo-gateway/claude-opus-v3, Chat/Medium -> kilo-gateway/claude-haiku, Chat/Medium -> kilo-gateway/claude-haiku-high, Chat/Medium -> kilo-gateway/claude-haiku-low, Chat/Medium -> kilo-gateway/claude-haiku-medium, Chat/Medium -> kilo-gateway/claude-haiku-preview, Chat/Medium -> kilo-gateway/claude-haiku-turbo, Chat/Medium -> kilo-gateway/claude-haiku-v4, Chat/Medium -> kilo-gateway/claude-haiku-v3, Chat/Medium -> kilo-gateway/gemini-flash, Chat/Medium -> kilo-gateway/gemini-flash-high, Chat/Medium -> kilo-gateway/gemini-flash-low, Chat/Medium -> kilo-gateway/gemini-flash-medium, Chat/Medium -> kilo-gateway/gemini-flash-preview, Chat/Medium -> kilo-gateway/gemini-flash-turbo, Chat/Medium -> kilo-gateway/gemini-flash-v4, Chat/Medium -> kilo-gateway/gemini-flash-v3, Chat/Medium -> kilo-gateway/gemini-pro, Chat/Medium -> kilo-gateway/gemini-pro-high, Chat/Medium -> kilo-gateway/gemini-pro-low, Chat/Medium -> kilo-gateway/gemini-pro-medium, Chat/Medium -> kilo-gateway/gemini-pro-preview, Chat/Medium -> kilo-gateway/gemini-pro-turbo, Chat/Medium -> kilo-gateway/gemini-pro-v4, Chat/Medium -> kilo-gateway/gemini-pro-v3, Chat/Medium -> kilo-gateway/gemini-argon, Chat/Medium -> kilo-gateway/gemini-argon-high, Chat/Medium -> kilo-gateway/gemini-argon-low, Chat/Medium -> kilo-gateway/gemini-argon-medium, Chat/Medium -> kilo-gateway/gemini-argon-preview, Chat/Medium -> kilo-gateway/gemini-argon-turbo, Chat/Medium -> kilo-gateway/gemini-argon-v4, Chat/Medium -> kilo-gateway/gemini-argon-v3, Chat/Medium -> kilo-gateway/deepseek-chat, Chat/Medium -> kilo-gateway/deepseek-chat-high, Chat/Medium -> kilo-gateway/deepseek-chat-low, Chat/Medium -> kilo-gateway/deepseek-chat-medium, Chat/Medium -> kilo-gateway/deepseek-chat-preview, Chat/Medium -> kilo-gateway/deepseek-chat-turbo, Chat/Medium -> kilo-gateway/deepseek-chat-v4, Chat/Medium -> kilo-gateway/deepseek-chat-v3, Chat/Medium -> kilo-gateway/deepseek-pro, Chat/Medium -> kilo-gateway/deepseek-pro-high, Chat/Medium -> kilo-gateway/deepseek-pro-low, Chat/Medium -> kilo-gateway/deepseek-pro-medium, Chat/Medium -> kilo-gateway/deepseek-pro-preview, Chat/Medium -> kilo-gateway/deepseek-pro-turbo, Chat/Medium -> kilo-gateway/deepseek-pro-v4, Chat/Medium -> kilo-gateway/deepseek-pro-v3, Chat/Medium -> kilo-gateway/deepseek-r1, Chat/Medium -> kilo-gateway/deepseek-r1-high, Chat/Medium -> kilo-gateway/deepseek-r1-low, Chat/Medium -> kilo-gateway/deepseek-r1-medium, Chat/Medium -> kilo-gateway/deepseek-r1-preview, Chat/Medium -> kilo-gateway/deepseek-r1-turbo, Chat/Medium -> kilo-gateway/deepseek-r1-v4, Chat/Medium -> kilo-gateway/deepseek-r1-v3, Chat/Medium -> kilo-gateway/deepseek-flash, Chat/Medium -> kilo-gateway/deepseek-flash-high, Chat/Medium -> kilo-gateway/deepseek-flash-low, Chat/Medium -> kilo-gateway/deepseek-flash-medium, Chat/Medium -> kilo-gateway/deepseek-flash-preview, Chat/Medium -> kilo-gateway/deepseek-flash-turbo, Chat/Medium -> kilo-gateway/deepseek-flash-v4, Chat/Medium -> kilo-gateway/deepseek-flash-v3, Chat/Medium -> kilo-gateway/gpt-5, Chat/Medium -> kilo-gateway/gpt-5-high, Chat/Medium -> kilo-gateway/gpt-5-low, Chat/Medium -> kilo-gateway/gpt-5-medium, Chat/Medium -> kilo-gateway/gpt-5-preview, Chat/Medium -> kilo-gateway/gpt-5-turbo, Chat/Medium -> kilo-gateway/gpt-5-v4, Chat/Medium -> kilo-gateway/gpt-5-v3, Chat/Medium -> kilo-gateway/gpt-6, Chat/Medium -> kilo-gateway/gpt-6-high, Chat/Medium -> kilo-gateway/gpt-6-low, Chat/Medium -> kilo-gateway/gpt-6-medium, Chat/Medium -> kilo-gateway/gpt-6-preview, Chat/Medium -> kilo-gateway/gpt-6-turbo, Chat/Medium -> kilo-gateway/gpt-6-v4, Chat/Medium -> kilo-gateway/gpt-6-v3, Chat/Medium -> kilo-gateway/gpt-4o, Chat/Medium -> kilo-gateway/gpt-4o-high, Chat/Medium -> kilo-gateway/gpt-4o-low, Chat/Medium -> kilo-gateway/gpt-4o-medium, Chat/Medium -> kilo-gateway/gpt-4o-preview, Chat/Medium -> kilo-gateway/gpt-4o-turbo, Chat/Medium -> kilo-gateway/gpt-4o-v4, Chat/Medium -> kilo-gateway/gpt-4o-v3, Chat/Medium -> kilo-gateway/kimi-k3, Chat/Medium -> kilo-gateway/kimi-k3-high, Chat/Medium -> kilo-gateway/kimi-k3-low, Chat/Medium -> kilo-gateway/kimi-k3-medium, Chat/Medium -> kilo-gateway/kimi-k3-preview, Chat/Medium -> kilo-gateway/kimi-k3-turbo, Chat/Medium -> kilo-gateway/kimi-k3-v4, Chat/Medium -> kilo-gateway/kimi-k3-v3, Chat/Medium -> kilo-gateway/kimi-k2.7, Chat/Medium -> kilo-gateway/kimi-k2.7-high, Chat/Medium -> kilo-gateway/kimi-k2.7-low, Chat/Medium -> kilo-gateway/kimi-k2.7-medium, Chat/Medium -> kilo-gateway/kimi-k2.7-preview, Chat/Medium -> kilo-gateway/kimi-k2.7-turbo, Chat/Medium -> kilo-gateway/kimi-k2.7-v4, Chat/Medium -> kilo-gateway/kimi-k2.7-v3, Chat/Medium -> kilo-gateway/qwen3-flash, Chat/Medium -> kilo-gateway/qwen3-flash-high, Chat/Medium -> kilo-gateway/qwen3-flash-low, Chat/Medium -> kilo-gateway/qwen3-flash-medium, Chat/Medium -> kilo-gateway/qwen3-flash-preview, Chat/Medium -> kilo-gateway/qwen3-flash-turbo, Chat/Medium -> kilo-gateway/qwen3-flash-v4, Chat/Medium -> kilo-gateway/qwen3-flash-v3, Chat/Medium -> kilo-gateway/qwen3-max, Chat/Medium -> kilo-gateway/qwen3-max-high, Chat/Medium -> kilo-gateway/qwen3-max-low, Chat/Medium -> kilo-gateway/qwen3-max-medium, Chat/Medium -> kilo-gateway/qwen3-max-preview, Chat/Medium -> kilo-gateway/qwen3-max-turbo, Chat/Medium -> kilo-gateway/qwen3-max-v4, Chat/Medium -> kilo-gateway/qwen3-max-v3, Chat/Medium -> kilo-gateway/glm-5, Chat/Medium -> kilo-gateway/glm-5-high, Chat/Medium -> kilo-gateway/glm-5-low, Chat/Medium -> kilo-gateway/glm-5-medium, Chat/Medium -> kilo-gateway/glm-5-preview, Chat/Medium -> kilo-gateway/glm-5-turbo, Chat/Medium -> kilo-gateway/glm-5-v4, Chat/Medium -> kilo-gateway/glm-5-v3, Chat/Medium -> kilo-gateway/grok-4, Chat/Medium -> kilo-gateway/grok-4-high, Chat/Medium -> kilo-gateway/grok-4-low, Chat/Medium -> kilo-gateway/grok-4-medium, Chat/Medium -> kilo-gateway/grok-4-preview, Chat/Medium -> kilo-gateway/grok-4-turbo, Chat/Medium -> kilo-gateway/grok-4-v4, Chat/Medium -> kilo-gateway/grok-4-v3, Chat/Medium -> kilo-gateway/llama-4, Chat/Medium -> kilo-gateway/llama-4-high, Chat/Medium -> kilo-gateway/llama-4-low, Chat/Medium -> kilo-gateway/llama-4-medium, Chat/Medium -> kilo-gateway/llama-4-preview, Chat/Medium -> kilo-gateway/llama-4-turbo, Chat/Medium -> kilo-gateway/llama-4-v4, Chat/Medium -> kilo-gateway/llama-4-v3, Chat/Medium -> kilo-gateway/mistral-large, Chat/Medium -> kilo-gateway/mistral-large-high, Chat/Medium -> kilo-gateway/mistral-large-low, Chat/Medium -> kilo-gateway/mistral-large-medium, Chat/Medium -> kilo-gateway/mistral-large-preview, Chat/Medium -> kilo-gateway/mistral-large-turbo, Chat/Medium -> kilo-gateway/mistral-large-v4, Chat/Medium -> kilo-gateway/mistral-large-v3
+[ModelSync] main-2 (d0037447): ✓ 473 models
+[ModelSync] main (5750691f): ✓ 151 models
+23:54:38.568 [SYNC] 1 combo step(s) pin models missing from the openrouter catalog: Chat/Ultimate -> openrouter/deepseek/deepseek-r1
+[ModelSync] main (1b466577): ✓ 380 models
+[ModelSync] Cycle complete: 52/58 synced in 9345ms
+{"level":40,"time":"2026-11-14T23:54:57.746Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":1,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 1 entry"}
+[HealthCheck] cline/Davide Zavattero has no refresh token; marking expired (needs re-auth)
+[HEALTHZ] GET /healthz event-loop lag 715ms (HTTP 200 is not healthy; busy != ready)
+[modelMetadataRegistry] findInsensitive: 8 case-insensitive key collision(s) — keeping first-seen value, later ones discarded. Keys: "moonshotai/kimi-k3.1-pro" ("moonshotai/kimi-k3.1-pro" vs "moonshotai/Kimi-K3.1-Pro"), "moonshotai/kimi-k3" ("moonshotai/kimi-k3" vs "moonshotai/Kimi-K3"), "qwen/qwen3.5-397b-a17b" ("qwen/qwen3.5-397b-a17b" vs "Qwen/Qwen3.5-397B-A17B"), "qwen/qwen3.5-9b" ("qwen/qwen3.5-9b" vs "Qwen/Qwen3.5-9B"), "qwen/qwen3.7-max" ("qwen/qwen3.7-max" vs "Qwen/Qwen3.7-Max"), …
+[ConnectionRecovery] proactively restored 3 connection(s) with elapsed cooldown
+{"level":30,"time":"2026-11-14T23:55:14.522Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account 2a9d01c6 error cleared"}
+{"level":30,"time":"2026-11-14T23:55:14.523Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account a19ebbe1 error cleared"}
+{"level":30,"time":"2026-11-14T23:55:14.523Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Account cbb11535 error cleared"}
+[LocalHealthCheck] Starting local provider health check (initial delay 15s)
+[HealthCheck] Refreshing kimi-coding/c29299a8-7b9d-4804-9a1c-4d64fd315821 (token expiring soon)
+[HealthCheck] cline/Davide Zavattero has no refresh token; marking expired (needs re-auth)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kimi Coding token
+[HealthCheck] ✓ kimi-coding/c29299a8-7b9d-4804-9a1c-4d64fd315821 refreshed
+[proxyLogger] Loaded 200 proxy logs from SQLite
+[SSE] Translators initialized
+[INFO] [PLUGIN_SCANNER] scanner.dir_resolved {"dir":"/home/node/.omniroute/plugins","source":"home"}
+[INFO] [PLUGIN_MANAGER] manager.loadAll {"count":0}
+[bottleneck-patch] Applied doExpire fix for Bottleneck v2.19.5
+[bottleneck-patch] Applied _startHeartbeat fix for Bottleneck v2.19.5
+🛡️ [RATE-LIMIT] Loaded 3 explicit + 85 auto-enabled protection(s)
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-14T23:56:32.368Z","service":"omniroute","module":"sse","tag":"HTTP","method":"POST","path":"/v1/chat/completions | openrouter/openrouter/auto | 1 msgs","msg":"📥 POST /v1/chat/completions | openrouter/openrouter/auto | 1 msgs"}
+{"level":40,"time":"2026-11-14T23:56:32.375Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":4355,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 4355 entries"}
+{"level":30,"time":"2026-11-14T23:56:32.397Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: openrouter, Model: openrouter/auto"}
+{"level":30,"time":"2026-11-14T23:56:32.417Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-14T23:56:32.418Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using openrouter account: ***..."}
+[RATE-LIMIT] cid=d5c1f0fb-368c-4cb5-868b-de3e65cbc5c0 provider=openrouter remainingForQueue=30000ms
+[HEALTHZ] GET /healthz event-loop lag 522ms (HTTP 200 is not healthy; busy != ready)
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448"}
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448"}
+[SpendWriter] Flushed 1 cost entry across 1 key(s)
+[DB] WAL passive checkpoint (logFrames=507 checkpointedFrames=507 walMb=4)
+[HealthCheck] Refreshing antigravity/dav*************@******com (token expiring soon)
+[HealthCheck] Refreshing antigravity/dav***@************.it (token expiring soon)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Google token
+[HealthCheck] ✓ antigravity/dav*************@******com refreshed
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Google token
+[HealthCheck] ✓ antigravity/dav***@************.it refreshed
+{"level":40,"time":"2026-11-14T23:58:59.995Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":1,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 1 entry"}
+[DB] WAL passive checkpoint (logFrames=148 checkpointedFrames=148 walMb=4)
+{"level":30,"time":"2026-11-15T00:03:02.737Z","service":"omniroute","module":"sse","tag":"HTTP","method":"POST","path":"/v1/chat/completions | auto | 1 msgs","msg":"📥 POST /v1/chat/completions | auto | 1 msgs"}
+{"level":30,"time":"2026-11-15T00:03:02.822Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Zero-config routing variant: default (model=auto)"}
+[HEALTHZ] event loop stalled 7.5s (rss=909041664, heapUsed=325561232, inflight=0)
+{"level":30,"time":"2026-11-15T00:03:07.166Z","service":"omniroute","module":"sse","tag":"AUTO","msg":"Virtual auto-combo created: auto (65 candidates)"}
+{"level":30,"time":"2026-11-15T00:03:07.168Z","service":"omniroute","module":"sse","tag":"CHAT","msg":"Combo \"auto\" [auto] with 4363 models"}
+{"level":40,"time":"2026-11-15T00:03:07.174Z","service":"omniroute","module":"quota:bounded-map","map":"parse-model-cache","cap":2048,"size":2047,"evicted":1,"overflowInserts":0,"msg":"[boundedMap:parse-model-cache] cap 2048 reached: evicted 1 entry"}
+{"level":30,"time":"2026-11-15T00:03:07.379Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"auto with nested resolution: 4363 total targets"}
+{"level":30,"time":"2026-11-15T00:03:09.622Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Complexity-aware routing: level=trivial score=1 minTier=free tools=false"}
+[HealthCheck] Refreshing amazon-q/71f997d6-d3cc-4461-b919-22a003091b66 (token expiring soon)
+[HEALTHZ] GET /healthz event-loop lag 8326ms (HTTP 200 is not healthy; busy != ready)
+[HealthCheck] [TOKEN_REFRESH] Successfully refreshed Kiro social token
+[HealthCheck] ✓ amazon-q/71f997d6-d3cc-4461-b919-22a003091b66 refreshed
+[combo] bootstrap latency dominant (7570/7598, pool-median: 7570, constant: 0) — scoring runs on guesses
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","reason":"no_enabled_skills"}
+{"level":30,"time":"2026-11-15T00:03:15.325Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Auto selection: kilo-gateway/cohere/north-mini-code:free | intent=medium task=default | strategy=score | ScoreStrategy: score=0.867"}
+{"level":30,"time":"2026-11-15T00:03:17.396Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Context-aware fallback: kept 11922/11924 targets for request requirements"}
+{"level":30,"time":"2026-11-15T00:03:17.411Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:03:17.413Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 1/11922: kilo-gateway/cohere/north-mini-code:free"}
+{"level":30,"time":"2026-11-15T00:03:17.420Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: kilo-gateway, Model: cohere/north-mini-code:free"}
+{"level":30,"time":"2026-11-15T00:03:17.422Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:03:17.440Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:03:17.440Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+❌ kilo-gateway [401]: Your authentication token is invalid. Please sign in again.
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","strategy":"hybrid"}
+[INFO] [MEMORY_RETRIEVAL] memory.retrieval.complete {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","count":0}
+[INFO] [SKILLS_INJECTION] skills.injection.skipped {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","reason":"no_enabled_skills"}
+{"level":40,"time":"2026-11-15T00:03:17.617Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on https://api.kilo.ai/api/gateway/chat/completions - API key may be invalid"}
+{"level":40,"time":"2026-11-15T00:03:17.623Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"401 on connection 32de9341 - key marked as failed (failure #1)"}
+{"level":30,"time":"2026-11-15T00:03:17.697Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Provider kilo-gateway connection 32de9341-dcd5-4e67-98a9-f51beb07327d auth failure (401) — marking for skip on remaining targets (#8133)"}
+{"level":40,"time":"2026-11-15T00:03:17.698Z","service":"omniroute","module":"sse","tag":"COMBO","status":401,"errorBody":"[401]: Your authentication token is invalid. Please sign in again.","msg":"Model kilo-gateway/cohere/north-mini-code:free failed, trying next"}
+{"level":30,"time":"2026-11-15T00:03:17.705Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"session_key=input:sha256:fd2d5... has no available affinity target"}
+{"level":30,"time":"2026-11-15T00:03:17.705Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Trying model 2/11922: kilo-gateway/cohere/north-mini-code:free"}
+{"level":30,"time":"2026-11-15T00:03:17.710Z","service":"omniroute","module":"sse","tag":"ROUTING","msg":"Provider: kilo-gateway, Model: cohere/north-mini-code:free"}
+{"level":30,"time":"2026-11-15T00:03:17.711Z","service":"omniroute","module":"sse","tag":"AUTH","msg":"Using kilo-gateway account: ***..."}
+{"level":30,"time":"2026-11-15T00:03:17.716Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Attempting to resolve combo limits for comboName=auto"}
+{"level":30,"time":"2026-11-15T00:03:17.717Z","service":"omniroute","module":"sse","tag":"CONTEXT","msg":"Combo context limit: 256000 (source=target)"}
+[INFO] [MEMORY_EXTRACTION] memory.extraction.start {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448"}
+[INFO] [GAMIFICATION] events.bonus_awarded {"apiKeyId":"fac6851f-5d6b-46ff-80d1-8c67fe209448","action":"streak_bonus","amount":4,"streak":2}
+{"level":30,"time":"2026-11-15T00:03:19.908Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"Model kilo-gateway/cohere/north-mini-code:free succeeded (2508ms, 1 fallbacks)"}
+{"level":30,"time":"2026-11-15T00:03:19.921Z","service":"omniroute","module":"sse","tag":"COMBO","msg":"combo trace combo-50663ef9-67f0-412e-9758-8569cf5383cf terminal={\"status\":200,\"errorClass\":null} decisions=11922"}

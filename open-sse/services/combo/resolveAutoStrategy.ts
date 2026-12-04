@@ -5,9 +5,20 @@ import {
 } from "../../utils/error.ts";
 import { BudgetExceededError, selectProvider as selectAutoProvider } from "../autoCombo/engine.ts";
 import type { ScoringWeights } from "../autoCombo/scoring.ts";
-import { resolveRequestModePack } from "../autoCombo/requestControls.ts";
-import { selectWithStrategyAsync } from "../autoCombo/routerStrategy.ts";
+
 import { buildDecisionRoutingContext, type DecisionRuntime } from "../decision/factory.ts";
+import {
+  resolveRequestModePack,
+  parseRequestBudgetCap,
+  parseRequestBudgetFallback,
+} from "../autoCombo/requestControls.ts";
+import { getStrategy, selectWithStrategyAsync } from "../autoCombo/routerStrategy.ts";
+import {
+  GlobalNadirStrategyImpl,
+  globalNadirRouteKey,
+  type GlobalNadirPlan,
+} from "../autoCombo/globalNadirStrategy.ts";
+
 import { buildComplexityRoutingHint } from "../autoCombo/complexityRouter";
 import { getModePack } from "../autoCombo/modePacks.ts";
 import { recordComboIntent } from "../comboMetrics.ts";
@@ -292,10 +303,23 @@ export async function resolveAutoStrategyOrder(
       );
       eligibleTargets = filteredByContext;
     } else {
-      log.warn(
-        "COMBO",
-        `Auto strategy: all candidates filtered by approximate context-window policy (est. ${estimatedInputTokens} tokens), falling back to full pool`
+      const unknownContextTargets = eligibleTargets.filter(
+        (target) => getModelContextLimitForModelString(target.modelStr) == null
       );
+      if (unknownContextTargets.length > 0) {
+        log.warn(
+          "COMBO",
+          `Auto strategy: all known context windows are too small (est. ${estimatedInputTokens} tokens); keeping ${unknownContextTargets.length} unknown-context candidates`
+        );
+        eligibleTargets = unknownContextTargets;
+      } else {
+        log.warn(
+          "COMBO",
+          `Auto strategy: all known context windows are too small (est. ${estimatedInputTokens} tokens); keeping largest-context candidates`
+        );
+        const largestContext = Math.max(...eligibleTargets.map((target) => getModelContextLimitForModelString(target.modelStr) ?? 0));
+        eligibleTargets = eligibleTargets.filter((target) => (getModelContextLimitForModelString(target.modelStr) ?? 0) === largestContext);
+      }
     }
 
     eligibleTargets = await expandAutoComboCandidatePool(
@@ -350,9 +374,12 @@ export async function resolveAutoStrategyOrder(
     resetWindowConfig,
     slaPolicy,
     nadirConfig,
+
     decisionConfig,
+    globalNadirConfig,
     accountPreferences,
   } = autoConfig;
+
 
   // Per-request overrides (#6023 / #6024 / #6025 / #3470): X-OmniRoute-Budget,
   // X-OmniRoute-Budget-Fallback and X-OmniRoute-Mode headers (threaded via
@@ -385,6 +412,62 @@ export async function resolveAutoStrategyOrder(
         requestModePack.override ? (requestModePack.modePack ?? "balanced") : "—"
       }, budgetCap=${requestBudgetCap ?? "—"}, budgetFallback=${requestBudgetFallback ?? "—"})`
     );
+  }
+
+  // Resolve global-nadir before candidate telemetry is built. In live mode the
+  // bounded control-plane shortlist becomes the entire authorized fallback pool;
+  // shadow/disabled modes leave the original pool and rules decision untouched.
+  let globalNadirPlan: GlobalNadirPlan | undefined;
+  if (routingStrategy === "global-nadir") {
+    const router = getStrategy("global-nadir");
+    if (!(router instanceof GlobalNadirStrategyImpl)) {
+      throw new Error("Global Nadir router is not registered correctly");
+    }
+    const routes = eligibleTargets.map((target) => {
+      const parsed = parseModel(target.modelStr);
+      return {
+        provider: target.provider || parsed.provider || parsed.providerAlias || "unknown",
+        model: parsed.model || target.modelStr,
+        connectionId: target.connectionId,
+      };
+    });
+    globalNadirPlan = await router.planAsync(routes, {
+      taskType,
+      requestHasTools,
+      requestHasVision: deriveRequestCompatibilityRequirements(body).requiresVision,
+      estimatedInputTokens,
+      messages: body.messages,
+      globalNadir: globalNadirConfig,
+      sessionId: relayOptions?.sessionId,
+    });
+    if (globalNadirPlan.enabled && !globalNadirPlan.shadow && !globalNadirPlan.ok) {
+      return {
+        earlyResponse: unavailableResponse(
+          503,
+          "Global Nadir decision unavailable; refusing an unrestricted catalog fallback"
+        ),
+      };
+    }
+    if (globalNadirPlan.ok && !globalNadirPlan.shadow) {
+      const authorized = new Set(
+        globalNadirPlan.authorizedRoutes.map((route) =>
+          globalNadirRouteKey(route.provider, route.model)
+        )
+      );
+      eligibleTargets = eligibleTargets.filter((target) => {
+        const parsed = parseModel(target.modelStr);
+        const provider = target.provider || parsed.provider || parsed.providerAlias || "unknown";
+        return authorized.has(globalNadirRouteKey(provider, parsed.model || target.modelStr));
+      });
+      if (eligibleTargets.length === 0) {
+        return {
+          earlyResponse: errorResponse(
+            409,
+            "No authorized Global Nadir candidate remains in the live OmniRoute registry"
+          ),
+        };
+      }
+    }
   }
 
   let lastKnownGoodProvider: string | undefined;
@@ -521,6 +604,7 @@ export async function resolveAutoStrategyOrder(
           {
             taskType,
             requestHasTools,
+            requestHasVision: deriveRequestCompatibilityRequirements(body).requiresVision,
             lastKnownGoodProvider,
             // #11181: the Routing tab persists an LKGP on/off toggle and
             // LKGPStrategy guards on `context.lkgpEnabled === false`, but the
@@ -535,12 +619,18 @@ export async function resolveAutoStrategyOrder(
             manifestHint: autoManifestHint,
             messages: body.messages,
             nadir: nadirConfig,
+
             decision: buildDecisionRoutingContext(
               decisionConfig,
               deps.decisionRuntime,
               body,
               deps.apiKeyAllowedConnections
             ),
+
+            globalNadir: globalNadirConfig,
+            globalNadirPlan,
+            sessionId: relayOptions?.sessionId,
+
           },
           routingStrategy
         );

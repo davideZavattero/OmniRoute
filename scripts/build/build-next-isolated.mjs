@@ -145,6 +145,11 @@ function runNextBuild() {
     const memoryWarning = getLowMemoryBuildWarning(process.env, memoryBytes);
     if (memoryWarning) console.warn(memoryWarning);
     ensureWindowsBuildProfileDirs(buildEnv);
+    const buildMode = process.env.OMNIROUTE_NEXT_BUILD_MODE;
+    if (buildMode && !["compile", "generate", "generate-env"].includes(buildMode)) {
+      throw new Error(`Unsupported OMNIROUTE_NEXT_BUILD_MODE: ${buildMode}`);
+    }
+    const buildModeArgs = buildMode ? ["--experimental-build-mode", buildMode] : [];
     const nextArgs = process.versions.bun
       ? [
           "--preload",
@@ -152,8 +157,9 @@ function runNextBuild() {
           nextBin,
           "build",
           bundlerFlag,
+          ...buildModeArgs,
         ]
-      : [nextBin, "build", bundlerFlag];
+      : [nextBin, "build", bundlerFlag, ...buildModeArgs];
     const child = spawn(process.execPath, nextArgs, {
       cwd: projectRoot,
       stdio: "inherit",
@@ -375,7 +381,11 @@ export async function main() {
       process.once("SIGTERM", onFatalSignal);
     }
 
-    await resetStandaloneOutput(projectRoot);
+    // Generate mode resumes the compile-phase output, including the standalone
+    // runtime dependency tree. Clearing it here would produce an incomplete image.
+    if (process.env.OMNIROUTE_NEXT_BUILD_MODE !== "generate") {
+      await resetStandaloneOutput(projectRoot);
+    }
 
     const result = await runNextBuild();
     const standaloneDir = path.join(distDir, "standalone");

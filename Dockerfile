@@ -244,9 +244,18 @@ ENV OMNIROUTE_WEBPACK_BUILD_CACHE=$OMNIROUTE_WEBPACK_BUILD_CACHE
 COPY . ./
 # The cache mount keeps .build/next/cache across builds on the same BuildKit host.
 # It holds only the SWC cache unless OMNIROUTE_WEBPACK_BUILD_CACHE=1.
+# Split Next's compile and generate phases into separate cacheable layers. This
+# keeps foreground builds within short command timeouts without background jobs.
 RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-next-cache,target=/app/.build/next/cache \
   mkdir -p /app/data \
-  && npm run build \
+  && npm run prebuild \
+  && OMNIROUTE_SKIP_STANDALONE=1 OMNIROUTE_NEXT_BUILD_MODE=compile node scripts/build/build-next-isolated.mjs
+# Next 16 compile mode already renames proxy.js to middleware.js, while generate
+# mode repeats that rename. Restore the expected source name between the phases.
+RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-next-cache,target=/app/.build/next/cache \
+  for suffix in js js.nft.json js.map; do if [ -f ".build/next/server/middleware.$suffix" ] && [ ! -f ".build/next/server/proxy.$suffix" ]; then cp ".build/next/server/middleware.$suffix" ".build/next/server/proxy.$suffix"; fi; done \
+  && OMNIROUTE_NEXT_BUILD_MODE=generate node scripts/build/build-next-isolated.mjs \
+  && npm run postbuild \
   && node --input-type=module -e "import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; const standaloneRoot = '/app/.build/next/standalone/node_modules/'; const require = createRequire('/app/.build/next/standalone/package.json'); for (const pkg of ['@atjsh/llmlingua-2', '@huggingface/transformers', 'js-tiktoken']) { const resolved = require.resolve(pkg); if (!resolved.startsWith(standaloneRoot)) throw new Error(pkg + ' resolved outside standalone: ' + resolved); await import(pathToFileURL(resolved).href); } const onnxRuntime = require.resolve('onnxruntime-node'); if (!onnxRuntime.startsWith(standaloneRoot)) throw new Error('onnxruntime-node resolved outside standalone: ' + onnxRuntime); await import(pathToFileURL(onnxRuntime).href);"
 
 # ── Runtime OS (Wolfi) ─────────────────────────────────────────────────────
@@ -330,7 +339,11 @@ COPY --chown=node:node --from=builder /app/.build/next/standalone ./
 # Next.js tracing. bootstrap-env requires SQLite BEFORE the standalone server
 # starts, so guarantee the complete package independent of trace behaviour.
 COPY --chown=node:node --from=builder /app/node_modules/better-sqlite3 ./node_modules/better-sqlite3
-RUN test -f /app/node_modules/better-sqlite3/build/Release/better_sqlite3.node
+# Next's split compile/generate modes do not populate the complete server runtime
+# in standalone/node_modules. Copy it explicitly, just like the SQLite wrapper.
+COPY --chown=node:node --from=builder /app/node_modules/next ./node_modules/next
+RUN test -f /app/node_modules/better-sqlite3/build/Release/better_sqlite3.node \
+  && test -f /app/node_modules/next/dist/server/next.js
 # migrations land at <standalone>/migrations via assembleStandalone; point the runtime at them.
 ENV OMNIROUTE_MIGRATIONS_DIR=/app/migrations
 

@@ -3,6 +3,7 @@ import { PROVIDER_MODELS, PROVIDER_ID_TO_ALIAS } from "@/shared/constants/models
 import { NOAUTH_PROVIDERS } from "@/shared/constants/providers";
 import { getUnavailableLocalCliProviderKeys } from "@/shared/services/localCliAvailability";
 import { getCombos } from "@/lib/db/combos";
+import { isDynamicGlobalNadirCombo } from "@/lib/combos/globalNadir";
 import { createHiddenModelLookup } from "@/lib/hiddenModelLookup";
 import { getSettings } from "@/lib/db/settings";
 import { getUserDatabaseSettings } from "@/lib/db/databaseSettings";
@@ -1162,12 +1163,24 @@ async function buildUnifiedModelsResponseCore(
       if (listedIds.has(combo.name)) continue; // #4164: don't shadow a built-in auto/* id
 
       // Skip combos whose any underlying target model is hidden
-      const visibleTargets = getVisibleComboTargets(
-        combo as Parameters<typeof resolveNestedComboTargets>[0]
-      );
-      if (visibleTargets.length === 0) continue;
+      const comboTargets = resolveNestedComboTargets(
+        combo as Parameters<typeof resolveNestedComboTargets>[0],
+        combos as Parameters<typeof resolveNestedComboTargets>[1]
+      ) as ComboCatalogTarget[];
+      const visibleTargets = comboTargets.filter((target) => {
+        const resolved = getComboTargetModelId(target);
+        return resolved ? !isModelHiddenStrict(resolved.providerId, resolved.modelId) : true;
+      });
+      const isDynamicGlobalNadir = comboTargets.length === 0 && isDynamicGlobalNadirCombo(combo);
+      if (visibleTargets.length === 0 && !isDynamicGlobalNadir) continue;
 
-      const comboMetadata = buildComboCatalogMetadata(combo, visibleTargets);
+
+      const comboMetadata = {
+        ...(isDynamicGlobalNadir
+          ? { context_length: 128000, max_input_tokens: 128000, max_output_tokens: 8192 }
+          : {}),
+        ...buildComboCatalogMetadata(combo, visibleTargets),
+      };
 
       listedIds.add(combo.name);
       // #13670 follow-up: advertise the combo's own description. Claude Code's

@@ -1,0 +1,1 @@
+{"error":{"message":"Alias 'auto' is ambiguous. Use provider/model prefix.","code":"MODEL_ALIAS_AMBIGUOUS","candidates":["tr/auto","gh/auto","dify/auto","cu/auto","cua/auto","openrouter/auto","factory/auto","llmkiwi/auto","tm/auto"]}}

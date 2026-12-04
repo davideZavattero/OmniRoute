@@ -1,0 +1,35 @@
+Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* https: ws: wss:; worker-src 'self' blob:; manifest-src 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=()
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+access-control-allow-headers: Content-Type, Authorization, x-api-key, anthropic-version, x-omniroute-connection, X-OmniRoute-Lease-Owner, X-OmniRoute-Lease-Generation, x-internal-test, accept
+access-control-allow-methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
+access-control-allow-origin: *
+vary: Origin, Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-omniroute-route-class: CLIENT_API
+x-request-id: aa560d86-2964-4add-bf3a-bcb438d68b4e
+content-length: 753
+content-type: application/json
+x-conversationid: conv_8e1a4cc5-3951-4075-8c2b-240f11978ba5
+x-correlation-id: 96508e0e-f7e6-4131-996a-71d853c4fc2a
+x-omniroute-cache: MISS
+x-omniroute-cache-hit: false
+x-omniroute-combo-trace: combo-ebf81201-dafc-4749-b3b6-48bae10ee479
+x-omniroute-compression: stacked; source=default
+x-omniroute-decision: strategy=auto; provider=openrouter; latency_ms=1056
+x-omniroute-fallback-attempts: 17
+x-omniroute-latency-ms: 1056
+x-omniroute-model: baidu/ernie-5.5-flash-preview:free
+x-omniroute-provider: openrouter
+x-omniroute-request-id: 035aca4e-0b3d-4e13-bd8c-0d5d95186722
+x-omniroute-response-cost: 0.0000000000
+x-omniroute-selected-connection-id: b4fc5ed3-e44b-4eeb-9e15-83dd022bdb97
+x-omniroute-session-id: 40c8c0f8dbb7d170
+x-omniroute-tokens-in: 802
+x-omniroute-tokens-out: 8
+x-omniroute-version: 3.8.53
+Date: Sun, 15 Nov 2026 00:10:51 GMT
+Connection: close

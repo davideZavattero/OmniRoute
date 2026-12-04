@@ -1,0 +1,2646 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 28.24kB done
+#1 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "REQUIRE_API_KEY") (line 296)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:26.12.1-trixie-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 4.20kB done
+#3 DONE 0.0s
+
+#4 [base 1/4] FROM docker.io/library/node:26.12.1-trixie-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0
+#4 resolve docker.io/library/node:26.12.1-trixie-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 16.86MB 5.0s
+#5 transferring context: 17.07MB 5.3s done
+#5 DONE 5.3s
+
+#6 [builder  4/11] COPY scripts/build/postinstall.mjs ./scripts/build/postinstall.mjs
+#6 CACHED
+
+#7 [builder  7/11] RUN test -f package-lock.json   || (echo "package-lock.json is required for reproducible Docker builds" >&2 && exit 1)
+#7 CACHED
+
+#8 [base 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [builder  6/11] COPY scripts/build/native-binary-compat.mjs ./scripts/build/native-binary-compat.mjs
+#9 CACHED
+
+#10 [base 3/4] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-cache,target=/var/cache/apt,sharing=locked   --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-lists,target=/var/lib/apt/lists,sharing=locked   sed -i -E "s|https?://deb.debian.org|http://deb.debian.org|g" /etc/apt/sources.list.d/debian.sources   && if [ -n "" ]; then npm config set registry ""; fi   && apt-get update   && apt-get upgrade -y   && apt-get install -y --no-install-recommends libsecret-1-0 ca-certificates   && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [base 4/4] RUN set -eux;   npm install -g npm@latest;   npm install --prefix /tmp/npm-cve-patch --no-audit --no-fund --ignore-scripts     --install-strategy=nested     brace-expansion@5.0.12 ip-address@10.7.4 postcss-selector-parser@7.1.6 tar@7.5.22 undici@6.29.1;   for pkg in brace-expansion ip-address postcss-selector-parser tar undici; do     test -d "/usr/local/lib/node_modules/npm/node_modules/$pkg";     rm -rf "/usr/local/lib/node_modules/npm/node_modules/$pkg";     cp -R "/tmp/npm-cve-patch/node_modules/$pkg"       "/usr/local/lib/node_modules/npm/node_modules/$pkg";   done;   rm -rf /tmp/npm-cve-patch;   node -e "for (const p of ['brace-expansion','ip-address','postcss-selector-parser','tar','undici']) console.log(p, require('/usr/local/lib/node_modules/npm/node_modules/'+p+'/package.json').version);";   npm --version;   npm cache clean --force
+#11 CACHED
+
+#12 [builder  1/11] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-cache,target=/var/cache/apt,sharing=locked   --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-lists,target=/var/lib/apt/lists,sharing=locked   apt-get update   && apt-get install -y --no-install-recommends python3 make g++   && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [builder  3/11] COPY open-sse/package.json ./open-sse/package.json
+#13 CACHED
+
+#14 [builder  5/11] COPY scripts/build/postinstallSupport.mjs ./scripts/build/postinstallSupport.mjs
+#14 CACHED
+
+#15 [builder  2/11] COPY package*.json ./
+#15 CACHED
+
+#16 [builder  8/11] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-npm-cache,target=/root/.npm   npm ci --include=optional --no-audit --no-fund --legacy-peer-deps --ignore-scripts   && (cd node_modules/better-sqlite3       && if [ -n "" ]; then export NODEJS_ORG_MIRROR=""; fi       && node /usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js rebuild --force_build=1)   && test -f node_modules/better-sqlite3/build/Release/better_sqlite3.node   && node -e "require('better-sqlite3')(':memory:').close()"   && node -e "const wreq=require('wreq-js'); if(typeof wreq.createTransport!=='function') process.exit(1)"
+#16 CACHED
+
+#17 [builder  9/11] COPY . ./
+#17 DONE 4.7s
+
+#18 [builder 10/11] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-next-cache,target=/app/.build/next/cache   mkdir -p /app/data   && npm run prebuild   && OMNIROUTE_SKIP_STANDALONE=1 OMNIROUTE_NEXT_BUILD_MODE=compile node scripts/build/build-next-isolated.mjs
+#18 0.481 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#18 0.490 npm notice run omniroute@3.8.53 prebuild
+#18 0.490 npm notice run npm run check:native-deps
+#18 0.575 npm warn Unknown env config "onnxruntime-node-install". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+#18 0.588 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#18 0.593 npm notice run omniroute@3.8.53 check:native-deps
+#18 0.593 npm notice run node scripts/check/check-native-deps.mjs
+#18 0.625 [check-native-deps] OK — all 32 externalised packages resolve (8 optional deps checked).
+#18 1.608 ▲ Next.js 16.4.2 (webpack)
+#18 2.066 [MDX] generated files in 35.70487300000002ms
+#18 2.089 ✓ Running next.config.mjs took 480ms
+#18 2.106 - Experiments (use with caution):
+#18 2.106   · optimizePackageImports
+#18 2.106   · proxyClientMaxBodySize: "512mb"
+#18 2.106   · proxyTimeout: 600000
+#18 2.106   · serverActions
+#18 2.106   ✓ webpackBuildWorker
+#18 2.106   ✓ webpackMemoryOptimizations
+#18 2.106 
+#18 2.233   Creating an optimized production build ...
+#18 197.1 ⚠ Compiled with warnings in 3.2min
+#18 197.1 
+#18 197.1 ./open-sse/executors/codex.ts
+#18 197.1 Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+#18 197.1 
+#18 197.1 Import trace for requested module:
+#18 197.1 ./open-sse/executors/codex.ts
+#18 197.1 ./open-sse/services/codexAccount/quota.ts
+#18 197.1 ./open-sse/services/codexAccount/index.ts
+#18 197.1 ./src/sse/services/auth.ts
+#18 197.1 ./src/server/authz/policies/management.ts
+#18 197.1 ./src/server/authz/pipeline.ts
+#18 197.1 
+#18 197.1 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 197.1 module.createRequire failed parsing argument.
+#18 197.1 
+#18 197.1 Import trace for requested module:
+#18 197.1 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 197.1 ./open-sse/vendor/codex-chatgpt-web/browser-login.ts
+#18 197.1 ./open-sse/executors/chatgpt-web-codex/storageState.ts
+#18 197.1 ./open-sse/executors/chatgpt-web-codex/runtime.ts
+#18 197.1 ./src/lib/gracefulShutdown.ts
+#18 197.1 ./src/server/authz/pipeline.ts
+#18 197.1 
+#18 197.1 ./open-sse/executors/codex.ts
+#18 197.1 Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+#18 197.1 
+#18 197.1 Import trace for requested module:
+#18 197.1 ./open-sse/executors/codex.ts
+#18 197.1 ./src/lib/services/quotaAutoPing.ts
+#18 197.1 ./src/instrumentation-node.ts
+#18 197.1 
+#18 197.1 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 197.1 module.createRequire failed parsing argument.
+#18 197.1 
+#18 197.1 Import trace for requested module:
+#18 197.1 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 197.1 ./open-sse/vendor/codex-chatgpt-web/browser-login.ts
+#18 197.1 ./open-sse/executors/chatgpt-web-codex/storageState.ts
+#18 197.1 ./open-sse/executors/chatgpt-web-codex/runtime.ts
+#18 197.1 ./src/lib/gracefulShutdown.ts
+#18 197.1 ./src/instrumentation-node.ts
+#18 197.1 
+#18 197.1 ./src/lib/logExport/destinations/otlpHttp.ts
+#18 197.1 Should not import the named export 'version' (imported as 'version') from default-exporting module (only default export is available soon)
+#18 197.1 
+#18 197.1 Import trace for requested module:
+#18 197.1 ./src/lib/logExport/destinations/otlpHttp.ts
+#18 197.1 ./src/lib/logExport/registry.ts
+#18 197.1 ./src/lib/logExport/runner.ts
+#18 197.1 ./src/lib/jobs/logExportJob.ts
+#18 197.1 ./src/lib/initCloudSync.ts
+#18 197.1 ./src/instrumentation-node.ts
+#18 197.1 
+#18 197.1 ./open-sse/executors/codex.ts
+#18 197.1 Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+#18 197.1 
+#18 197.1 Import trace for requested module:
+#18 197.1 ./open-sse/executors/codex.ts
+#18 197.1 ./src/app/api/internal/codex-responses-ws/route.ts
+#18 197.1 
+#18 197.1 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 197.1 module.createRequire failed parsing argument.
+#18 197.1 
+#18 197.1 Import trace for requested module:
+#18 197.1 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 197.1 ./open-sse/vendor/codex-chatgpt-web/browser-login.ts
+#18 197.1 ./open-sse/executors/chatgpt-web-codex/doctor.ts
+#18 197.1 ./open-sse/services/chatgptWebCodexAdmin.ts
+#18 197.1 ./src/app/api/providers/[id]/chatgpt-web-codex-doctor/route.ts
+#18 197.1 
+#18 197.1 ./src/lib/logExport/destinations/otlpHttp.ts
+#18 197.1 Should not import the named export 'version' (imported as 'version') from default-exporting module (only default export is available soon)
+#18 197.1 
+#18 197.1 Import trace for requested module:
+#18 197.1 ./src/lib/logExport/destinations/otlpHttp.ts
+#18 197.1 ./src/lib/logExport/registry.ts
+#18 197.1 ./src/app/api/log-export/destinations/route.ts
+#18 197.1 
+#18 273.8 ✓ Compiled successfully in 4.4min
+#18 273.8   Collecting page data using 1 worker ...
+#18 274.3   Finalizing page optimization ...
+#18 274.3   Collecting build traces ...
+#18 392.6   Build ran with "compile" mode, to finalize the build run either "generate" or "generate-env" mode as well
+#18 392.6 
+#18 392.6 Route (app)
+#18 392.6 ┌ ƒ /
+#18 392.6 ├ ƒ /_not-found
+#18 392.6 ├ ƒ /.well-known/agent-card.json
+#18 392.6 ├ ƒ /.well-known/agent.json
+#18 392.6 ├ ƒ /400
+#18 392.6 ├ ƒ /401
+#18 392.6 ├ ƒ /403
+#18 392.6 ├ ƒ /408
+#18 392.6 ├ ƒ /429
+#18 392.6 ├ ƒ /500
+#18 392.6 ├ ƒ /502
+#18 392.6 ├ ƒ /503
+#18 392.6 ├ ƒ /a2a
+#18 392.6 ├ ƒ /api/[...omnirouteApiCatchAll]
+#18 392.6 ├ ƒ /api/a2a/status
+#18 392.6 ├ ƒ /api/a2a/tasks
+#18 392.6 ├ ƒ /api/a2a/tasks/[id]
+#18 392.6 ├ ƒ /api/a2a/tasks/[id]/cancel
+#18 392.6 ├ ƒ /api/a2a/tasks/history
+#18 392.6 ├ ƒ /api/acp/agents
+#18 392.6 ├ ƒ /api/admin/concurrency
+#18 392.6 ├ ƒ /api/admin/proxy-pool-visibility
+#18 392.6 ├ ƒ /api/agent-skills
+#18 392.6 ├ ƒ /api/agent-skills/[id]
+#18 392.6 ├ ƒ /api/agent-skills/[id]/raw
+#18 392.6 ├ ƒ /api/agent-skills/coverage
+#18 392.6 ├ ƒ /api/agent-skills/generate
+#18 392.6 ├ ƒ /api/analytics/auto-routing
+#18 392.6 ├ ƒ /api/analytics/compression
+#18 392.6 ├ ƒ /api/analytics/diversity
+#18 392.6 ├ ƒ /api/assess
+#18 392.6 ├ ƒ /api/auth/csrf
+#18 392.6 ├ ƒ /api/auth/login
+#18 392.6 ├ ƒ /api/auth/logout
+#18 392.6 ├ ƒ /api/auth/mfa/disable
+#18 392.6 ├ ƒ /api/auth/mfa/enable
+#18 392.6 ├ ƒ /api/auth/mfa/setup
+#18 392.6 ├ ƒ /api/auth/mfa/status
+#18 392.6 ├ ƒ /api/auth/mfa/verify
+#18 392.6 ├ ƒ /api/auth/oidc/callback
+#18 392.6 ├ ƒ /api/auth/oidc/login
+#18 392.6 ├ ƒ /api/auth/sso/config
+#18 392.6 ├ ƒ /api/auth/status
+#18 392.6 ├ ƒ /api/batches
+#18 392.6 ├ ƒ /api/batches/[id]
+#18 392.6 ├ ƒ /api/cache
+#18 392.6 ├ ƒ /api/cache/entries
+#18 392.6 ├ ƒ /api/cache/reasoning
+#18 392.6 ├ ƒ /api/cache/stats
+#18 392.6 ├ ƒ /api/chaos/config
+#18 392.6 ├ ƒ /api/chaos/run
+#18 392.6 ├ ƒ /api/cli-tools/all-statuses
+#18 392.6 ├ ƒ /api/cli-tools/antigravity-mitm
+#18 392.6 ├ ƒ /api/cli-tools/antigravity-mitm/alias
+#18 392.6 ├ ƒ /api/cli-tools/apply
+#18 392.6 ├ ƒ /api/cli-tools/backups
+#18 392.6 ├ ƒ /api/cli-tools/claude-settings
+#18 392.6 ├ ƒ /api/cli-tools/cline-settings
+#18 392.6 ├ ƒ /api/cli-tools/codewhale-settings
+#18 392.6 ├ ƒ /api/cli-tools/codex-profiles
+#18 392.6 ├ ƒ /api/cli-tools/codex-settings
+#18 392.6 ├ ƒ /api/cli-tools/config
+#18 392.6 ├ ƒ /api/cli-tools/crush-settings
+#18 392.6 ├ ƒ /api/cli-tools/deepseek-tui-settings
+#18 392.6 ├ ƒ /api/cli-tools/detect
+#18 392.6 ├ ƒ /api/cli-tools/droid-settings
+#18 392.6 ├ ƒ /api/cli-tools/forge-settings
+#18 392.6 ├ ƒ /api/cli-tools/grok-build-settings
+#18 392.6 ├ ƒ /api/cli-tools/guide-settings/[toolId]
+#18 392.6 ├ ƒ /api/cli-tools/hermes-agent-settings
+#18 392.6 ├ ƒ /api/cli-tools/jcode-settings
+#18 392.6 ├ ƒ /api/cli-tools/keys
+#18 392.6 ├ ƒ /api/cli-tools/kilo-settings
+#18 392.6 ├ ƒ /api/cli-tools/letta-settings
+#18 392.6 ├ ƒ /api/cli-tools/logs
+#18 392.6 ├ ƒ /api/cli-tools/omp-settings
+#18 392.6 ├ ƒ /api/cli-tools/openclaw-settings
+#18 392.6 ├ ƒ /api/cli-tools/openclaw/auto-order
+#18 392.6 ├ ƒ /api/cli-tools/pi-settings
+#18 392.6 ├ ƒ /api/cli-tools/qwen-settings
+#18 392.6 ├ ƒ /api/cli-tools/runtime/[toolId]
+#18 392.6 ├ ƒ /api/cli-tools/smelt-settings
+#18 392.6 ├ ƒ /api/cli-tools/status
+#18 392.6 ├ ƒ /api/cli-tools/whycodes-settings
+#18 392.6 ├ ƒ /api/cli/connect
+#18 392.6 ├ ƒ /api/cli/tokens
+#18 392.6 ├ ƒ /api/cli/tokens/[id]
+#18 392.6 ├ ƒ /api/cli/whoami
+#18 392.6 ├ ƒ /api/cloud/auth
+#18 392.6 ├ ƒ /api/cloud/credentials/update
+#18 392.6 ├ ƒ /api/cloud/model/resolve
+#18 392.6 ├ ƒ /api/cloud/models/alias
+#18 392.6 ├ ƒ /api/codex/connect/[token]
+#18 392.6 ├ ƒ /api/combos
+#18 392.6 ├ ƒ /api/combos/[id]
+#18 392.6 ├ ƒ /api/combos/auto
+#18 392.6 ├ ƒ /api/combos/builder/options
+#18 392.6 ├ ƒ /api/combos/duplicate
+#18 392.6 ├ ƒ /api/combos/export
+#18 392.6 ├ ƒ /api/combos/import
+#18 392.6 ├ ƒ /api/combos/metrics
+#18 392.6 ├ ƒ /api/combos/reorder
+#18 392.6 ├ ƒ /api/combos/test
+#18 392.6 ├ ƒ /api/compliance/audit-log
+#18 392.6 ├ ƒ /api/compression/compare
+#18 392.6 ├ ƒ /api/compression/compare/verify
+#18 392.6 ├ ƒ /api/compression/engines
+#18 392.6 ├ ƒ /api/compression/language-packs
+#18 392.6 ├ ƒ /api/compression/preview
+#18 392.6 ├ ƒ /api/compression/retrieve
+#18 392.6 ├ ƒ /api/compression/rules
+#18 392.6 ├ ƒ /api/conductor/ask
+#18 392.6 ├ ƒ /api/conductor/fleet
+#18 392.6 ├ ƒ /api/conductor/tasks
+#18 392.6 ├ ƒ /api/conductor/tasks/[id]
+#18 392.6 ├ ƒ /api/conductor/tasks/[id]/cancel
+#18 392.6 ├ ƒ /api/context/analytics
+#18 392.6 ├ ƒ /api/context/analytics/engine
+#18 392.6 ├ ƒ /api/context/caveman/config
+#18 392.6 ├ ƒ /api/context/combos
+#18 392.6 ├ ƒ /api/context/combos/[id]
+#18 392.6 ├ ƒ /api/context/combos/[id]/assignments
+#18 392.6 ├ ƒ /api/context/combos/default
+#18 392.6 ├ ƒ /api/context/rtk/config
+#18 392.6 ├ ƒ /api/context/rtk/discover
+#18 392.6 ├ ƒ /api/context/rtk/filters
+#18 392.6 ├ ƒ /api/context/rtk/import
+#18 392.6 ├ ƒ /api/context/rtk/learn
+#18 392.6 ├ ƒ /api/context/rtk/raw-output/[id]
+#18 392.6 ├ ƒ /api/context/rtk/test
+#18 392.6 ├ ƒ /api/conversations
+#18 392.6 ├ ƒ /api/conversations/[id]
+#18 392.6 ├ ƒ /api/conversations/[id]/tree
+#18 392.6 ├ ƒ /api/copilot/chat
+#18 392.6 ├ ƒ /api/cursor-cli/[...path]
+#18 392.6 ├ ƒ /api/dahl/tokens
+#18 392.6 ├ ƒ /api/db-backups
+#18 392.6 ├ ƒ /api/db-backups/export
+#18 392.6 ├ ƒ /api/db-backups/exportAll
+#18 392.6 ├ ƒ /api/db-backups/import
+#18 392.6 ├ ƒ /api/db/health
+#18 392.6 ├ ƒ /api/discovery/results
+#18 392.6 ├ ƒ /api/discovery/results/[id]
+#18 392.6 ├ ƒ /api/discovery/scan
+#18 392.6 ├ ƒ /api/discovery/verify/[id]
+#18 392.6 ├ ƒ /api/docs
+#18 392.6 ├ ƒ /api/docs/codex-cli
+#18 392.6 ├ ƒ /api/evals
+#18 392.6 ├ ƒ /api/evals/[suiteId]
+#18 392.6 ├ ƒ /api/evals/suites
+#18 392.6 ├ ƒ /api/evals/suites/[suiteId]
+#18 392.6 ├ ƒ /api/fallback/chains
+#18 392.6 ├ ƒ /api/files
+#18 392.6 ├ ƒ /api/files/[id]/content
+#18 392.6 ├ ƒ /api/free-models
+#18 392.6 ├ ƒ /api/free-provider-rankings
+#18 392.6 ├ ƒ /api/free-tier/summary
+#18 392.6 ├ ƒ /api/gamification/anomalies
+#18 392.6 ├ ƒ /api/gamification/badges
+#18 392.6 ├ ƒ /api/gamification/badges/earned
+#18 392.6 ├ ƒ /api/gamification/federation/leaderboard
+#18 392.6 ├ ƒ /api/gamification/federation/score
+#18 392.6 ├ ƒ /api/gamification/invite
+#18 392.6 ├ ƒ /api/gamification/invite/redeem
+#18 392.6 ├ ƒ /api/gamification/leaderboard
+#18 392.6 ├ ƒ /api/gamification/level
+#18 392.6 ├ ƒ /api/gamification/notifications
+#18 392.6 ├ ƒ /api/gamification/rotate
+#18 392.6 ├ ƒ /api/gamification/servers
+#18 392.6 ├ ƒ /api/gamification/stream
+#18 392.6 ├ ƒ /api/gamification/transfer
+#18 392.6 ├ ƒ /api/github-skills
+#18 392.6 ├ ƒ /api/guardrails
+#18 392.6 ├ ƒ /api/guardrails/test
+#18 392.6 ├ ƒ /api/headroom/start
+#18 392.6 ├ ƒ /api/headroom/status
+#18 392.6 ├ ƒ /api/headroom/stop
+#18 392.6 ├ ƒ /api/health
+#18 392.6 ├ ƒ /api/health/degradation
+#18 392.6 ├ ƒ /api/health/ping
+#18 392.6 ├ ƒ /api/init
+#18 392.6 ├ ƒ /api/intelligence/sync
+#18 392.6 ├ ƒ /api/internal/codex-responses-ws
+#18 392.6 ├ ƒ /api/issue-agent/runs
+#18 392.6 ├ ƒ /api/jobs
+#18 392.6 ├ ƒ /api/jobs/[id]/disable
+#18 392.6 ├ ƒ /api/jobs/[id]/enable
+#18 392.6 ├ ƒ /api/jobs/[id]/run-now
+#18 392.6 ├ ƒ /api/jobs/[id]/runs
+#18 392.6 ├ ƒ /api/keys
+#18 392.6 ├ ƒ /api/keys/[id]
+#18 392.6 ├ ƒ /api/keys/[id]/access
+#18 392.6 ├ ƒ /api/keys/[id]/devices
+#18 392.6 ├ ƒ /api/keys/[id]/regenerate
+#18 392.6 ├ ƒ /api/keys/[id]/reveal
+#18 392.6 ├ ƒ /api/keys/[id]/usage-limits
+#18 392.6 ├ ƒ /api/keys/groups
+#18 392.6 ├ ƒ /api/keys/groups/[id]
+#18 392.6 ├ ƒ /api/keys/groups/[id]/keys
+#18 392.6 ├ ƒ /api/keys/groups/[id]/permissions
+#18 392.6 ├ ƒ /api/local/redis/start
+#18 392.6 ├ ƒ /api/local/redis/status
+#18 392.6 ├ ƒ /api/local/redis/stop
+#18 392.6 ├ ƒ /api/log-export/destinations
+#18 392.6 ├ ƒ /api/log-export/destinations/[id]
+#18 392.6 ├ ƒ /api/log-export/destinations/[id]/run
+#18 392.6 ├ ƒ /api/log-export/destinations/[id]/test
+#18 392.6 ├ ƒ /api/log-export/status
+#18 392.6 ├ ƒ /api/log-export/types
+#18 392.6 ├ ƒ /api/logs/[id]
+#18 392.6 ├ ƒ /api/logs/console
+#18 392.6 ├ ƒ /api/logs/detail
+#18 392.6 ├ ƒ /api/logs/export
+#18 392.6 ├ ƒ /api/mcp/audit
+#18 392.6 ├ ƒ /api/mcp/audit/stats
+#18 392.6 ├ ƒ /api/mcp/restart
+#18 392.6 ├ ƒ /api/mcp/sse
+#18 392.6 ├ ƒ /api/mcp/status
+#18 392.6 ├ ƒ /api/mcp/stream
+#18 392.6 ├ ƒ /api/mcp/tools
+#18 392.6 ├ ƒ /api/memory
+#18 392.6 ├ ƒ /api/memory/[id]
+#18 392.6 ├ ƒ /api/memory/embedding-providers
+#18 392.6 ├ ƒ /api/memory/engine-status
+#18 392.6 ├ ƒ /api/memory/health
+#18 392.6 ├ ƒ /api/memory/reindex
+#18 392.6 ├ ƒ /api/memory/rerank-providers
+#18 392.6 ├ ƒ /api/memory/retrieve-preview
+#18 392.6 ├ ƒ /api/memory/summarize
+#18 392.6 ├ ƒ /api/middleware/hooks
+#18 392.6 ├ ƒ /api/middleware/hooks/[name]
+#18 392.6 ├ ƒ /api/modality-bridge/stats
+#18 392.6 ├ ƒ /api/modality-bridge/video/drilldown
+#18 392.6 ├ ƒ /api/modality-bridge/video/extract
+#18 392.6 ├ ƒ /api/modality-bridge/video/runtime
+#18 392.6 ├ ƒ /api/model-capability-overrides
+#18 392.6 ├ ƒ /api/model-combo-mappings
+#18 392.6 ├ ƒ /api/model-combo-mappings/[id]
+#18 392.6 ├ ƒ /api/models
+#18 392.6 ├ ƒ /api/models/alias
+#18 392.6 ├ ƒ /api/models/catalog
+#18 392.6 ├ ƒ /api/models/openrouter-catalog
+#18 392.6 ├ ƒ /api/models/test
+#18 392.6 ├ ƒ /api/models/test-all
+#18 392.6 ├ ƒ /api/monitoring/compression
+#18 392.6 ├ ƒ /api/monitoring/health
+#18 392.6 ├ ƒ /api/monitoring/model-health
+#18 392.6 ├ ƒ /api/network/info
+#18 392.6 ├ ƒ /api/oauth/[provider]/[action]
+#18 392.6 ├ ƒ /api/oauth/[provider]/import-export
+#18 392.6 ├ ƒ /api/oauth/[provider]/paste-credentials
+#18 392.6 ├ ƒ /api/oauth/cliproxy-import
+#18 392.6 ├ ƒ /api/oauth/codex/import
+#18 392.6 ├ ƒ /api/oauth/codex/import-token
+#18 392.6 ├ ƒ /api/oauth/cursor/auto-import
+#18 392.6 ├ ƒ /api/oauth/cursor/import
+#18 392.6 ├ ƒ /api/oauth/cursor/login/cancel
+#18 392.6 ├ ƒ /api/oauth/cursor/login/poll
+#18 392.6 ├ ƒ /api/oauth/cursor/login/start
+#18 392.6 ├ ƒ /api/oauth/kiro/api-key
+#18 392.6 ├ ƒ /api/oauth/kiro/auto-import
+#18 392.6 ├ ƒ /api/oauth/kiro/import
+#18 392.6 ├ ƒ /api/oauth/kiro/social-authorize
+#18 392.6 ├ ƒ /api/oauth/kiro/social-exchange
+#18 392.6 ├ ƒ /api/oauth/trae/authorize-state
+#18 392.6 ├ ƒ /api/oauth/trae/import
+#18 392.6 ├ ƒ /api/omniroute/route/preview
+#18 392.6 ├ ƒ /api/omniroute/status
+#18 392.6 ├ ƒ /api/openapi/spec
+#18 392.6 ├ ƒ /api/openapi/try
+#18 392.6 ├ ƒ /api/playground/improve-prompt
+#18 392.6 ├ ƒ /api/playground/presets
+#18 392.6 ├ ƒ /api/playground/presets/[id]
+#18 392.6 ├ ƒ /api/playground/simulate-route
+#18 392.6 ├ ƒ /api/plugins
+#18 392.6 ├ ƒ /api/plugins/[name]
+#18 392.6 ├ ƒ /api/plugins/[name]/activate
+#18 392.6 ├ ƒ /api/plugins/[name]/config
+#18 392.6 ├ ƒ /api/plugins/[name]/deactivate
+#18 392.6 ├ ƒ /api/plugins/marketplace
+#18 392.6 ├ ƒ /api/plugins/marketplace/install
+#18 392.6 ├ ƒ /api/plugins/scan
+#18 392.6 ├ ƒ /api/policies
+#18 392.6 ├ ƒ /api/pricing
+#18 392.6 ├ ƒ /api/pricing/defaults
+#18 392.6 ├ ƒ /api/pricing/models
+#18 392.6 ├ ƒ /api/pricing/sync
+#18 392.6 ├ ƒ /api/pricing/unpriced-usage
+#18 392.6 ├ ƒ /api/provider-metrics
+#18 392.6 ├ ƒ /api/provider-models
+#18 392.6 ├ ƒ /api/provider-models/validate-and-add
+#18 392.6 ├ ƒ /api/provider-nodes
+#18 392.6 ├ ƒ /api/provider-nodes/[id]
+#18 392.6 ├ ƒ /api/provider-nodes/validate
+#18 392.6 ├ ƒ /api/provider-stats
+#18 392.6 ├ ƒ /api/providers
+#18 392.6 ├ ƒ /api/providers/[id]
+#18 392.6 ├ ƒ /api/providers/[id]/cc-alias
+#18 392.6 ├ ƒ /api/providers/[id]/chatgpt-web-codex-doctor
+#18 392.6 ├ ƒ /api/providers/[id]/claude-auth/apply-local
+#18 392.6 ├ ƒ /api/providers/[id]/claude-auth/export
+#18 392.6 ├ ƒ /api/providers/[id]/codex-auth/apply-local
+#18 392.6 ├ ƒ /api/providers/[id]/codex-auth/export
+#18 392.6 ├ ƒ /api/providers/[id]/interception-rules
+#18 392.6 ├ ƒ /api/providers/[id]/login
+#18 392.6 ├ ƒ /api/providers/[id]/models
+#18 392.6 ├ ƒ /api/providers/[id]/param-filters
+#18 392.6 ├ ƒ /api/providers/[id]/ping
+#18 392.6 ├ ƒ /api/providers/[id]/refresh
+#18 392.6 ├ ƒ /api/providers/[id]/refresh-cursor
+#18 392.6 ├ ƒ /api/providers/[id]/refresh-token
+#18 392.6 ├ ƒ /api/providers/[id]/sync-models
+#18 392.6 ├ ƒ /api/providers/[id]/test
+#18 392.6 ├ ƒ /api/providers/[id]/test-message
+#18 392.6 ├ ƒ /api/providers/agy-auth/apply-local
+#18 392.6 ├ ƒ /api/providers/agy-auth/import
+#18 392.6 ├ ƒ /api/providers/agy-auth/import-bulk
+#18 392.6 ├ ƒ /api/providers/agy-auth/zip-extract
+#18 392.6 ├ ƒ /api/providers/bulk
+#18 392.6 ├ ƒ /api/providers/bulk-web-session
+#18 392.6 ├ ƒ /api/providers/claude-auth/import
+#18 392.6 ├ ƒ /api/providers/claude-auth/import-bulk
+#18 392.6 ├ ƒ /api/providers/claude-auth/zip-extract
+#18 392.6 ├ ƒ /api/providers/client
+#18 392.6 ├ ƒ /api/providers/codex-auth/import
+#18 392.6 ├ ƒ /api/providers/codex-auth/import-bulk
+#18 392.6 ├ ƒ /api/providers/codex-auth/zip-extract
+#18 392.6 ├ ƒ /api/providers/codex-cooldown
+#18 392.6 ├ ƒ /api/providers/command-code/auth/apply
+#18 392.6 ├ ƒ /api/providers/command-code/auth/callback
+#18 392.6 ├ ƒ /api/providers/command-code/auth/start
+#18 392.6 ├ ƒ /api/providers/command-code/auth/status
+#18 392.6 ├ ƒ /api/providers/cursor/agent-availability
+#18 392.6 ├ ƒ /api/providers/deprecated
+#18 392.6 ├ ƒ /api/providers/devin-cli-agentic/auth-status
+#18 392.6 ├ ƒ /api/providers/expiration
+#18 392.6 ├ ƒ /api/providers/free-onboarding
+#18 392.6 ├ ƒ /api/providers/health-autopilot
+#18 392.6 ├ ƒ /api/providers/health-autopilot/actions
+#18 392.6 ├ ƒ /api/providers/health-matrix
+#18 392.6 ├ ƒ /api/providers/import
+#18 392.6 ├ ƒ /api/providers/openrouter-stats
+#18 392.6 ├ ƒ /api/providers/quota-windows
+#18 392.6 ├ ƒ /api/providers/test-batch
+#18 392.6 ├ ƒ /api/providers/validate
+#18 392.6 ├ ƒ /api/providers/volcengine-plan/connect
+#18 392.6 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/cancel
+#18 392.6 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/code
+#18 392.6 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/identity
+#18 392.6 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/resend
+#18 392.6 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/status
+#18 392.6 ├ ƒ /api/providers/web-session-contract
+#18 392.6 ├ ƒ /api/providers/zed/discover
+#18 392.6 ├ ƒ /api/providers/zed/import
+#18 392.6 ├ ƒ /api/providers/zed/manual-import
+#18 392.6 ├ ƒ /api/proxy-fallback/test
+#18 392.6 ├ ƒ /api/quota/groups
+#18 392.6 ├ ƒ /api/quota/groups/[id]
+#18 392.6 ├ ƒ /api/quota/keys/[id]/models
+#18 392.6 ├ ƒ /api/quota/plans
+#18 392.6 ├ ƒ /api/quota/plans/[connectionId]
+#18 392.6 ├ ƒ /api/quota/pools
+#18 392.6 ├ ƒ /api/quota/pools/[id]
+#18 392.6 ├ ƒ /api/quota/pools/[id]/log
+#18 392.6 ├ ƒ /api/quota/pools/[id]/schedules
+#18 392.6 ├ ƒ /api/quota/pools/[id]/usage
+#18 392.6 ├ ƒ /api/quota/preview
+#18 392.6 ├ ƒ /api/radar/catalog
+#18 392.6 ├ ƒ /api/radar/intel
+#18 392.6 ├ ƒ /api/radar/intel/sync
+#18 392.6 ├ ƒ /api/radar/local-model-state
+#18 392.6 ├ ƒ /api/radar/offers
+#18 392.6 ├ ƒ /api/radar/offers/sync
+#18 392.6 ├ ƒ /api/radar/referrals
+#18 392.6 ├ ƒ /api/radar/settings
+#18 392.6 ├ ƒ /api/radar/status
+#18 392.6 ├ ƒ /api/radar/sync
+#18 392.6 ├ ƒ /api/radar/sync-all
+#18 392.6 ├ ƒ /api/rate-limit
+#18 392.6 ├ ƒ /api/rate-limits
+#18 392.6 ├ ƒ /api/relay/tokens
+#18 392.6 ├ ƒ /api/relay/tokens/[id]
+#18 392.6 ├ ƒ /api/resilience
+#18 392.6 ├ ƒ /api/resilience/connections
+#18 392.6 ├ ƒ /api/resilience/cooldowns
+#18 392.6 ├ ƒ /api/resilience/model-cooldowns
+#18 392.6 ├ ƒ /api/resilience/reset
+#18 392.6 ├ ƒ /api/restart
+#18 392.6 ├ ƒ /api/routing/decisions/[requestId]
+#18 392.6 ├ ƒ /api/search/providers
+#18 392.6 ├ ƒ /api/search/stats
+#18 392.6 ├ ƒ /api/services/[name]/logs
+#18 392.6 ├ ƒ /api/services/9router/auto-restart-adopted
+#18 392.6 ├ ƒ /api/services/9router/auto-start
+#18 392.6 ├ ƒ /api/services/9router/install
+#18 392.6 ├ ƒ /api/services/9router/models
+#18 392.6 ├ ƒ /api/services/9router/provider-expose
+#18 392.6 ├ ƒ /api/services/9router/restart
+#18 392.6 ├ ƒ /api/services/9router/rotate-key
+#18 392.6 ├ ƒ /api/services/9router/start
+#18 392.6 ├ ƒ /api/services/9router/status
+#18 392.6 ├ ƒ /api/services/9router/stop
+#18 392.6 ├ ƒ /api/services/9router/update
+#18 392.6 ├ ƒ /api/services/bifrost/auto-restart-adopted
+#18 392.6 ├ ƒ /api/services/bifrost/auto-start
+#18 392.6 ├ ƒ /api/services/bifrost/install
+#18 392.6 ├ ƒ /api/services/bifrost/restart
+#18 392.6 ├ ƒ /api/services/bifrost/start
+#18 392.6 ├ ƒ /api/services/bifrost/status
+#18 392.6 ├ ƒ /api/services/bifrost/stop
+#18 392.6 ├ ƒ /api/services/bifrost/update
+#18 392.6 ├ ƒ /api/services/cliproxy/accounts
+#18 392.6 ├ ƒ /api/services/cliproxy/auto-restart-adopted
+#18 392.6 ├ ƒ /api/services/cliproxy/auto-start
+#18 392.6 ├ ƒ /api/services/cliproxy/install
+#18 392.6 ├ ƒ /api/services/cliproxy/provider-expose
+#18 392.6 ├ ƒ /api/services/cliproxy/restart
+#18 392.6 ├ ƒ /api/services/cliproxy/start
+#18 392.6 ├ ƒ /api/services/cliproxy/status
+#18 392.6 ├ ƒ /api/services/cliproxy/stop
+#18 392.6 ├ ƒ /api/services/cliproxy/update
+#18 392.6 ├ ƒ /api/services/dario/admin/accounts
+#18 392.6 ├ ƒ /api/services/dario/admin/import-from-omniroute
+#18 392.6 ├ ƒ /api/services/dario/admin/login-complete
+#18 392.6 ├ ƒ /api/services/dario/admin/login-start
+#18 392.6 ├ ƒ /api/services/dario/auto-restart-adopted
+#18 392.6 ├ ƒ /api/services/dario/auto-start
+#18 392.6 ├ ƒ /api/services/dario/install
+#18 392.6 ├ ƒ /api/services/dario/restart
+#18 392.6 ├ ƒ /api/services/dario/start
+#18 392.6 ├ ƒ /api/services/dario/status
+#18 392.6 ├ ƒ /api/services/dario/stop
+#18 392.6 ├ ƒ /api/services/dario/update
+#18 392.6 ├ ƒ /api/services/llmlingua/auto-restart-adopted
+#18 392.6 ├ ƒ /api/services/llmlingua/auto-start
+#18 392.6 ├ ƒ /api/services/llmlingua/install
+#18 392.6 ├ ƒ /api/services/llmlingua/restart
+#18 392.6 ├ ƒ /api/services/llmlingua/start
+#18 392.6 ├ ƒ /api/services/llmlingua/status
+#18 392.6 ├ ƒ /api/services/llmlingua/stop
+#18 392.6 ├ ƒ /api/services/llmlingua/update
+#18 392.6 ├ ƒ /api/services/mux/auto-restart-adopted
+#18 392.6 ├ ƒ /api/services/mux/auto-start
+#18 392.6 ├ ƒ /api/services/mux/install
+#18 392.6 ├ ƒ /api/services/mux/restart
+#18 392.6 ├ ƒ /api/services/mux/start
+#18 392.6 ├ ƒ /api/services/mux/status
+#18 392.6 ├ ƒ /api/services/mux/stop
+#18 392.6 ├ ƒ /api/services/mux/update
+#18 392.6 ├ ƒ /api/services/openwa/auto-restart-adopted
+#18 392.6 ├ ƒ /api/services/openwa/auto-start
+#18 392.6 ├ ƒ /api/services/openwa/install
+#18 392.6 ├ ƒ /api/services/openwa/restart
+#18 392.6 ├ ƒ /api/services/openwa/start
+#18 392.6 ├ ƒ /api/services/openwa/status
+#18 392.6 ├ ƒ /api/services/openwa/stop
+#18 392.6 ├ ƒ /api/services/openwa/update
+#18 392.6 ├ ƒ /api/services/singbox/auto-restart-adopted
+#18 392.6 ├ ƒ /api/services/singbox/auto-start
+#18 392.6 ├ ƒ /api/services/singbox/install
+#18 392.6 ├ ƒ /api/services/singbox/restart
+#18 392.6 ├ ƒ /api/services/singbox/start
+#18 392.6 ├ ƒ /api/services/singbox/status
+#18 392.6 ├ ƒ /api/services/singbox/stop
+#18 392.6 ├ ƒ /api/services/singbox/update
+#18 392.6 ├ ƒ /api/session-pools
+#18 392.6 ├ ƒ /api/session-pools/[provider]
+#18 392.6 ├ ƒ /api/sessions
+#18 392.6 ├ ƒ /api/settings
+#18 392.6 ├ ƒ /api/settings/authz-inventory
+#18 392.6 ├ ƒ /api/settings/auto-disable-accounts
+#18 392.6 ├ ƒ /api/settings/background-degradation
+#18 392.6 ├ ƒ /api/settings/cache-config
+#18 392.6 ├ ƒ /api/settings/cache-config/embedding-options
+#18 392.6 ├ ƒ /api/settings/cache-config/test-embedding
+#18 392.6 ├ ƒ /api/settings/cache-metrics
+#18 392.6 ├ ƒ /api/settings/cc-discovery-metrics
+#18 392.6 ├ ƒ /api/settings/cli-versions
+#18 392.6 ├ ƒ /api/settings/codex-wakeups
+#18 392.6 ├ ƒ /api/settings/combo-defaults
+#18 392.6 ├ ƒ /api/settings/compression
+#18 392.6 ├ ƒ /api/settings/compression/mcp-accessibility
+#18 392.6 ├ ƒ /api/settings/compression/rules
+#18 392.6 ├ ƒ /api/settings/compression/run-telemetry
+#18 392.6 ├ ƒ /api/settings/database
+#18 392.6 ├ ƒ /api/settings/database/integrity-check
+#18 392.6 ├ ƒ /api/settings/database/refresh-stats
+#18 392.6 ├ ƒ /api/settings/database/vacuum
+#18 392.6 ├ ƒ /api/settings/export-json
+#18 392.6 ├ ƒ /api/settings/favicon
+#18 392.6 ├ ƒ /api/settings/feature-flags
+#18 392.6 ├ ƒ /api/settings/free-proxies
+#18 392.6 ├ ƒ /api/settings/free-proxies/[id]/add-to-pool
+#18 392.6 ├ ƒ /api/settings/free-proxies/bulk-add-to-pool
+#18 392.6 ├ ƒ /api/settings/free-proxies/stats
+#18 392.6 ├ ƒ /api/settings/free-proxies/sync
+#18 392.6 ├ ƒ /api/settings/import-json
+#18 392.6 ├ ƒ /api/settings/ip-filter
+#18 392.6 ├ ƒ /api/settings/lkgp-cache
+#18 392.6 ├ ƒ /api/settings/local-corpus
+#18 392.6 ├ ƒ /api/settings/memory
+#18 392.6 ├ ƒ /api/settings/mitm
+#18 392.6 ├ ƒ /api/settings/model-aliases
+#18 392.6 ├ ƒ /api/settings/models-dev
+#18 392.6 ├ ƒ /api/settings/notion
+#18 392.6 ├ ƒ /api/settings/obsidian
+#18 392.6 ├ ƒ /api/settings/obsidian/webdav
+#18 392.6 ├ ƒ /api/settings/oneproxy
+#18 392.6 ├ ƒ /api/settings/oneproxy/rotate
+#18 392.6 ├ ƒ /api/settings/payload-rules
+#18 392.6 ├ ƒ /api/settings/pii
+#18 392.6 ├ ƒ /api/settings/pii/test
+#18 392.6 ├ ƒ /api/settings/proxies
+#18 392.6 ├ ƒ /api/settings/proxies/[id]/repair-relay
+#18 392.6 ├ ƒ /api/settings/proxies/assignments
+#18 392.6 ├ ƒ /api/settings/proxies/auto-test
+#18 392.6 ├ ƒ /api/settings/proxies/batch-activate
+#18 392.6 ├ ƒ /api/settings/proxies/batch-delete
+#18 392.6 ├ ƒ /api/settings/proxies/bulk-assign
+#18 392.6 ├ ƒ /api/settings/proxies/bulk-import
+#18 392.6 ├ ƒ /api/settings/proxies/egress
+#18 392.6 ├ ƒ /api/settings/proxies/health
+#18 392.6 ├ ƒ /api/settings/proxies/migrate
+#18 392.6 ├ ƒ /api/settings/proxies/operator-egress
+#18 392.6 ├ ƒ /api/settings/proxies/pool
+#18 392.6 ├ ƒ /api/settings/proxies/pool/egress-observation
+#18 392.6 ├ ƒ /api/settings/proxies/pool/member-egress
+#18 392.6 ├ ƒ /api/settings/proxies/pool/uniform-egress
+#18 392.6 ├ ƒ /api/settings/proxy
+#18 392.6 ├ ƒ /api/settings/proxy/cloudflare-deploy
+#18 392.6 ├ ƒ /api/settings/proxy/deno-deploy
+#18 392.6 ├ ƒ /api/settings/proxy/test
+#18 392.6 ├ ƒ /api/settings/proxy/vercel-deploy
+#18 392.6 ├ ƒ /api/settings/purge-call-logs
+#18 392.6 ├ ƒ /api/settings/purge-detailed-logs
+#18 392.6 ├ ƒ /api/settings/purge-logs
+#18 392.6 ├ ƒ /api/settings/purge-quota-snapshots
+#18 392.6 ├ ƒ /api/settings/purge-request-history
+#18 392.6 ├ ƒ /api/settings/purge-usage-history
+#18 392.6 ├ ƒ /api/settings/qdrant
+#18 392.6 ├ ƒ /api/settings/qdrant/cleanup
+#18 392.6 ├ ƒ /api/settings/qdrant/embedding-models
+#18 392.6 ├ ƒ /api/settings/qdrant/health
+#18 392.6 ├ ƒ /api/settings/qdrant/search
+#18 392.6 ├ ƒ /api/settings/quota-store
+#18 392.6 ├ ƒ /api/settings/quota/state
+#18 392.6 ├ ƒ /api/settings/reasoning-routing-rules
+#18 392.6 ├ ƒ /api/settings/reasoning-routing-rules/[id]
+#18 392.6 ├ ƒ /api/settings/reasoning-routing-rules/simulate
+#18 392.6 ├ ƒ /api/settings/require-login
+#18 392.6 ├ ƒ /api/settings/system-prompt
+#18 392.6 ├ ƒ /api/settings/task-routing
+#18 392.6 ├ ƒ /api/settings/thinking-budget
+#18 392.6 ├ ƒ /api/settings/tier-config
+#18 392.6 ├ ƒ /api/settings/transfer/catalog
+#18 392.6 ├ ƒ /api/settings/transfer/export
+#18 392.6 ├ ƒ /api/settings/transfer/import
+#18 392.6 ├ ƒ /api/settings/transfer/preview
+#18 392.6 ├ ƒ /api/shutdown
+#18 392.6 ├ ƒ /api/skills
+#18 392.6 ├ ƒ /api/skills/[id]
+#18 392.6 ├ ƒ /api/skills/collect/chaos
+#18 392.6 ├ ƒ /api/skills/collect/detect
+#18 392.6 ├ ƒ /api/skills/collect/install
+#18 392.6 ├ ƒ /api/skills/executions
+#18 392.6 ├ ƒ /api/skills/install
+#18 392.6 ├ ƒ /api/skills/marketplace
+#18 392.6 ├ ƒ /api/skills/marketplace/install
+#18 392.6 ├ ƒ /api/skills/skillssh
+#18 392.6 ├ ƒ /api/skills/skillssh/install
+#18 392.6 ├ ƒ /api/storage/health
+#18 392.6 ├ ƒ /api/sync/bundle
+#18 392.6 ├ ƒ /api/sync/cloud
+#18 392.6 ├ ƒ /api/sync/initialize
+#18 392.6 ├ ƒ /api/sync/tokens
+#18 392.6 ├ ƒ /api/sync/tokens/[id]
+#18 392.6 ├ ƒ /api/synced-available-models
+#18 392.6 ├ ƒ /api/system/env/repair
+#18 392.6 ├ ƒ /api/system/metrics
+#18 392.6 ├ ƒ /api/system/version
+#18 392.6 ├ ƒ /api/tags
+#18 392.6 ├ ƒ /api/teams
+#18 392.6 ├ ƒ /api/teams/[id]
+#18 392.6 ├ ƒ /api/teams/[id]/members
+#18 392.6 ├ ƒ /api/teams/[id]/usage
+#18 392.6 ├ ƒ /api/telegram/update
+#18 392.6 ├ ƒ /api/telemetry/summary
+#18 392.6 ├ ƒ /api/token-health
+#18 392.6 ├ ƒ /api/tools/agent-bridge/agents
+#18 392.6 ├ ƒ /api/tools/agent-bridge/agents/[id]
+#18 392.6 ├ ƒ /api/tools/agent-bridge/agents/[id]/detect
+#18 392.6 ├ ƒ /api/tools/agent-bridge/agents/[id]/detected-models
+#18 392.6 ├ ƒ /api/tools/agent-bridge/agents/[id]/dns
+#18 392.6 ├ ƒ /api/tools/agent-bridge/agents/[id]/mappings
+#18 392.6 ├ ƒ /api/tools/agent-bridge/agents/[id]/reset
+#18 392.6 ├ ƒ /api/tools/agent-bridge/bypass
+#18 392.6 ├ ƒ /api/tools/agent-bridge/cert
+#18 392.6 ├ ƒ /api/tools/agent-bridge/cert/download
+#18 392.6 ├ ƒ /api/tools/agent-bridge/cert/regenerate
+#18 392.6 ├ ƒ /api/tools/agent-bridge/config
+#18 392.6 ├ ƒ /api/tools/agent-bridge/diagnose
+#18 392.6 ├ ƒ /api/tools/agent-bridge/repair
+#18 392.6 ├ ƒ /api/tools/agent-bridge/server
+#18 392.6 ├ ƒ /api/tools/agent-bridge/state
+#18 392.6 ├ ƒ /api/tools/agent-bridge/tproxy
+#18 392.6 ├ ƒ /api/tools/agent-bridge/upstream-ca
+#18 392.6 ├ ƒ /api/tools/agent-bridge/upstream-ca/test
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/capture-modes
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/capture-modes/http-proxy
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/capture-modes/system-proxy
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/export.har
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/hosts
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/hosts/[host]
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/internal/ingest
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/requests
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/requests/[id]
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/requests/[id]/annotation
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/requests/[id]/replay
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/sessions
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/sessions/[id]
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/sessions/[id]/export.har
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/sessions/[id]/requests
+#18 392.6 ├ ƒ /api/tools/traffic-inspector/ws
+#18 392.6 ├ ƒ /api/translator/detect
+#18 392.6 ├ ƒ /api/translator/history
+#18 392.6 ├ ƒ /api/translator/send
+#18 392.6 ├ ƒ /api/translator/transform-stream
+#18 392.6 ├ ƒ /api/translator/translate
+#18 392.6 ├ ƒ /api/tunnels/cloudflared
+#18 392.6 ├ ƒ /api/tunnels/ngrok
+#18 392.6 ├ ƒ /api/tunnels/tailscale
+#18 392.6 ├ ƒ /api/tunnels/tailscale/check
+#18 392.6 ├ ƒ /api/tunnels/tailscale/disable
+#18 392.6 ├ ƒ /api/tunnels/tailscale/enable
+#18 392.6 ├ ƒ /api/tunnels/tailscale/install
+#18 392.6 ├ ƒ /api/tunnels/tailscale/login
+#18 392.6 ├ ƒ /api/tunnels/tailscale/start-daemon
+#18 392.6 ├ ƒ /api/upstream-proxy/[providerId]
+#18 392.6 ├ ƒ /api/usage/[connectionId]
+#18 392.6 ├ ƒ /api/usage/analytics
+#18 392.6 ├ ƒ /api/usage/availability
+#18 392.6 ├ ƒ /api/usage/budget
+#18 392.6 ├ ƒ /api/usage/budget/bulk
+#18 392.6 ├ ƒ /api/usage/by-run
+#18 392.6 ├ ƒ /api/usage/cache-health
+#18 392.6 ├ ƒ /api/usage/call-logs
+#18 392.6 ├ ƒ /api/usage/call-logs/[id]
+#18 392.6 ├ ƒ /api/usage/call-logs/filters
+#18 392.6 ├ ƒ /api/usage/codex-reset-credit
+#18 392.6 ├ ƒ /api/usage/combo-forecast
+#18 392.6 ├ ƒ /api/usage/combo-health
+#18 392.6 ├ ƒ /api/usage/combo-health-autopilot
+#18 392.6 ├ ƒ /api/usage/combo-health-dashboard
+#18 392.6 ├ ƒ /api/usage/combo-scoring-inspector
+#18 392.6 ├ ƒ /api/usage/combo-trace/[id]
+#18 392.6 ├ ƒ /api/usage/glm-reset-card
+#18 392.6 ├ ƒ /api/usage/history
+#18 392.6 ├ ƒ /api/usage/key-quota
+#18 392.6 ├ ƒ /api/usage/logs
+#18 392.6 ├ ƒ /api/usage/model-latency-stats
+#18 392.6 ├ ƒ /api/usage/om-usage
+#18 392.6 ├ ƒ /api/usage/provider-limits
+#18 392.6 ├ ƒ /api/usage/provider-window-costs
+#18 392.6 ├ ƒ /api/usage/proxy-logs
+#18 392.6 ├ ƒ /api/usage/quota
+#18 392.6 ├ ƒ /api/usage/request-logs
+#18 392.6 ├ ƒ /api/usage/requests-by-provider-date
+#18 392.6 ├ ƒ /api/usage/route-explain/[id]
+#18 392.6 ├ ƒ /api/usage/token-limits
+#18 392.6 ├ ƒ /api/usage/utilization
+#18 392.6 ├ ƒ /api/v0/management/api-call
+#18 392.6 ├ ƒ /api/v0/management/auth-files
+#18 392.6 ├ ƒ /api/v0/management/reset-quota
+#18 392.6 ├ ƒ /api/v1
+#18 392.6 ├ ƒ /api/v1/[...omnirouteCatchAll]
+#18 392.6 ├ ƒ /api/v1/accounts/[id]/limits
+#18 392.6 ├ ƒ /api/v1/agents/credentials
+#18 392.6 ├ ƒ /api/v1/agents/health
+#18 392.6 ├ ƒ /api/v1/agents/tasks
+#18 392.6 ├ ƒ /api/v1/agents/tasks/[id]
+#18 392.6 ├ ƒ /api/v1/alpha/search
+#18 392.6 ├ ƒ /api/v1/antigravity
+#18 392.6 ├ ƒ /api/v1/api/chat
+#18 392.6 ├ ƒ /api/v1/audio/speech
+#18 392.6 ├ ƒ /api/v1/audio/transcriptions
+#18 392.6 ├ ƒ /api/v1/audio/translations
+#18 392.6 ├ ƒ /api/v1/auto-combo/[channel]/candidates
+#18 392.6 ├ ƒ /api/v1/batches
+#18 392.6 ├ ƒ /api/v1/batches/[id]
+#18 392.6 ├ ƒ /api/v1/batches/[id]/cancel
+#18 392.6 ├ ƒ /api/v1/batches/delete-completed
+#18 392.6 ├ ƒ /api/v1/chat/completions
+#18 392.6 ├ ƒ /api/v1/classify
+#18 392.6 ├ ƒ /api/v1/combos
+#18 392.6 ├ ƒ /api/v1/completions
+#18 392.6 ├ ƒ /api/v1/embeddings
+#18 392.6 ├ ƒ /api/v1/explain/routing
+#18 392.6 ├ ƒ /api/v1/files
+#18 392.6 ├ ƒ /api/v1/files/[id]
+#18 392.6 ├ ƒ /api/v1/files/[id]/content
+#18 392.6 ├ ƒ /api/v1/images/edits
+#18 392.6 ├ ƒ /api/v1/images/generations
+#18 392.6 ├ ƒ /api/v1/images/upscale
+#18 392.6 ├ ƒ /api/v1/issues/report
+#18 392.6 ├ ƒ /api/v1/management/proxies
+#18 392.6 ├ ƒ /api/v1/management/proxies/assignments
+#18 392.6 ├ ƒ /api/v1/management/proxies/bulk-assign
+#18 392.6 ├ ƒ /api/v1/management/proxies/health
+#18 392.6 ├ ƒ /api/v1/management/proxy-subscriptions
+#18 392.6 ├ ƒ /api/v1/management/proxy-subscriptions/[id]
+#18 392.6 ├ ƒ /api/v1/management/proxy-subscriptions/[id]/nodes
+#18 392.6 ├ ƒ /api/v1/management/proxy-subscriptions/[id]/refresh
+#18 392.6 ├ ƒ /api/v1/me/status
+#18 392.6 ├ ƒ /api/v1/media/[id]
+#18 392.6 ├ ƒ /api/v1/messages
+#18 392.6 ├ ƒ /api/v1/messages/count_tokens
+#18 392.6 ├ ƒ /api/v1/models
+#18 392.6 ├ ƒ /api/v1/models/[...model]
+#18 392.6 ├ ƒ /api/v1/models/health
+#18 392.6 ├ ƒ /api/v1/models/query
+#18 392.6 ├ ƒ /api/v1/moderations
+#18 392.6 ├ ƒ /api/v1/multimodal-embeddings
+#18 392.6 ├ ƒ /api/v1/muse-code/models
+#18 392.6 ├ ƒ /api/v1/music
+#18 392.6 ├ ƒ /api/v1/music/detailed
+#18 392.6 ├ ƒ /api/v1/music/detailed/stream
+#18 392.6 ├ ƒ /api/v1/music/generations
+#18 392.6 ├ ƒ /api/v1/music/plan
+#18 392.6 ├ ƒ /api/v1/music/stream
+#18 392.6 ├ ƒ /api/v1/ocr
+#18 392.6 ├ ƒ /api/v1/provider-plugin-manifest
+#18 392.6 ├ ƒ /api/v1/providers/[provider]/chat/completions
+#18 392.6 ├ ƒ /api/v1/providers/[provider]/embeddings
+#18 392.6 ├ ƒ /api/v1/providers/[provider]/images/generations
+#18 392.6 ├ ƒ /api/v1/providers/[provider]/limits
+#18 392.6 ├ ƒ /api/v1/providers/[provider]/models
+#18 392.6 ├ ƒ /api/v1/providers/[provider]/voices
+#18 392.6 ├ ƒ /api/v1/providers/[provider]/voices/[voiceId]
+#18 392.6 ├ ƒ /api/v1/providers/suggested-models
+#18 392.6 ├ ƒ /api/v1/quota-recoveries/[id]
+#18 392.6 ├ ƒ /api/v1/quotas/check
+#18 392.6 ├ ƒ /api/v1/registered-keys
+#18 392.6 ├ ƒ /api/v1/registered-keys/[id]
+#18 392.6 ├ ƒ /api/v1/registered-keys/[id]/revoke
+#18 392.6 ├ ƒ /api/v1/relay/chat/completions
+#18 392.6 ├ ƒ /api/v1/relay/chat/completions/bifrost
+#18 392.6 ├ ƒ /api/v1/rerank
+#18 392.6 ├ ƒ /api/v1/responses
+#18 392.6 ├ ƒ /api/v1/responses/[...path]
+#18 392.6 ├ ƒ /api/v1/responses/input_tokens
+#18 392.6 ├ ƒ /api/v1/search
+#18 392.6 ├ ƒ /api/v1/search/analytics
+#18 392.6 ├ ƒ /api/v1/segment
+#18 392.6 ├ ƒ /api/v1/session-leases
+#18 392.6 ├ ƒ /api/v1/sound-generation
+#18 392.6 ├ ƒ /api/v1/speech-to-text
+#18 392.6 ├ ƒ /api/v1/systemone
+#18 392.6 ├ ƒ /api/v1/text-to-speech/[voiceId]
+#18 392.6 ├ ƒ /api/v1/video-bridge/drilldown
+#18 392.6 ├ ƒ /api/v1/videos/generations
+#18 392.6 ├ ƒ /api/v1/voices
+#18 392.6 ├ ƒ /api/v1/vscode/[token]
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/api/chat
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/api/show
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/api/tags
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/api/version
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/chat/completions
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/combos
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/models
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/responses
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/v1/chat/completions
+#18 392.6 ├ ƒ /api/v1/vscode/[token]/v1/models
+#18 392.6 ├ ƒ /api/v1/vscode/combos/[token]/[[...slug]]
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/api/chat
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/api/show
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/api/tags
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/api/version
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/chat/completions
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/combos
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/models
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/responses
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/v1/chat/completions
+#18 392.6 ├ ƒ /api/v1/vscode/raw/[token]/v1/models
+#18 392.6 ├ ƒ /api/v1/web/fetch
+#18 392.6 ├ ƒ /api/v1/web/map
+#18 392.6 ├ ƒ /api/v1/ws
+#18 392.6 ├ ƒ /api/v1beta/models
+#18 392.6 ├ ƒ /api/v1beta/models/[...path]
+#18 392.6 ├ ƒ /api/version-manager/check-update
+#18 392.6 ├ ƒ /api/version-manager/install
+#18 392.6 ├ ƒ /api/version-manager/restart
+#18 392.6 ├ ƒ /api/version-manager/start
+#18 392.6 ├ ƒ /api/version-manager/status
+#18 392.6 ├ ƒ /api/version-manager/stop
+#18 392.6 ├ ƒ /api/vnc-session
+#18 392.6 ├ ƒ /api/vnc-session/[...params]
+#18 392.6 ├ ƒ /api/webhooks
+#18 392.6 ├ ƒ /api/webhooks/[id]
+#18 392.6 ├ ƒ /api/webhooks/[id]/deliveries
+#18 392.6 ├ ƒ /api/webhooks/[id]/test
+#18 392.6 ├ ƒ /api/webhooks/validate-url
+#18 392.6 ├ ƒ /auth/callback
+#18 392.6 ├ ƒ /authorize
+#18 392.6 ├ ƒ /callback
+#18 392.6 ├ ƒ /connect/codex/[token]
+#18 392.6 ├ ƒ /dashboard
+#18 392.6 ├ ƒ /dashboard/a2a
+#18 392.6 ├ ƒ /dashboard/acp-agents
+#18 392.6 ├ ƒ /dashboard/activity
+#18 392.6 ├ ƒ /dashboard/agent-skills
+#18 392.6 ├ ƒ /dashboard/analytics
+#18 392.6 ├ ƒ /dashboard/analytics/combo-health
+#18 392.6 ├ ƒ /dashboard/analytics/compression
+#18 392.6 ├ ƒ /dashboard/analytics/evals
+#18 392.6 ├ ƒ /dashboard/analytics/search
+#18 392.6 ├ ƒ /dashboard/analytics/utilization
+#18 392.6 ├ ƒ /dashboard/api-endpoints
+#18 392.6 ├ ƒ /dashboard/api-manager
+#18 392.6 ├ ƒ /dashboard/api-manager/[id]/access
+#18 392.6 ├ ƒ /dashboard/api-manager/routing
+#18 392.6 ├ ƒ /dashboard/audit
+#18 392.6 ├ ƒ /dashboard/audit/a2a
+#18 392.6 ├ ƒ /dashboard/audit/mcp
+#18 392.6 ├ ƒ /dashboard/auto-combo
+#18 392.6 ├ ƒ /dashboard/batch
+#18 392.6 ├ ƒ /dashboard/batch/files
+#18 392.6 ├ ƒ /dashboard/cache
+#18 392.6 ├ ƒ /dashboard/cache/media
+#18 392.6 ├ ƒ /dashboard/changelog
+#18 392.6 ├ ƒ /dashboard/chaos
+#18 392.6 ├ ƒ /dashboard/cli-agents
+#18 392.6 ├ ƒ /dashboard/cli-agents/[id]
+#18 392.6 ├ ƒ /dashboard/cli-code
+#18 392.6 ├ ƒ /dashboard/cli-code/[id]
+#18 392.6 ├ ƒ /dashboard/cloud-agents
+#18 392.6 ├ ƒ /dashboard/combos
+#18 392.6 ├ ƒ /dashboard/combos/[id]
+#18 392.6 ├ ƒ /dashboard/combos/live
+#18 392.6 ├ ƒ /dashboard/combos/playground
+#18 392.6 ├ ƒ /dashboard/compression
+#18 392.6 ├ ƒ /dashboard/compression/exclusions
+#18 392.6 ├ ƒ /dashboard/compression/live
+#18 392.6 ├ ƒ /dashboard/compression/studio
+#18 392.6 ├ ƒ /dashboard/conductor
+#18 392.6 ├ ƒ /dashboard/context
+#18 392.6 ├ ƒ /dashboard/context/aggressive
+#18 392.6 ├ ƒ /dashboard/context/caveman
+#18 392.6 ├ ƒ /dashboard/context/ccr
+#18 392.6 ├ ƒ /dashboard/context/combos
+#18 392.6 ├ ƒ /dashboard/context/headroom
+#18 392.6 ├ ƒ /dashboard/context/lite
+#18 392.6 ├ ƒ /dashboard/context/llmlingua
+#18 392.6 ├ ƒ /dashboard/context/omniglyph
+#18 392.6 ├ ƒ /dashboard/context/rtk
+#18 392.6 ├ ƒ /dashboard/context/session-dedup
+#18 392.6 ├ ƒ /dashboard/context/settings
+#18 392.6 ├ ƒ /dashboard/context/ultra
+#18 392.6 ├ ƒ /dashboard/conversations
+#18 392.6 ├ ƒ /dashboard/costs
+#18 392.6 ├ ƒ /dashboard/costs/budget
+#18 392.6 ├ ƒ /dashboard/costs/pricing
+#18 392.6 ├ ƒ /dashboard/costs/quota-share
+#18 392.6 ├ ƒ /dashboard/costs/teams
+#18 392.6 ├ ƒ /dashboard/discovery
+#18 392.6 ├ ƒ /dashboard/endpoint
+#18 392.6 ├ ƒ /dashboard/free-provider-rankings
+#18 392.6 ├ ƒ /dashboard/free-tiers
+#18 392.6 ├ ƒ /dashboard/gamification/admin
+#18 392.6 ├ ƒ /dashboard/health
+#18 392.6 ├ ƒ /dashboard/leaderboard
+#18 392.6 ├ ƒ /dashboard/limits
+#18 392.6 ├ ƒ /dashboard/log-export
+#18 392.6 ├ ƒ /dashboard/logs
+#18 392.6 ├ ƒ /dashboard/logs/activity
+#18 392.6 ├ ƒ /dashboard/logs/console
+#18 392.6 ├ ƒ /dashboard/logs/proxy
+#18 392.6 ├ ƒ /dashboard/logs/timeline
+#18 392.6 ├ ƒ /dashboard/mcp
+#18 392.6 ├ ƒ /dashboard/media-providers
+#18 392.6 ├ ƒ /dashboard/media-providers/[kind]
+#18 392.6 ├ ƒ /dashboard/media-providers/[kind]/[id]
+#18 392.6 ├ ƒ /dashboard/memory
+#18 392.6 ├ ƒ /dashboard/models
+#18 392.6 ├ ƒ /dashboard/omni-skills
+#18 392.6 ├ ƒ /dashboard/onboarding
+#18 392.6 ├ ƒ /dashboard/orchestration
+#18 392.6 ├ ƒ /dashboard/playground
+#18 392.6 ├ ƒ /dashboard/plugins
+#18 392.6 ├ ƒ /dashboard/plugins/[name]/config
+#18 392.6 ├ ƒ /dashboard/profile
+#18 392.6 ├ ƒ /dashboard/provider-stats
+#18 392.6 ├ ƒ /dashboard/providers
+#18 392.6 ├ ƒ /dashboard/providers/[id]
+#18 392.6 ├ ƒ /dashboard/providers/new
+#18 392.6 ├ ƒ /dashboard/providers/services
+#18 392.6 ├ ƒ /dashboard/providers/services/[name]/embed/[[...path]]
+#18 392.6 ├ ƒ /dashboard/quota
+#18 392.6 ├ ƒ /dashboard/radar
+#18 392.6 ├ ƒ /dashboard/radar/combos
+#18 392.6 ├ ƒ /dashboard/radar/intel
+#18 392.6 ├ ƒ /dashboard/radar/offers
+#18 392.6 ├ ƒ /dashboard/radar/setup
+#18 392.6 ├ ƒ /dashboard/relay
+#18 392.6 ├ ƒ /dashboard/resilience/connections
+#18 392.6 ├ ƒ /dashboard/resilience/cooldowns
+#18 392.6 ├ ƒ /dashboard/runtime
+#18 392.6 ├ ƒ /dashboard/search-tools
+#18 392.6 ├ ƒ /dashboard/settings
+#18 392.6 ├ ƒ /dashboard/settings/access-tokens
+#18 392.6 ├ ƒ /dashboard/settings/advanced
+#18 392.6 ├ ƒ /dashboard/settings/ai
+#18 392.6 ├ ƒ /dashboard/settings/appearance
+#18 392.6 ├ ƒ /dashboard/settings/cache
+#18 392.6 ├ ƒ /dashboard/settings/feature-flags
+#18 392.6 ├ ƒ /dashboard/settings/general
+#18 392.6 ├ ƒ /dashboard/settings/modality-bridge
+#18 392.6 ├ ƒ /dashboard/settings/pricing
+#18 392.6 ├ ƒ /dashboard/settings/resilience
+#18 392.6 ├ ƒ /dashboard/settings/routing
+#18 392.6 ├ ƒ /dashboard/settings/security
+#18 392.6 ├ ƒ /dashboard/settings/sidebar
+#18 392.6 ├ ƒ /dashboard/system/1proxy
+#18 392.6 ├ ƒ /dashboard/system/mitm-proxy
+#18 392.6 ├ ƒ /dashboard/system/proxy
+#18 392.6 ├ ƒ /dashboard/tokens
+#18 392.6 ├ ƒ /dashboard/tools/agent-bridge
+#18 392.6 ├ ƒ /dashboard/tools/traffic-inspector
+#18 392.6 ├ ƒ /dashboard/translator
+#18 392.6 ├ ƒ /dashboard/usage
+#18 392.6 ├ ƒ /dashboard/webhooks
+#18 392.6 ├ ƒ /docs
+#18 392.6 ├ ƒ /docs/[...slug]
+#18 392.6 ├ ƒ /docs/api-explorer
+#18 392.6 ├ ƒ /docs/api/search
+#18 392.6 ├ ƒ /forbidden
+#18 392.6 ├ ƒ /forgot-password
+#18 392.6 ├ ƒ /healthz
+#18 392.6 ├ ƒ /home
+#18 392.6 ├ ƒ /landing
+#18 392.6 ├ ƒ /livez
+#18 392.6 ├ ƒ /login
+#18 392.6 ├ ƒ /maintenance
+#18 392.6 ├ ƒ /manifest.webmanifest
+#18 392.6 ├ ƒ /miniapp
+#18 392.6 ├ ƒ /offline
+#18 392.6 ├ ƒ /privacy
+#18 392.6 ├ ƒ /readyz
+#18 392.6 ├ ƒ /status
+#18 392.6 └ ƒ /terms
+#18 392.6 
+#18 392.6 
+#18 392.6 ƒ Proxy (Middleware)
+#18 392.6 
+#18 392.6 ƒ  (Dynamic)  server-rendered on demand
+#18 392.6 
+#18 392.7 [build-next-isolated] Skipped standalone packaging (standalone disabled for fast compile)
+#18 DONE 392.9s
+
+#19 [builder 11/11] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-next-cache,target=/app/.build/next/cache   for suffix in js js.nft.json js.map; do if [ -f ".build/next/server/middleware.$suffix" ] && [ ! -f ".build/next/server/proxy.$suffix" ]; then cp ".build/next/server/middleware.$suffix" ".build/next/server/proxy.$suffix"; fi; done   && OMNIROUTE_NEXT_BUILD_MODE=generate node scripts/build/build-next-isolated.mjs   && npm run postbuild   && node --input-type=module -e "import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; const standaloneRoot = '/app/.build/next/standalone/node_modules/'; const require = createRequire('/app/.build/next/standalone/package.json'); for (const pkg of ['@atjsh/llmlingua-2', '@huggingface/transformers', 'js-tiktoken']) { const resolved = require.resolve(pkg); if (!resolved.startsWith(standaloneRoot)) throw new Error(pkg + ' resolved outside standalone: ' + resolved); await import(pathToFileURL(resolved).href); } const onnxRuntime = require.resolve('onnxruntime-node'); if (!onnxRuntime.startsWith(standaloneRoot)) throw new Error('onnxruntime-node resolved outside standalone: ' + onnxRuntime); await import(pathToFileURL(onnxRuntime).href);"
+#19 1.087 ▲ Next.js 16.4.2 (webpack)
+#19 1.362 [MDX] generated files in 29.91690399999993ms
+#19 1.384 ✓ Running next.config.mjs took 296ms
+#19 1.402 - Experiments (use with caution):
+#19 1.402   · optimizePackageImports
+#19 1.402   · proxyClientMaxBodySize: "512mb"
+#19 1.402   · proxyTimeout: 600000
+#19 1.402   · serverActions
+#19 1.402   ✓ webpackBuildWorker
+#19 1.402   ✓ webpackMemoryOptimizations
+#19 1.402 
+#19 1.541   Creating an optimized production build ...
+#19 1.543   Collecting page data using 1 worker ...
+#19 2.542 [DB] Build phase detected — using no-op SQLite stub (never queried)
+#19 2.651 [REDIS] REDIS_URL is not set in production. Using in-memory rate limiting.
+#19 3.765 [INFO] [PLUGIN_SCANNER] scanner.dir_resolved {"dir":"/root/.omniroute/plugins","source":"home"}
+#19 3.779 [INFO] [MEMORY_MANAGER] Registered backend {"id":"sqlite","displayName":"SQLite"}
+#19 5.193 [CREDENTIALS] No external credentials file found, using defaults.
+#19 7.550   Inlining static env ...
+#19 33.19   Generating static pages using 1 worker (0/661) ...
+#19 34.06   Generating static pages using 1 worker (165/661) 
+#19 34.10   Generating static pages using 1 worker (330/661) 
+#19 34.14   Generating static pages using 1 worker (495/661) 
+#19 34.21 ✓ Generating static pages using 1 worker (661/661) in 1019ms
+#19 34.23   Finalizing page optimization ...
+#19 46.00 
+#19 46.02 Route (app)
+#19 46.02 ┌ ƒ /
+#19 46.02 ├ ƒ /_not-found
+#19 46.02 ├ ƒ /.well-known/agent-card.json
+#19 46.02 ├ ƒ /.well-known/agent.json
+#19 46.02 ├ ƒ /400
+#19 46.02 ├ ƒ /401
+#19 46.02 ├ ƒ /403
+#19 46.02 ├ ƒ /408
+#19 46.02 ├ ƒ /429
+#19 46.02 ├ ƒ /500
+#19 46.02 ├ ƒ /502
+#19 46.02 ├ ƒ /503
+#19 46.02 ├ ƒ /a2a
+#19 46.02 ├ ƒ /api/[...omnirouteApiCatchAll]
+#19 46.02 ├ ƒ /api/a2a/status
+#19 46.02 ├ ƒ /api/a2a/tasks
+#19 46.02 ├ ƒ /api/a2a/tasks/[id]
+#19 46.02 ├ ƒ /api/a2a/tasks/[id]/cancel
+#19 46.02 ├ ƒ /api/a2a/tasks/history
+#19 46.02 ├ ƒ /api/acp/agents
+#19 46.02 ├ ƒ /api/admin/concurrency
+#19 46.02 ├ ƒ /api/admin/proxy-pool-visibility
+#19 46.02 ├ ƒ /api/agent-skills
+#19 46.02 ├ ƒ /api/agent-skills/[id]
+#19 46.02 ├ ƒ /api/agent-skills/[id]/raw
+#19 46.02 ├ ƒ /api/agent-skills/coverage
+#19 46.02 ├ ƒ /api/agent-skills/generate
+#19 46.02 ├ ƒ /api/analytics/auto-routing
+#19 46.02 ├ ƒ /api/analytics/compression
+#19 46.02 ├ ƒ /api/analytics/diversity
+#19 46.02 ├ ƒ /api/assess
+#19 46.02 ├ ƒ /api/auth/csrf
+#19 46.02 ├ ƒ /api/auth/login
+#19 46.02 ├ ƒ /api/auth/logout
+#19 46.02 ├ ƒ /api/auth/mfa/disable
+#19 46.02 ├ ƒ /api/auth/mfa/enable
+#19 46.02 ├ ƒ /api/auth/mfa/setup
+#19 46.02 ├ ƒ /api/auth/mfa/status
+#19 46.02 ├ ƒ /api/auth/mfa/verify
+#19 46.02 ├ ƒ /api/auth/oidc/callback
+#19 46.02 ├ ƒ /api/auth/oidc/login
+#19 46.02 ├ ƒ /api/auth/sso/config
+#19 46.02 ├ ƒ /api/auth/status
+#19 46.02 ├ ƒ /api/batches
+#19 46.02 ├ ƒ /api/batches/[id]
+#19 46.02 ├ ƒ /api/cache
+#19 46.02 ├ ƒ /api/cache/entries
+#19 46.02 ├ ƒ /api/cache/reasoning
+#19 46.02 ├ ƒ /api/cache/stats
+#19 46.02 ├ ƒ /api/chaos/config
+#19 46.02 ├ ƒ /api/chaos/run
+#19 46.02 ├ ƒ /api/cli-tools/all-statuses
+#19 46.02 ├ ƒ /api/cli-tools/antigravity-mitm
+#19 46.02 ├ ƒ /api/cli-tools/antigravity-mitm/alias
+#19 46.02 ├ ƒ /api/cli-tools/apply
+#19 46.02 ├ ƒ /api/cli-tools/backups
+#19 46.02 ├ ƒ /api/cli-tools/claude-settings
+#19 46.02 ├ ƒ /api/cli-tools/cline-settings
+#19 46.02 ├ ƒ /api/cli-tools/codewhale-settings
+#19 46.02 ├ ƒ /api/cli-tools/codex-profiles
+#19 46.02 ├ ƒ /api/cli-tools/codex-settings
+#19 46.02 ├ ƒ /api/cli-tools/config
+#19 46.02 ├ ƒ /api/cli-tools/crush-settings
+#19 46.02 ├ ƒ /api/cli-tools/deepseek-tui-settings
+#19 46.02 ├ ƒ /api/cli-tools/detect
+#19 46.02 ├ ƒ /api/cli-tools/droid-settings
+#19 46.02 ├ ƒ /api/cli-tools/forge-settings
+#19 46.02 ├ ƒ /api/cli-tools/grok-build-settings
+#19 46.02 ├ ƒ /api/cli-tools/guide-settings/[toolId]
+#19 46.02 ├ ƒ /api/cli-tools/hermes-agent-settings
+#19 46.02 ├ ƒ /api/cli-tools/jcode-settings
+#19 46.02 ├ ƒ /api/cli-tools/keys
+#19 46.02 ├ ƒ /api/cli-tools/kilo-settings
+#19 46.02 ├ ƒ /api/cli-tools/letta-settings
+#19 46.02 ├ ƒ /api/cli-tools/logs
+#19 46.02 ├ ƒ /api/cli-tools/omp-settings
+#19 46.02 ├ ƒ /api/cli-tools/openclaw-settings
+#19 46.02 ├ ƒ /api/cli-tools/openclaw/auto-order
+#19 46.02 ├ ƒ /api/cli-tools/pi-settings
+#19 46.02 ├ ƒ /api/cli-tools/qwen-settings
+#19 46.02 ├ ƒ /api/cli-tools/runtime/[toolId]
+#19 46.02 ├ ƒ /api/cli-tools/smelt-settings
+#19 46.02 ├ ƒ /api/cli-tools/status
+#19 46.02 ├ ƒ /api/cli-tools/whycodes-settings
+#19 46.02 ├ ƒ /api/cli/connect
+#19 46.02 ├ ƒ /api/cli/tokens
+#19 46.02 ├ ƒ /api/cli/tokens/[id]
+#19 46.02 ├ ƒ /api/cli/whoami
+#19 46.02 ├ ƒ /api/cloud/auth
+#19 46.02 ├ ƒ /api/cloud/credentials/update
+#19 46.02 ├ ƒ /api/cloud/model/resolve
+#19 46.02 ├ ƒ /api/cloud/models/alias
+#19 46.02 ├ ƒ /api/codex/connect/[token]
+#19 46.02 ├ ƒ /api/combos
+#19 46.02 ├ ƒ /api/combos/[id]
+#19 46.02 ├ ƒ /api/combos/auto
+#19 46.02 ├ ƒ /api/combos/builder/options
+#19 46.02 ├ ƒ /api/combos/duplicate
+#19 46.02 ├ ƒ /api/combos/export
+#19 46.02 ├ ƒ /api/combos/import
+#19 46.02 ├ ƒ /api/combos/metrics
+#19 46.02 ├ ƒ /api/combos/reorder
+#19 46.02 ├ ƒ /api/combos/test
+#19 46.02 ├ ƒ /api/compliance/audit-log
+#19 46.02 ├ ƒ /api/compression/compare
+#19 46.02 ├ ƒ /api/compression/compare/verify
+#19 46.02 ├ ƒ /api/compression/engines
+#19 46.02 ├ ƒ /api/compression/language-packs
+#19 46.02 ├ ƒ /api/compression/preview
+#19 46.02 ├ ƒ /api/compression/retrieve
+#19 46.02 ├ ƒ /api/compression/rules
+#19 46.02 ├ ƒ /api/conductor/ask
+#19 46.02 ├ ƒ /api/conductor/fleet
+#19 46.02 ├ ƒ /api/conductor/tasks
+#19 46.02 ├ ƒ /api/conductor/tasks/[id]
+#19 46.02 ├ ƒ /api/conductor/tasks/[id]/cancel
+#19 46.02 ├ ƒ /api/context/analytics
+#19 46.02 ├ ƒ /api/context/analytics/engine
+#19 46.02 ├ ƒ /api/context/caveman/config
+#19 46.02 ├ ƒ /api/context/combos
+#19 46.02 ├ ƒ /api/context/combos/[id]
+#19 46.02 ├ ƒ /api/context/combos/[id]/assignments
+#19 46.02 ├ ƒ /api/context/combos/default
+#19 46.02 ├ ƒ /api/context/rtk/config
+#19 46.02 ├ ƒ /api/context/rtk/discover
+#19 46.02 ├ ƒ /api/context/rtk/filters
+#19 46.02 ├ ƒ /api/context/rtk/import
+#19 46.02 ├ ƒ /api/context/rtk/learn
+#19 46.02 ├ ƒ /api/context/rtk/raw-output/[id]
+#19 46.02 ├ ƒ /api/context/rtk/test
+#19 46.02 ├ ƒ /api/conversations
+#19 46.02 ├ ƒ /api/conversations/[id]
+#19 46.02 ├ ƒ /api/conversations/[id]/tree
+#19 46.02 ├ ƒ /api/copilot/chat
+#19 46.02 ├ ƒ /api/cursor-cli/[...path]
+#19 46.02 ├ ƒ /api/dahl/tokens
+#19 46.02 ├ ƒ /api/db-backups
+#19 46.02 ├ ƒ /api/db-backups/export
+#19 46.02 ├ ƒ /api/db-backups/exportAll
+#19 46.02 ├ ƒ /api/db-backups/import
+#19 46.02 ├ ƒ /api/db/health
+#19 46.02 ├ ƒ /api/discovery/results
+#19 46.02 ├ ƒ /api/discovery/results/[id]
+#19 46.02 ├ ƒ /api/discovery/scan
+#19 46.02 ├ ƒ /api/discovery/verify/[id]
+#19 46.02 ├ ○ /api/docs
+#19 46.02 ├ ƒ /api/docs/codex-cli
+#19 46.02 ├ ƒ /api/evals
+#19 46.02 ├ ƒ /api/evals/[suiteId]
+#19 46.02 ├ ƒ /api/evals/suites
+#19 46.02 ├ ƒ /api/evals/suites/[suiteId]
+#19 46.02 ├ ƒ /api/fallback/chains
+#19 46.02 ├ ƒ /api/files
+#19 46.02 ├ ƒ /api/files/[id]/content
+#19 46.02 ├ ƒ /api/free-models
+#19 46.02 ├ ƒ /api/free-provider-rankings
+#19 46.02 ├ ƒ /api/free-tier/summary
+#19 46.02 ├ ƒ /api/gamification/anomalies
+#19 46.02 ├ ƒ /api/gamification/badges
+#19 46.02 ├ ƒ /api/gamification/badges/earned
+#19 46.02 ├ ƒ /api/gamification/federation/leaderboard
+#19 46.02 ├ ƒ /api/gamification/federation/score
+#19 46.02 ├ ƒ /api/gamification/invite
+#19 46.02 ├ ƒ /api/gamification/invite/redeem
+#19 46.02 ├ ƒ /api/gamification/leaderboard
+#19 46.02 ├ ƒ /api/gamification/level
+#19 46.02 ├ ƒ /api/gamification/notifications
+#19 46.02 ├ ƒ /api/gamification/rotate
+#19 46.02 ├ ƒ /api/gamification/servers
+#19 46.02 ├ ƒ /api/gamification/stream
+#19 46.02 ├ ƒ /api/gamification/transfer
+#19 46.02 ├ ƒ /api/github-skills
+#19 46.02 ├ ƒ /api/guardrails
+#19 46.02 ├ ƒ /api/guardrails/test
+#19 46.02 ├ ƒ /api/headroom/start
+#19 46.02 ├ ƒ /api/headroom/status
+#19 46.02 ├ ƒ /api/headroom/stop
+#19 46.02 ├ ƒ /api/health
+#19 46.02 ├ ƒ /api/health/degradation
+#19 46.02 ├ ƒ /api/health/ping
+#19 46.02 ├ ƒ /api/init
+#19 46.02 ├ ƒ /api/intelligence/sync
+#19 46.02 ├ ƒ /api/internal/codex-responses-ws
+#19 46.02 ├ ƒ /api/issue-agent/runs
+#19 46.02 ├ ƒ /api/jobs
+#19 46.02 ├ ƒ /api/jobs/[id]/disable
+#19 46.02 ├ ƒ /api/jobs/[id]/enable
+#19 46.02 ├ ƒ /api/jobs/[id]/run-now
+#19 46.02 ├ ƒ /api/jobs/[id]/runs
+#19 46.02 ├ ƒ /api/keys
+#19 46.02 ├ ƒ /api/keys/[id]
+#19 46.02 ├ ƒ /api/keys/[id]/access
+#19 46.02 ├ ƒ /api/keys/[id]/devices
+#19 46.02 ├ ƒ /api/keys/[id]/regenerate
+#19 46.02 ├ ƒ /api/keys/[id]/reveal
+#19 46.02 ├ ƒ /api/keys/[id]/usage-limits
+#19 46.02 ├ ƒ /api/keys/groups
+#19 46.02 ├ ƒ /api/keys/groups/[id]
+#19 46.02 ├ ƒ /api/keys/groups/[id]/keys
+#19 46.02 ├ ƒ /api/keys/groups/[id]/permissions
+#19 46.02 ├ ƒ /api/local/redis/start
+#19 46.02 ├ ƒ /api/local/redis/status
+#19 46.02 ├ ƒ /api/local/redis/stop
+#19 46.02 ├ ƒ /api/log-export/destinations
+#19 46.02 ├ ƒ /api/log-export/destinations/[id]
+#19 46.02 ├ ƒ /api/log-export/destinations/[id]/run
+#19 46.02 ├ ƒ /api/log-export/destinations/[id]/test
+#19 46.02 ├ ƒ /api/log-export/status
+#19 46.02 ├ ƒ /api/log-export/types
+#19 46.02 ├ ƒ /api/logs/[id]
+#19 46.02 ├ ƒ /api/logs/console
+#19 46.02 ├ ƒ /api/logs/detail
+#19 46.02 ├ ƒ /api/logs/export
+#19 46.02 ├ ƒ /api/mcp/audit
+#19 46.02 ├ ƒ /api/mcp/audit/stats
+#19 46.02 ├ ƒ /api/mcp/restart
+#19 46.02 ├ ƒ /api/mcp/sse
+#19 46.02 ├ ƒ /api/mcp/status
+#19 46.02 ├ ƒ /api/mcp/stream
+#19 46.02 ├ ƒ /api/mcp/tools
+#19 46.02 ├ ƒ /api/memory
+#19 46.02 ├ ƒ /api/memory/[id]
+#19 46.02 ├ ƒ /api/memory/embedding-providers
+#19 46.02 ├ ƒ /api/memory/engine-status
+#19 46.02 ├ ƒ /api/memory/health
+#19 46.02 ├ ƒ /api/memory/reindex
+#19 46.02 ├ ƒ /api/memory/rerank-providers
+#19 46.02 ├ ƒ /api/memory/retrieve-preview
+#19 46.02 ├ ƒ /api/memory/summarize
+#19 46.02 ├ ƒ /api/middleware/hooks
+#19 46.02 ├ ƒ /api/middleware/hooks/[name]
+#19 46.02 ├ ƒ /api/modality-bridge/stats
+#19 46.02 ├ ƒ /api/modality-bridge/video/drilldown
+#19 46.02 ├ ƒ /api/modality-bridge/video/extract
+#19 46.02 ├ ƒ /api/modality-bridge/video/runtime
+#19 46.02 ├ ƒ /api/model-capability-overrides
+#19 46.02 ├ ƒ /api/model-combo-mappings
+#19 46.02 ├ ƒ /api/model-combo-mappings/[id]
+#19 46.02 ├ ƒ /api/models
+#19 46.02 ├ ƒ /api/models/alias
+#19 46.02 ├ ƒ /api/models/catalog
+#19 46.02 ├ ƒ /api/models/openrouter-catalog
+#19 46.02 ├ ƒ /api/models/test
+#19 46.02 ├ ƒ /api/models/test-all
+#19 46.02 ├ ƒ /api/monitoring/compression
+#19 46.02 ├ ƒ /api/monitoring/health
+#19 46.02 ├ ƒ /api/monitoring/model-health
+#19 46.02 ├ ƒ /api/network/info
+#19 46.02 ├ ƒ /api/oauth/[provider]/[action]
+#19 46.02 ├ ƒ /api/oauth/[provider]/import-export
+#19 46.02 ├ ƒ /api/oauth/[provider]/paste-credentials
+#19 46.02 ├ ƒ /api/oauth/cliproxy-import
+#19 46.02 ├ ƒ /api/oauth/codex/import
+#19 46.02 ├ ƒ /api/oauth/codex/import-token
+#19 46.02 ├ ƒ /api/oauth/cursor/auto-import
+#19 46.02 ├ ƒ /api/oauth/cursor/import
+#19 46.02 ├ ƒ /api/oauth/cursor/login/cancel
+#19 46.02 ├ ƒ /api/oauth/cursor/login/poll
+#19 46.02 ├ ƒ /api/oauth/cursor/login/start
+#19 46.02 ├ ƒ /api/oauth/kiro/api-key
+#19 46.02 ├ ƒ /api/oauth/kiro/auto-import
+#19 46.02 ├ ƒ /api/oauth/kiro/import
+#19 46.02 ├ ƒ /api/oauth/kiro/social-authorize
+#19 46.02 ├ ƒ /api/oauth/kiro/social-exchange
+#19 46.02 ├ ƒ /api/oauth/trae/authorize-state
+#19 46.02 ├ ƒ /api/oauth/trae/import
+#19 46.02 ├ ƒ /api/omniroute/route/preview
+#19 46.02 ├ ƒ /api/omniroute/status
+#19 46.02 ├ ƒ /api/openapi/spec
+#19 46.02 ├ ƒ /api/openapi/try
+#19 46.02 ├ ƒ /api/playground/improve-prompt
+#19 46.02 ├ ƒ /api/playground/presets
+#19 46.02 ├ ƒ /api/playground/presets/[id]
+#19 46.02 ├ ƒ /api/playground/simulate-route
+#19 46.02 ├ ƒ /api/plugins
+#19 46.02 ├ ƒ /api/plugins/[name]
+#19 46.02 ├ ƒ /api/plugins/[name]/activate
+#19 46.02 ├ ƒ /api/plugins/[name]/config
+#19 46.02 ├ ƒ /api/plugins/[name]/deactivate
+#19 46.02 ├ ƒ /api/plugins/marketplace
+#19 46.02 ├ ƒ /api/plugins/marketplace/install
+#19 46.02 ├ ƒ /api/plugins/scan
+#19 46.02 ├ ƒ /api/policies
+#19 46.02 ├ ƒ /api/pricing
+#19 46.02 ├ ƒ /api/pricing/defaults
+#19 46.02 ├ ƒ /api/pricing/models
+#19 46.02 ├ ƒ /api/pricing/sync
+#19 46.02 ├ ƒ /api/pricing/unpriced-usage
+#19 46.02 ├ ƒ /api/provider-metrics
+#19 46.02 ├ ƒ /api/provider-models
+#19 46.02 ├ ƒ /api/provider-models/validate-and-add
+#19 46.02 ├ ƒ /api/provider-nodes
+#19 46.02 ├ ƒ /api/provider-nodes/[id]
+#19 46.02 ├ ƒ /api/provider-nodes/validate
+#19 46.02 ├ ƒ /api/provider-stats
+#19 46.02 ├ ƒ /api/providers
+#19 46.02 ├ ƒ /api/providers/[id]
+#19 46.02 ├ ƒ /api/providers/[id]/cc-alias
+#19 46.02 ├ ƒ /api/providers/[id]/chatgpt-web-codex-doctor
+#19 46.02 ├ ƒ /api/providers/[id]/claude-auth/apply-local
+#19 46.02 ├ ƒ /api/providers/[id]/claude-auth/export
+#19 46.02 ├ ƒ /api/providers/[id]/codex-auth/apply-local
+#19 46.02 ├ ƒ /api/providers/[id]/codex-auth/export
+#19 46.02 ├ ƒ /api/providers/[id]/interception-rules
+#19 46.02 ├ ƒ /api/providers/[id]/login
+#19 46.02 ├ ƒ /api/providers/[id]/models
+#19 46.02 ├ ƒ /api/providers/[id]/param-filters
+#19 46.02 ├ ƒ /api/providers/[id]/ping
+#19 46.02 ├ ƒ /api/providers/[id]/refresh
+#19 46.02 ├ ƒ /api/providers/[id]/refresh-cursor
+#19 46.02 ├ ƒ /api/providers/[id]/refresh-token
+#19 46.02 ├ ƒ /api/providers/[id]/sync-models
+#19 46.02 ├ ƒ /api/providers/[id]/test
+#19 46.02 ├ ƒ /api/providers/[id]/test-message
+#19 46.02 ├ ƒ /api/providers/agy-auth/apply-local
+#19 46.02 ├ ƒ /api/providers/agy-auth/import
+#19 46.02 ├ ƒ /api/providers/agy-auth/import-bulk
+#19 46.02 ├ ƒ /api/providers/agy-auth/zip-extract
+#19 46.02 ├ ƒ /api/providers/bulk
+#19 46.02 ├ ƒ /api/providers/bulk-web-session
+#19 46.02 ├ ƒ /api/providers/claude-auth/import
+#19 46.02 ├ ƒ /api/providers/claude-auth/import-bulk
+#19 46.02 ├ ƒ /api/providers/claude-auth/zip-extract
+#19 46.02 ├ ƒ /api/providers/client
+#19 46.02 ├ ƒ /api/providers/codex-auth/import
+#19 46.02 ├ ƒ /api/providers/codex-auth/import-bulk
+#19 46.02 ├ ƒ /api/providers/codex-auth/zip-extract
+#19 46.02 ├ ƒ /api/providers/codex-cooldown
+#19 46.02 ├ ƒ /api/providers/command-code/auth/apply
+#19 46.02 ├ ƒ /api/providers/command-code/auth/callback
+#19 46.02 ├ ƒ /api/providers/command-code/auth/start
+#19 46.02 ├ ƒ /api/providers/command-code/auth/status
+#19 46.02 ├ ƒ /api/providers/cursor/agent-availability
+#19 46.02 ├ ƒ /api/providers/deprecated
+#19 46.02 ├ ƒ /api/providers/devin-cli-agentic/auth-status
+#19 46.02 ├ ƒ /api/providers/expiration
+#19 46.02 ├ ƒ /api/providers/free-onboarding
+#19 46.02 ├ ƒ /api/providers/health-autopilot
+#19 46.02 ├ ƒ /api/providers/health-autopilot/actions
+#19 46.02 ├ ƒ /api/providers/health-matrix
+#19 46.02 ├ ƒ /api/providers/import
+#19 46.02 ├ ƒ /api/providers/openrouter-stats
+#19 46.02 ├ ƒ /api/providers/quota-windows
+#19 46.02 ├ ƒ /api/providers/test-batch
+#19 46.02 ├ ƒ /api/providers/validate
+#19 46.02 ├ ƒ /api/providers/volcengine-plan/connect
+#19 46.02 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/cancel
+#19 46.02 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/code
+#19 46.02 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/identity
+#19 46.02 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/resend
+#19 46.02 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/status
+#19 46.02 ├ ƒ /api/providers/web-session-contract
+#19 46.02 ├ ƒ /api/providers/zed/discover
+#19 46.02 ├ ƒ /api/providers/zed/import
+#19 46.02 ├ ƒ /api/providers/zed/manual-import
+#19 46.02 ├ ƒ /api/proxy-fallback/test
+#19 46.02 ├ ƒ /api/quota/groups
+#19 46.02 ├ ƒ /api/quota/groups/[id]
+#19 46.02 ├ ƒ /api/quota/keys/[id]/models
+#19 46.02 ├ ƒ /api/quota/plans
+#19 46.02 ├ ƒ /api/quota/plans/[connectionId]
+#19 46.02 ├ ƒ /api/quota/pools
+#19 46.02 ├ ƒ /api/quota/pools/[id]
+#19 46.02 ├ ƒ /api/quota/pools/[id]/log
+#19 46.02 ├ ƒ /api/quota/pools/[id]/schedules
+#19 46.02 ├ ƒ /api/quota/pools/[id]/usage
+#19 46.02 ├ ƒ /api/quota/preview
+#19 46.02 ├ ƒ /api/radar/catalog
+#19 46.02 ├ ƒ /api/radar/intel
+#19 46.02 ├ ƒ /api/radar/intel/sync
+#19 46.02 ├ ƒ /api/radar/local-model-state
+#19 46.02 ├ ƒ /api/radar/offers
+#19 46.02 ├ ƒ /api/radar/offers/sync
+#19 46.02 ├ ƒ /api/radar/referrals
+#19 46.02 ├ ƒ /api/radar/settings
+#19 46.02 ├ ƒ /api/radar/status
+#19 46.02 ├ ƒ /api/radar/sync
+#19 46.02 ├ ƒ /api/radar/sync-all
+#19 46.02 ├ ƒ /api/rate-limit
+#19 46.02 ├ ƒ /api/rate-limits
+#19 46.02 ├ ƒ /api/relay/tokens
+#19 46.02 ├ ƒ /api/relay/tokens/[id]
+#19 46.02 ├ ƒ /api/resilience
+#19 46.02 ├ ƒ /api/resilience/connections
+#19 46.02 ├ ƒ /api/resilience/cooldowns
+#19 46.02 ├ ƒ /api/resilience/model-cooldowns
+#19 46.02 ├ ƒ /api/resilience/reset
+#19 46.02 ├ ƒ /api/restart
+#19 46.02 ├ ƒ /api/routing/decisions/[requestId]
+#19 46.02 ├ ƒ /api/search/providers
+#19 46.02 ├ ƒ /api/search/stats
+#19 46.02 ├ ƒ /api/services/[name]/logs
+#19 46.02 ├ ƒ /api/services/9router/auto-restart-adopted
+#19 46.02 ├ ƒ /api/services/9router/auto-start
+#19 46.02 ├ ƒ /api/services/9router/install
+#19 46.02 ├ ƒ /api/services/9router/models
+#19 46.02 ├ ƒ /api/services/9router/provider-expose
+#19 46.02 ├ ƒ /api/services/9router/restart
+#19 46.02 ├ ƒ /api/services/9router/rotate-key
+#19 46.02 ├ ƒ /api/services/9router/start
+#19 46.02 ├ ƒ /api/services/9router/status
+#19 46.02 ├ ƒ /api/services/9router/stop
+#19 46.02 ├ ƒ /api/services/9router/update
+#19 46.02 ├ ƒ /api/services/bifrost/auto-restart-adopted
+#19 46.02 ├ ƒ /api/services/bifrost/auto-start
+#19 46.02 ├ ƒ /api/services/bifrost/install
+#19 46.02 ├ ƒ /api/services/bifrost/restart
+#19 46.02 ├ ƒ /api/services/bifrost/start
+#19 46.02 ├ ƒ /api/services/bifrost/status
+#19 46.02 ├ ƒ /api/services/bifrost/stop
+#19 46.02 ├ ƒ /api/services/bifrost/update
+#19 46.02 ├ ƒ /api/services/cliproxy/accounts
+#19 46.02 ├ ƒ /api/services/cliproxy/auto-restart-adopted
+#19 46.02 ├ ƒ /api/services/cliproxy/auto-start
+#19 46.02 ├ ƒ /api/services/cliproxy/install
+#19 46.02 ├ ƒ /api/services/cliproxy/provider-expose
+#19 46.02 ├ ƒ /api/services/cliproxy/restart
+#19 46.02 ├ ƒ /api/services/cliproxy/start
+#19 46.02 ├ ƒ /api/services/cliproxy/status
+#19 46.02 ├ ƒ /api/services/cliproxy/stop
+#19 46.02 ├ ƒ /api/services/cliproxy/update
+#19 46.02 ├ ƒ /api/services/dario/admin/accounts
+#19 46.02 ├ ƒ /api/services/dario/admin/import-from-omniroute
+#19 46.02 ├ ƒ /api/services/dario/admin/login-complete
+#19 46.02 ├ ƒ /api/services/dario/admin/login-start
+#19 46.02 ├ ƒ /api/services/dario/auto-restart-adopted
+#19 46.02 ├ ƒ /api/services/dario/auto-start
+#19 46.02 ├ ƒ /api/services/dario/install
+#19 46.02 ├ ƒ /api/services/dario/restart
+#19 46.02 ├ ƒ /api/services/dario/start
+#19 46.02 ├ ƒ /api/services/dario/status
+#19 46.02 ├ ƒ /api/services/dario/stop
+#19 46.02 ├ ƒ /api/services/dario/update
+#19 46.02 ├ ƒ /api/services/llmlingua/auto-restart-adopted
+#19 46.02 ├ ƒ /api/services/llmlingua/auto-start
+#19 46.02 ├ ƒ /api/services/llmlingua/install
+#19 46.02 ├ ƒ /api/services/llmlingua/restart
+#19 46.02 ├ ƒ /api/services/llmlingua/start
+#19 46.02 ├ ƒ /api/services/llmlingua/status
+#19 46.02 ├ ƒ /api/services/llmlingua/stop
+#19 46.02 ├ ƒ /api/services/llmlingua/update
+#19 46.02 ├ ƒ /api/services/mux/auto-restart-adopted
+#19 46.02 ├ ƒ /api/services/mux/auto-start
+#19 46.02 ├ ƒ /api/services/mux/install
+#19 46.02 ├ ƒ /api/services/mux/restart
+#19 46.02 ├ ƒ /api/services/mux/start
+#19 46.02 ├ ƒ /api/services/mux/status
+#19 46.02 ├ ƒ /api/services/mux/stop
+#19 46.02 ├ ƒ /api/services/mux/update
+#19 46.02 ├ ƒ /api/services/openwa/auto-restart-adopted
+#19 46.02 ├ ƒ /api/services/openwa/auto-start
+#19 46.02 ├ ƒ /api/services/openwa/install
+#19 46.02 ├ ƒ /api/services/openwa/restart
+#19 46.02 ├ ƒ /api/services/openwa/start
+#19 46.02 ├ ƒ /api/services/openwa/status
+#19 46.02 ├ ƒ /api/services/openwa/stop
+#19 46.02 ├ ƒ /api/services/openwa/update
+#19 46.02 ├ ƒ /api/services/singbox/auto-restart-adopted
+#19 46.02 ├ ƒ /api/services/singbox/auto-start
+#19 46.02 ├ ƒ /api/services/singbox/install
+#19 46.02 ├ ƒ /api/services/singbox/restart
+#19 46.02 ├ ƒ /api/services/singbox/start
+#19 46.02 ├ ƒ /api/services/singbox/status
+#19 46.02 ├ ƒ /api/services/singbox/stop
+#19 46.02 ├ ƒ /api/services/singbox/update
+#19 46.02 ├ ƒ /api/session-pools
+#19 46.02 ├ ƒ /api/session-pools/[provider]
+#19 46.02 ├ ƒ /api/sessions
+#19 46.02 ├ ƒ /api/settings
+#19 46.02 ├ ƒ /api/settings/authz-inventory
+#19 46.02 ├ ƒ /api/settings/auto-disable-accounts
+#19 46.02 ├ ƒ /api/settings/background-degradation
+#19 46.02 ├ ƒ /api/settings/cache-config
+#19 46.02 ├ ƒ /api/settings/cache-config/embedding-options
+#19 46.02 ├ ƒ /api/settings/cache-config/test-embedding
+#19 46.02 ├ ƒ /api/settings/cache-metrics
+#19 46.02 ├ ƒ /api/settings/cc-discovery-metrics
+#19 46.02 ├ ƒ /api/settings/cli-versions
+#19 46.02 ├ ƒ /api/settings/codex-wakeups
+#19 46.02 ├ ƒ /api/settings/combo-defaults
+#19 46.02 ├ ƒ /api/settings/compression
+#19 46.02 ├ ƒ /api/settings/compression/mcp-accessibility
+#19 46.02 ├ ƒ /api/settings/compression/rules
+#19 46.02 ├ ƒ /api/settings/compression/run-telemetry
+#19 46.02 ├ ƒ /api/settings/database
+#19 46.02 ├ ƒ /api/settings/database/integrity-check
+#19 46.02 ├ ƒ /api/settings/database/refresh-stats
+#19 46.02 ├ ƒ /api/settings/database/vacuum
+#19 46.02 ├ ƒ /api/settings/export-json
+#19 46.02 ├ ƒ /api/settings/favicon
+#19 46.02 ├ ƒ /api/settings/feature-flags
+#19 46.02 ├ ƒ /api/settings/free-proxies
+#19 46.02 ├ ƒ /api/settings/free-proxies/[id]/add-to-pool
+#19 46.02 ├ ƒ /api/settings/free-proxies/bulk-add-to-pool
+#19 46.02 ├ ƒ /api/settings/free-proxies/stats
+#19 46.02 ├ ƒ /api/settings/free-proxies/sync
+#19 46.02 ├ ƒ /api/settings/import-json
+#19 46.02 ├ ƒ /api/settings/ip-filter
+#19 46.02 ├ ƒ /api/settings/lkgp-cache
+#19 46.02 ├ ƒ /api/settings/local-corpus
+#19 46.02 ├ ƒ /api/settings/memory
+#19 46.02 ├ ƒ /api/settings/mitm
+#19 46.02 ├ ƒ /api/settings/model-aliases
+#19 46.02 ├ ƒ /api/settings/models-dev
+#19 46.02 ├ ƒ /api/settings/notion
+#19 46.02 ├ ƒ /api/settings/obsidian
+#19 46.02 ├ ƒ /api/settings/obsidian/webdav
+#19 46.02 ├ ƒ /api/settings/oneproxy
+#19 46.02 ├ ƒ /api/settings/oneproxy/rotate
+#19 46.02 ├ ƒ /api/settings/payload-rules
+#19 46.02 ├ ƒ /api/settings/pii
+#19 46.02 ├ ƒ /api/settings/pii/test
+#19 46.02 ├ ƒ /api/settings/proxies
+#19 46.02 ├ ƒ /api/settings/proxies/[id]/repair-relay
+#19 46.02 ├ ƒ /api/settings/proxies/assignments
+#19 46.02 ├ ƒ /api/settings/proxies/auto-test
+#19 46.02 ├ ƒ /api/settings/proxies/batch-activate
+#19 46.02 ├ ƒ /api/settings/proxies/batch-delete
+#19 46.02 ├ ƒ /api/settings/proxies/bulk-assign
+#19 46.02 ├ ƒ /api/settings/proxies/bulk-import
+#19 46.02 ├ ƒ /api/settings/proxies/egress
+#19 46.02 ├ ƒ /api/settings/proxies/health
+#19 46.02 ├ ƒ /api/settings/proxies/migrate
+#19 46.02 ├ ƒ /api/settings/proxies/operator-egress
+#19 46.02 ├ ƒ /api/settings/proxies/pool
+#19 46.02 ├ ƒ /api/settings/proxies/pool/egress-observation
+#19 46.02 ├ ƒ /api/settings/proxies/pool/member-egress
+#19 46.02 ├ ƒ /api/settings/proxies/pool/uniform-egress
+#19 46.02 ├ ƒ /api/settings/proxy
+#19 46.02 ├ ƒ /api/settings/proxy/cloudflare-deploy
+#19 46.02 ├ ƒ /api/settings/proxy/deno-deploy
+#19 46.02 ├ ƒ /api/settings/proxy/test
+#19 46.02 ├ ƒ /api/settings/proxy/vercel-deploy
+#19 46.02 ├ ƒ /api/settings/purge-call-logs
+#19 46.02 ├ ƒ /api/settings/purge-detailed-logs
+#19 46.02 ├ ƒ /api/settings/purge-logs
+#19 46.02 ├ ƒ /api/settings/purge-quota-snapshots
+#19 46.02 ├ ƒ /api/settings/purge-request-history
+#19 46.02 ├ ƒ /api/settings/purge-usage-history
+#19 46.02 ├ ƒ /api/settings/qdrant
+#19 46.02 ├ ƒ /api/settings/qdrant/cleanup
+#19 46.02 ├ ƒ /api/settings/qdrant/embedding-models
+#19 46.02 ├ ƒ /api/settings/qdrant/health
+#19 46.02 ├ ƒ /api/settings/qdrant/search
+#19 46.02 ├ ƒ /api/settings/quota-store
+#19 46.02 ├ ƒ /api/settings/quota/state
+#19 46.02 ├ ƒ /api/settings/reasoning-routing-rules
+#19 46.02 ├ ƒ /api/settings/reasoning-routing-rules/[id]
+#19 46.02 ├ ƒ /api/settings/reasoning-routing-rules/simulate
+#19 46.02 ├ ƒ /api/settings/require-login
+#19 46.02 ├ ƒ /api/settings/system-prompt
+#19 46.02 ├ ƒ /api/settings/task-routing
+#19 46.02 ├ ƒ /api/settings/thinking-budget
+#19 46.02 ├ ƒ /api/settings/tier-config
+#19 46.02 ├ ƒ /api/settings/transfer/catalog
+#19 46.02 ├ ƒ /api/settings/transfer/export
+#19 46.02 ├ ƒ /api/settings/transfer/import
+#19 46.02 ├ ƒ /api/settings/transfer/preview
+#19 46.02 ├ ƒ /api/shutdown
+#19 46.02 ├ ƒ /api/skills
+#19 46.02 ├ ƒ /api/skills/[id]
+#19 46.02 ├ ƒ /api/skills/collect/chaos
+#19 46.02 ├ ƒ /api/skills/collect/detect
+#19 46.02 ├ ƒ /api/skills/collect/install
+#19 46.02 ├ ƒ /api/skills/executions
+#19 46.02 ├ ƒ /api/skills/install
+#19 46.02 ├ ƒ /api/skills/marketplace
+#19 46.02 ├ ƒ /api/skills/marketplace/install
+#19 46.02 ├ ƒ /api/skills/skillssh
+#19 46.02 ├ ƒ /api/skills/skillssh/install
+#19 46.02 ├ ƒ /api/storage/health
+#19 46.02 ├ ƒ /api/sync/bundle
+#19 46.02 ├ ƒ /api/sync/cloud
+#19 46.02 ├ ƒ /api/sync/initialize
+#19 46.02 ├ ƒ /api/sync/tokens
+#19 46.02 ├ ƒ /api/sync/tokens/[id]
+#19 46.02 ├ ƒ /api/synced-available-models
+#19 46.02 ├ ƒ /api/system/env/repair
+#19 46.02 ├ ƒ /api/system/metrics
+#19 46.02 ├ ƒ /api/system/version
+#19 46.02 ├ ƒ /api/tags
+#19 46.02 ├ ƒ /api/teams
+#19 46.02 ├ ƒ /api/teams/[id]
+#19 46.02 ├ ƒ /api/teams/[id]/members
+#19 46.02 ├ ƒ /api/teams/[id]/usage
+#19 46.02 ├ ƒ /api/telegram/update
+#19 46.02 ├ ƒ /api/telemetry/summary
+#19 46.02 ├ ƒ /api/token-health
+#19 46.02 ├ ƒ /api/tools/agent-bridge/agents
+#19 46.02 ├ ƒ /api/tools/agent-bridge/agents/[id]
+#19 46.02 ├ ƒ /api/tools/agent-bridge/agents/[id]/detect
+#19 46.02 ├ ƒ /api/tools/agent-bridge/agents/[id]/detected-models
+#19 46.02 ├ ƒ /api/tools/agent-bridge/agents/[id]/dns
+#19 46.02 ├ ƒ /api/tools/agent-bridge/agents/[id]/mappings
+#19 46.02 ├ ƒ /api/tools/agent-bridge/agents/[id]/reset
+#19 46.02 ├ ƒ /api/tools/agent-bridge/bypass
+#19 46.02 ├ ƒ /api/tools/agent-bridge/cert
+#19 46.02 ├ ƒ /api/tools/agent-bridge/cert/download
+#19 46.02 ├ ƒ /api/tools/agent-bridge/cert/regenerate
+#19 46.02 ├ ƒ /api/tools/agent-bridge/config
+#19 46.02 ├ ƒ /api/tools/agent-bridge/diagnose
+#19 46.02 ├ ƒ /api/tools/agent-bridge/repair
+#19 46.02 ├ ƒ /api/tools/agent-bridge/server
+#19 46.02 ├ ƒ /api/tools/agent-bridge/state
+#19 46.02 ├ ƒ /api/tools/agent-bridge/tproxy
+#19 46.02 ├ ƒ /api/tools/agent-bridge/upstream-ca
+#19 46.02 ├ ƒ /api/tools/agent-bridge/upstream-ca/test
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/capture-modes
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/capture-modes/http-proxy
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/capture-modes/system-proxy
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/export.har
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/hosts
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/hosts/[host]
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/internal/ingest
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/requests
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/requests/[id]
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/requests/[id]/annotation
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/requests/[id]/replay
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/sessions
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/sessions/[id]
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/sessions/[id]/export.har
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/sessions/[id]/requests
+#19 46.02 ├ ƒ /api/tools/traffic-inspector/ws
+#19 46.02 ├ ƒ /api/translator/detect
+#19 46.02 ├ ƒ /api/translator/history
+#19 46.02 ├ ƒ /api/translator/send
+#19 46.02 ├ ƒ /api/translator/transform-stream
+#19 46.02 ├ ƒ /api/translator/translate
+#19 46.02 ├ ƒ /api/tunnels/cloudflared
+#19 46.02 ├ ƒ /api/tunnels/ngrok
+#19 46.02 ├ ƒ /api/tunnels/tailscale
+#19 46.02 ├ ƒ /api/tunnels/tailscale/check
+#19 46.02 ├ ƒ /api/tunnels/tailscale/disable
+#19 46.02 ├ ƒ /api/tunnels/tailscale/enable
+#19 46.02 ├ ƒ /api/tunnels/tailscale/install
+#19 46.02 ├ ƒ /api/tunnels/tailscale/login
+#19 46.02 ├ ƒ /api/tunnels/tailscale/start-daemon
+#19 46.02 ├ ƒ /api/upstream-proxy/[providerId]
+#19 46.02 ├ ƒ /api/usage/[connectionId]
+#19 46.02 ├ ƒ /api/usage/analytics
+#19 46.02 ├ ƒ /api/usage/availability
+#19 46.02 ├ ƒ /api/usage/budget
+#19 46.02 ├ ƒ /api/usage/budget/bulk
+#19 46.02 ├ ƒ /api/usage/by-run
+#19 46.02 ├ ƒ /api/usage/cache-health
+#19 46.02 ├ ƒ /api/usage/call-logs
+#19 46.02 ├ ƒ /api/usage/call-logs/[id]
+#19 46.02 ├ ƒ /api/usage/call-logs/filters
+#19 46.02 ├ ƒ /api/usage/codex-reset-credit
+#19 46.02 ├ ƒ /api/usage/combo-forecast
+#19 46.02 ├ ƒ /api/usage/combo-health
+#19 46.02 ├ ƒ /api/usage/combo-health-autopilot
+#19 46.02 ├ ƒ /api/usage/combo-health-dashboard
+#19 46.02 ├ ƒ /api/usage/combo-scoring-inspector
+#19 46.02 ├ ƒ /api/usage/combo-trace/[id]
+#19 46.02 ├ ƒ /api/usage/glm-reset-card
+#19 46.02 ├ ƒ /api/usage/history
+#19 46.02 ├ ƒ /api/usage/key-quota
+#19 46.02 ├ ƒ /api/usage/logs
+#19 46.02 ├ ƒ /api/usage/model-latency-stats
+#19 46.02 ├ ƒ /api/usage/om-usage
+#19 46.02 ├ ƒ /api/usage/provider-limits
+#19 46.02 ├ ƒ /api/usage/provider-window-costs
+#19 46.02 ├ ƒ /api/usage/proxy-logs
+#19 46.02 ├ ƒ /api/usage/quota
+#19 46.02 ├ ƒ /api/usage/request-logs
+#19 46.02 ├ ƒ /api/usage/requests-by-provider-date
+#19 46.02 ├ ƒ /api/usage/route-explain/[id]
+#19 46.02 ├ ƒ /api/usage/token-limits
+#19 46.02 ├ ƒ /api/usage/utilization
+#19 46.02 ├ ƒ /api/v0/management/api-call
+#19 46.02 ├ ƒ /api/v0/management/auth-files
+#19 46.02 ├ ƒ /api/v0/management/reset-quota
+#19 46.02 ├ ƒ /api/v1
+#19 46.02 ├ ƒ /api/v1/[...omnirouteCatchAll]
+#19 46.02 ├ ƒ /api/v1/accounts/[id]/limits
+#19 46.02 ├ ƒ /api/v1/agents/credentials
+#19 46.02 ├ ƒ /api/v1/agents/health
+#19 46.02 ├ ƒ /api/v1/agents/tasks
+#19 46.02 ├ ƒ /api/v1/agents/tasks/[id]
+#19 46.02 ├ ƒ /api/v1/alpha/search
+#19 46.02 ├ ƒ /api/v1/antigravity
+#19 46.02 ├ ƒ /api/v1/api/chat
+#19 46.02 ├ ƒ /api/v1/audio/speech
+#19 46.02 ├ ƒ /api/v1/audio/transcriptions
+#19 46.02 ├ ƒ /api/v1/audio/translations
+#19 46.02 ├ ƒ /api/v1/auto-combo/[channel]/candidates
+#19 46.02 ├ ƒ /api/v1/batches
+#19 46.02 ├ ƒ /api/v1/batches/[id]
+#19 46.02 ├ ƒ /api/v1/batches/[id]/cancel
+#19 46.02 ├ ƒ /api/v1/batches/delete-completed
+#19 46.02 ├ ƒ /api/v1/chat/completions
+#19 46.02 ├ ƒ /api/v1/classify
+#19 46.02 ├ ƒ /api/v1/combos
+#19 46.02 ├ ƒ /api/v1/completions
+#19 46.02 ├ ƒ /api/v1/embeddings
+#19 46.02 ├ ƒ /api/v1/explain/routing
+#19 46.02 ├ ƒ /api/v1/files
+#19 46.02 ├ ƒ /api/v1/files/[id]
+#19 46.02 ├ ƒ /api/v1/files/[id]/content
+#19 46.02 ├ ƒ /api/v1/images/edits
+#19 46.02 ├ ƒ /api/v1/images/generations
+#19 46.02 ├ ƒ /api/v1/images/upscale
+#19 46.02 ├ ƒ /api/v1/issues/report
+#19 46.02 ├ ƒ /api/v1/management/proxies
+#19 46.02 ├ ƒ /api/v1/management/proxies/assignments
+#19 46.02 ├ ƒ /api/v1/management/proxies/bulk-assign
+#19 46.02 ├ ƒ /api/v1/management/proxies/health
+#19 46.02 ├ ƒ /api/v1/management/proxy-subscriptions
+#19 46.02 ├ ƒ /api/v1/management/proxy-subscriptions/[id]
+#19 46.02 ├ ƒ /api/v1/management/proxy-subscriptions/[id]/nodes
+#19 46.02 ├ ƒ /api/v1/management/proxy-subscriptions/[id]/refresh
+#19 46.02 ├ ƒ /api/v1/me/status
+#19 46.02 ├ ƒ /api/v1/media/[id]
+#19 46.02 ├ ƒ /api/v1/messages
+#19 46.02 ├ ƒ /api/v1/messages/count_tokens
+#19 46.02 ├ ƒ /api/v1/models
+#19 46.02 ├ ƒ /api/v1/models/[...model]
+#19 46.02 ├ ƒ /api/v1/models/health
+#19 46.02 ├ ƒ /api/v1/models/query
+#19 46.02 ├ ƒ /api/v1/moderations
+#19 46.02 ├ ƒ /api/v1/multimodal-embeddings
+#19 46.02 ├ ƒ /api/v1/muse-code/models
+#19 46.02 ├ ƒ /api/v1/music
+#19 46.02 ├ ƒ /api/v1/music/detailed
+#19 46.02 ├ ƒ /api/v1/music/detailed/stream
+#19 46.02 ├ ƒ /api/v1/music/generations
+#19 46.02 ├ ƒ /api/v1/music/plan
+#19 46.02 ├ ƒ /api/v1/music/stream
+#19 46.02 ├ ƒ /api/v1/ocr
+#19 46.02 ├ ƒ /api/v1/provider-plugin-manifest
+#19 46.02 ├ ƒ /api/v1/providers/[provider]/chat/completions
+#19 46.02 ├ ƒ /api/v1/providers/[provider]/embeddings
+#19 46.02 ├ ƒ /api/v1/providers/[provider]/images/generations
+#19 46.02 ├ ƒ /api/v1/providers/[provider]/limits
+#19 46.02 ├ ƒ /api/v1/providers/[provider]/models
+#19 46.02 ├ ƒ /api/v1/providers/[provider]/voices
+#19 46.02 ├ ƒ /api/v1/providers/[provider]/voices/[voiceId]
+#19 46.02 ├ ƒ /api/v1/providers/suggested-models
+#19 46.02 ├ ƒ /api/v1/quota-recoveries/[id]
+#19 46.02 ├ ƒ /api/v1/quotas/check
+#19 46.02 ├ ƒ /api/v1/registered-keys
+#19 46.02 ├ ƒ /api/v1/registered-keys/[id]
+#19 46.02 ├ ƒ /api/v1/registered-keys/[id]/revoke
+#19 46.02 ├ ƒ /api/v1/relay/chat/completions
+#19 46.02 ├ ƒ /api/v1/relay/chat/completions/bifrost
+#19 46.02 ├ ƒ /api/v1/rerank
+#19 46.02 ├ ƒ /api/v1/responses
+#19 46.02 ├ ƒ /api/v1/responses/[...path]
+#19 46.02 ├ ƒ /api/v1/responses/input_tokens
+#19 46.02 ├ ƒ /api/v1/search
+#19 46.02 ├ ƒ /api/v1/search/analytics
+#19 46.02 ├ ƒ /api/v1/segment
+#19 46.02 ├ ƒ /api/v1/session-leases
+#19 46.02 ├ ƒ /api/v1/sound-generation
+#19 46.02 ├ ƒ /api/v1/speech-to-text
+#19 46.02 ├ ƒ /api/v1/systemone
+#19 46.02 ├ ƒ /api/v1/text-to-speech/[voiceId]
+#19 46.02 ├ ƒ /api/v1/video-bridge/drilldown
+#19 46.02 ├ ƒ /api/v1/videos/generations
+#19 46.02 ├ ƒ /api/v1/voices
+#19 46.02 ├ ƒ /api/v1/vscode/[token]
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/api/chat
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/api/show
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/api/tags
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/api/version
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/chat/completions
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/combos
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/models
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/responses
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/v1/chat/completions
+#19 46.02 ├ ƒ /api/v1/vscode/[token]/v1/models
+#19 46.02 ├ ƒ /api/v1/vscode/combos/[token]/[[...slug]]
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/api/chat
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/api/show
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/api/tags
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/api/version
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/chat/completions
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/combos
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/models
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/responses
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/v1/chat/completions
+#19 46.02 ├ ƒ /api/v1/vscode/raw/[token]/v1/models
+#19 46.02 ├ ƒ /api/v1/web/fetch
+#19 46.02 ├ ƒ /api/v1/web/map
+#19 46.02 ├ ƒ /api/v1/ws
+#19 46.02 ├ ƒ /api/v1beta/models
+#19 46.02 ├ ƒ /api/v1beta/models/[...path]
+#19 46.02 ├ ƒ /api/version-manager/check-update
+#19 46.02 ├ ƒ /api/version-manager/install
+#19 46.02 ├ ƒ /api/version-manager/restart
+#19 46.02 ├ ƒ /api/version-manager/start
+#19 46.02 ├ ƒ /api/version-manager/status
+#19 46.02 ├ ƒ /api/version-manager/stop
+#19 46.02 ├ ƒ /api/vnc-session
+#19 46.02 ├ ƒ /api/vnc-session/[...params]
+#19 46.02 ├ ƒ /api/webhooks
+#19 46.02 ├ ƒ /api/webhooks/[id]
+#19 46.02 ├ ƒ /api/webhooks/[id]/deliveries
+#19 46.02 ├ ƒ /api/webhooks/[id]/test
+#19 46.02 ├ ƒ /api/webhooks/validate-url
+#19 46.02 ├ ƒ /auth/callback
+#19 46.02 ├ ƒ /authorize
+#19 46.02 ├ ƒ /callback
+#19 46.02 ├ ƒ /connect/codex/[token]
+#19 46.02 ├ ƒ /dashboard
+#19 46.02 ├ ƒ /dashboard/a2a
+#19 46.02 ├ ƒ /dashboard/acp-agents
+#19 46.02 ├ ƒ /dashboard/activity
+#19 46.02 ├ ƒ /dashboard/agent-skills
+#19 46.02 ├ ƒ /dashboard/analytics
+#19 46.02 ├ ƒ /dashboard/analytics/combo-health
+#19 46.02 ├ ƒ /dashboard/analytics/compression
+#19 46.02 ├ ƒ /dashboard/analytics/evals
+#19 46.02 ├ ƒ /dashboard/analytics/search
+#19 46.02 ├ ƒ /dashboard/analytics/utilization
+#19 46.02 ├ ƒ /dashboard/api-endpoints
+#19 46.02 ├ ƒ /dashboard/api-manager
+#19 46.02 ├ ƒ /dashboard/api-manager/[id]/access
+#19 46.02 ├ ƒ /dashboard/api-manager/routing
+#19 46.02 ├ ƒ /dashboard/audit
+#19 46.02 ├ ƒ /dashboard/audit/a2a
+#19 46.02 ├ ƒ /dashboard/audit/mcp
+#19 46.02 ├ ƒ /dashboard/auto-combo
+#19 46.02 ├ ƒ /dashboard/batch
+#19 46.02 ├ ƒ /dashboard/batch/files
+#19 46.02 ├ ƒ /dashboard/cache
+#19 46.02 ├ ƒ /dashboard/cache/media
+#19 46.02 ├ ƒ /dashboard/changelog
+#19 46.02 ├ ƒ /dashboard/chaos
+#19 46.02 ├ ƒ /dashboard/cli-agents
+#19 46.02 ├ ƒ /dashboard/cli-agents/[id]
+#19 46.02 ├ ƒ /dashboard/cli-code
+#19 46.02 ├ ƒ /dashboard/cli-code/[id]
+#19 46.02 ├ ƒ /dashboard/cloud-agents
+#19 46.02 ├ ƒ /dashboard/combos
+#19 46.02 ├ ƒ /dashboard/combos/[id]
+#19 46.02 ├ ƒ /dashboard/combos/live
+#19 46.02 ├ ƒ /dashboard/combos/playground
+#19 46.02 ├ ƒ /dashboard/compression
+#19 46.02 ├ ƒ /dashboard/compression/exclusions
+#19 46.02 ├ ƒ /dashboard/compression/live
+#19 46.02 ├ ƒ /dashboard/compression/studio
+#19 46.02 ├ ƒ /dashboard/conductor
+#19 46.02 ├ ƒ /dashboard/context
+#19 46.02 ├ ƒ /dashboard/context/aggressive
+#19 46.02 ├ ƒ /dashboard/context/caveman
+#19 46.02 ├ ƒ /dashboard/context/ccr
+#19 46.02 ├ ƒ /dashboard/context/combos
+#19 46.02 ├ ƒ /dashboard/context/headroom
+#19 46.02 ├ ƒ /dashboard/context/lite
+#19 46.02 ├ ƒ /dashboard/context/llmlingua
+#19 46.02 ├ ƒ /dashboard/context/omniglyph
+#19 46.02 ├ ƒ /dashboard/context/rtk
+#19 46.02 ├ ƒ /dashboard/context/session-dedup
+#19 46.02 ├ ƒ /dashboard/context/settings
+#19 46.02 ├ ƒ /dashboard/context/ultra
+#19 46.02 ├ ƒ /dashboard/conversations
+#19 46.02 ├ ƒ /dashboard/costs
+#19 46.02 ├ ƒ /dashboard/costs/budget
+#19 46.02 ├ ƒ /dashboard/costs/pricing
+#19 46.02 ├ ƒ /dashboard/costs/quota-share
+#19 46.02 ├ ƒ /dashboard/costs/teams
+#19 46.02 ├ ƒ /dashboard/discovery
+#19 46.02 ├ ƒ /dashboard/endpoint
+#19 46.02 ├ ƒ /dashboard/free-provider-rankings
+#19 46.02 ├ ƒ /dashboard/free-tiers
+#19 46.02 ├ ƒ /dashboard/gamification/admin
+#19 46.02 ├ ƒ /dashboard/health
+#19 46.02 ├ ƒ /dashboard/leaderboard
+#19 46.02 ├ ƒ /dashboard/limits
+#19 46.02 ├ ƒ /dashboard/log-export
+#19 46.02 ├ ƒ /dashboard/logs
+#19 46.02 ├ ƒ /dashboard/logs/activity
+#19 46.02 ├ ƒ /dashboard/logs/console
+#19 46.02 ├ ƒ /dashboard/logs/proxy
+#19 46.02 ├ ƒ /dashboard/logs/timeline
+#19 46.02 ├ ƒ /dashboard/mcp
+#19 46.02 ├ ƒ /dashboard/media-providers
+#19 46.02 ├ ƒ /dashboard/media-providers/[kind]
+#19 46.02 ├ ƒ /dashboard/media-providers/[kind]/[id]
+#19 46.02 ├ ƒ /dashboard/memory
+#19 46.02 ├ ƒ /dashboard/models
+#19 46.02 ├ ƒ /dashboard/omni-skills
+#19 46.02 ├ ƒ /dashboard/onboarding
+#19 46.02 ├ ƒ /dashboard/orchestration
+#19 46.02 ├ ƒ /dashboard/playground
+#19 46.02 ├ ƒ /dashboard/plugins
+#19 46.02 ├ ƒ /dashboard/plugins/[name]/config
+#19 46.02 ├ ƒ /dashboard/profile
+#19 46.02 ├ ƒ /dashboard/provider-stats
+#19 46.02 ├ ƒ /dashboard/providers
+#19 46.02 ├ ƒ /dashboard/providers/[id]
+#19 46.02 ├ ƒ /dashboard/providers/new
+#19 46.02 ├ ƒ /dashboard/providers/services
+#19 46.02 ├ ƒ /dashboard/providers/services/[name]/embed/[[...path]]
+#19 46.02 ├ ƒ /dashboard/quota
+#19 46.02 ├ ƒ /dashboard/radar
+#19 46.02 ├ ƒ /dashboard/radar/combos
+#19 46.02 ├ ƒ /dashboard/radar/intel
+#19 46.02 ├ ƒ /dashboard/radar/offers
+#19 46.02 ├ ƒ /dashboard/radar/setup
+#19 46.02 ├ ƒ /dashboard/relay
+#19 46.02 ├ ƒ /dashboard/resilience/connections
+#19 46.02 ├ ƒ /dashboard/resilience/cooldowns
+#19 46.02 ├ ƒ /dashboard/runtime
+#19 46.02 ├ ƒ /dashboard/search-tools
+#19 46.02 ├ ƒ /dashboard/settings
+#19 46.02 ├ ƒ /dashboard/settings/access-tokens
+#19 46.02 ├ ƒ /dashboard/settings/advanced
+#19 46.02 ├ ƒ /dashboard/settings/ai
+#19 46.02 ├ ƒ /dashboard/settings/appearance
+#19 46.02 ├ ƒ /dashboard/settings/cache
+#19 46.02 ├ ƒ /dashboard/settings/feature-flags
+#19 46.02 ├ ƒ /dashboard/settings/general
+#19 46.02 ├ ƒ /dashboard/settings/modality-bridge
+#19 46.02 ├ ƒ /dashboard/settings/pricing
+#19 46.02 ├ ƒ /dashboard/settings/resilience
+#19 46.02 ├ ƒ /dashboard/settings/routing
+#19 46.02 ├ ƒ /dashboard/settings/security
+#19 46.02 ├ ƒ /dashboard/settings/sidebar
+#19 46.02 ├ ƒ /dashboard/system/1proxy
+#19 46.02 ├ ƒ /dashboard/system/mitm-proxy
+#19 46.02 ├ ƒ /dashboard/system/proxy
+#19 46.02 ├ ƒ /dashboard/tokens
+#19 46.02 ├ ƒ /dashboard/tools/agent-bridge
+#19 46.02 ├ ƒ /dashboard/tools/traffic-inspector
+#19 46.02 ├ ƒ /dashboard/translator
+#19 46.02 ├ ƒ /dashboard/usage
+#19 46.02 ├ ƒ /dashboard/webhooks
+#19 46.02 ├ ƒ /docs
+#19 46.02 ├ ƒ /docs/[...slug]
+#19 46.02 ├ ƒ /docs/api-explorer
+#19 46.02 ├ ƒ /docs/api/search
+#19 46.02 ├ ƒ /forbidden
+#19 46.02 ├ ƒ /forgot-password
+#19 46.02 ├ ƒ /healthz
+#19 46.02 ├ ƒ /home
+#19 46.02 ├ ƒ /landing
+#19 46.02 ├ ƒ /livez
+#19 46.02 ├ ƒ /login
+#19 46.02 ├ ƒ /maintenance
+#19 46.02 ├ ○ /manifest.webmanifest
+#19 46.02 ├ ƒ /miniapp
+#19 46.02 ├ ƒ /offline
+#19 46.02 ├ ƒ /privacy
+#19 46.02 ├ ƒ /readyz
+#19 46.02 ├ ƒ /status
+#19 46.02 └ ƒ /terms
+#19 46.02 
+#19 46.02 
+#19 46.02 ƒ Proxy (Middleware)
+#19 46.02 
+#19 46.02 ○  (Static)   prerendered as static content
+#19 46.02 ƒ  (Dynamic)  server-rendered on demand
+#19 46.02 
+#19 49.12 [build-next-isolated] Copied docs/ to standalone output
+#19 49.65 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#19 49.66 npm notice run omniroute@3.8.53 npx
+#19 49.66 npm notice run 'node-gyp' rebuild
+#19 49.70 gyp info it worked if it ends with ok
+#19 49.70 gyp info using node-gyp@12.4.0
+#19 49.70 gyp info using node@26.12.1 | linux | x64
+#19 49.78 gyp info find Python using Python version 3.13.5 found at "/usr/bin/python3"
+#19 49.88 
+#19 49.88 gyp info spawn /usr/bin/python3
+#19 49.88 gyp info spawn args [
+#19 49.88 gyp info spawn args '/app/node_modules/node-gyp/gyp/gyp_main.py',
+#19 49.88 gyp info spawn args 'binding.gyp',
+#19 49.88 gyp info spawn args '-f',
+#19 49.88 gyp info spawn args 'make',
+#19 49.88 gyp info spawn args '-I',
+#19 49.88 gyp info spawn args '/app/src/mitm/tproxy/native/build/config.gypi',
+#19 49.88 gyp info spawn args '-I',
+#19 49.88 gyp info spawn args '/app/node_modules/node-gyp/addon.gypi',
+#19 49.88 gyp info spawn args '-I',
+#19 49.88 gyp info spawn args '/root/.cache/node-gyp/26.12.1/include/node/common.gypi',
+#19 49.88 gyp info spawn args '-Dlibrary=shared_library',
+#19 49.88 gyp info spawn args '-Dvisibility=default',
+#19 49.88 gyp info spawn args '-Dnode_root_dir=/root/.cache/node-gyp/26.12.1',
+#19 49.88 gyp info spawn args '-Dnode_gyp_dir=/app/node_modules/node-gyp',
+#19 49.88 gyp info spawn args '-Dnode_lib_file=/root/.cache/node-gyp/26.12.1/<(target_arch)/node.lib',
+#19 49.88 gyp info spawn args '-Dmodule_root_dir=/app/src/mitm/tproxy/native',
+#19 49.88 gyp info spawn args '-Dnode_engine=v8',
+#19 49.88 gyp info spawn args '--depth=.',
+#19 49.88 gyp info spawn args '--no-parallel',
+#19 49.88 gyp info spawn args '--generator-output',
+#19 49.88 gyp info spawn args 'build',
+#19 49.88 gyp info spawn args '-Goutput_dir=.'
+#19 49.88 gyp info spawn args ]
+#19 50.07 gyp info spawn make
+#19 50.07 gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+#19 50.07 make: Entering directory '/app/src/mitm/tproxy/native/build'
+#19 50.07   CC(target) Release/obj.target/transparent/transparent.o
+#19 50.32   SOLINK_MODULE(target) Release/obj.target/transparent.node
+#19 50.37   COPY Release/transparent.node
+#19 50.38 make: Leaving directory '/app/src/mitm/tproxy/native/build'
+#19 50.38 gyp info ok 
+#19 50.39 [build-next-isolated] Built TPROXY native addon (transparent.node)
+#19 50.39 [build-next-isolated] Assembling standalone bundle (static + public + natives + extras)...
+#19 50.39 [assembleStandalone] Removed 'type':'module' from standalone package.json (server.js is CJS)
+#19 51.57 [assembleStandalone] Copied native asset: better-sqlite3 native binary
+#19 51.58 [assembleStandalone] Copied native asset: better-sqlite3 prebuilt native binaries
+#19 52.10 [assembleStandalone] Copied native asset: onnxruntime-node native binaries (libonnxruntime .so + .node addon)
+#19 52.10 [assembleStandalone] Copied native asset: TPROXY transparent-socket addon (Linux-only, opt-in)
+#19 52.11 [assembleStandalone] Synced module: tsx CLI loader
+#19 52.11 [assembleStandalone] Synced module: esbuild CLI compiler
+#19 52.13 [assembleStandalone] Synced module: esbuild platform binaries
+#19 52.13 [assembleStandalone] Synced module: wreq-js TLS runtime
+#19 52.16 [assembleStandalone] Synced module: @wreq-js/binding-linux-x64-gnu native binding
+#19 52.16 [assembleStandalone] Synced module: wreq-js native provenance manifest
+#19 52.16 [assembleStandalone] Synced module: wreq-js Rust license inventory
+#19 52.16 [assembleStandalone] Synced module: wreq-js Rust/native notice bundle
+#19 52.26 [assembleStandalone] Synced module: @swc/helpers
+#19 52.26 [assembleStandalone] Synced module: pino-abstract-transport
+#19 52.27 [assembleStandalone] Synced module: pino-pretty
+#19 52.28 [assembleStandalone] Synced module: split2
+#19 52.28 [assembleStandalone] Synced module: compression worker external: uuid
+#19 52.28 [assembleStandalone] Synced module: compression worker external: @toon-format/toon
+#19 52.36 [assembleStandalone] Synced module: compression worker external: omniglyph
+#19 52.80 [assembleStandalone] Synced module: compression worker external: gpt-tokenizer
+#19 52.80 [assembleStandalone] Synced module: compression worker external: safe-regex
+#19 52.81 [assembleStandalone] Synced module: compression worker external: regexp-tree
+#19 52.81 [assembleStandalone] Synced module: compression worker external: smol-toml
+#19 52.82 [assembleStandalone] Synced module: compression worker external: socks
+#19 52.82 [assembleStandalone] Synced module: compression worker external: ip-address
+#19 52.83 [assembleStandalone] Synced module: compression worker external: smart-buffer
+#19 52.83 [assembleStandalone] Synced module: compression worker external: xxhash-wasm
+#19 52.83 [assembleStandalone] Synced module: compression worker external: yazl
+#19 52.83 [assembleStandalone] Synced module: compression worker external: buffer-crc32
+#19 52.85 [assembleStandalone] Synced module: ioredis (dynamic import — #6559)
+#19 52.85 [assembleStandalone] Synced module: bcryptjs (bin/cli/settings-store.mjs — reset-password CLI)
+#19 52.87 [assembleStandalone] Synced module: migrations
+#19 52.87 [assembleStandalone] Synced module: MITM server
+#19 52.87 [assembleStandalone] Synced module: MITM _internal shims (#9451)
+#19 52.87 [assembleStandalone] Synced module: selfsigned (MITM rootCaShim dynamic import — #9451)
+#19 52.87 [assembleStandalone] Synced module: run-standalone script
+#19 52.87 [assembleStandalone] Synced module: WS/peer-stamp standalone server wrapper
+#19 52.87 [assembleStandalone] Synced module: peer-stamp helper (server-ws.mjs dependency)
+#19 52.87 [assembleStandalone] Synced module: main-server timeouts (server-ws.mjs dependency, #7003/#7065-class)
+#19 52.87 [assembleStandalone] Synced module: systemd sd_notify helper (server-ws.mjs dependency)
+#19 52.87 [assembleStandalone] Synced module: HTTP method guard (server-ws.mjs dependency)
+#19 52.87 [assembleStandalone] Synced module: HEAD response guard (server-ws.mjs dependency)
+#19 52.87 [assembleStandalone] Synced module: h2c upgrade guard (server-ws.mjs dependency)
+#19 52.87 [assembleStandalone] Synced module: responses-ws-proxy (server-ws.mjs dependency)
+#19 52.87 [assembleStandalone] Synced module: http client abort guard (server-ws.mjs dependency)
+#19 52.87 [assembleStandalone] Synced module: ChatGPT Web Codex MCP tunnel entrypoint
+#19 52.87 [assembleStandalone] Synced module: webdav-handler (server-ws.mjs dependency)
+#19 52.88 [assembleStandalone] Synced module: tls-options (server-ws.mjs dependency)
+#19 52.88 [assembleStandalone] Synced module: runtime-env script
+#19 52.88 [assembleStandalone] Synced module: bootstrap-env script
+#19 52.88 [assembleStandalone] Synced module: normalizeBasePath helper
+#19 52.88 [assembleStandalone] Synced module: docker basePath entrypoint
+#19 52.88 [assembleStandalone] Synced module: docker basePath patcher
+#19 52.88 [assembleStandalone] Synced module: healthcheck script
+#19 52.89 [assembleStandalone] Synced module: public directory
+#19 52.94 [assembleStandalone] Synced module: playwright-core (dynamic import by gemini-web executor)
+#19 52.97 [assembleStandalone] Synced module: undici (MCP server static import — #7701)
+#19 52.97 [assembleStandalone] Synced module: ws (externalized runtime package shadow fix)
+#19 53.04 [assembleStandalone] Synced module: sql.js WASM fallback runtime
+#19 53.04 [assembleStandalone] Synced module: sqlite-vec wrapper (vector memory - loaded at runtime via createRequire)
+#19 53.04 [assembleStandalone] Synced module: sqlite-vec-linux-x64
+#19 55.01 [assembleStandalone] ✅ Co-located 40 LLMLingua SLM optional package(s) into standalone node_modules.
+#19 55.44 [assembleStandalone] ✅ Co-located 36 LLMLingua SLM optional package(s) into standalone node_modules.
+#19 55.61 [assembleStandalone] Pruned 951 Next.js trace manifest(s)
+#19 55.64 [write-build-base-path] Recorded basePath (root) -> .build/next/standalone/BUILD_OMNIROUTE_BASE_PATH
+#19 55.75 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#19 55.76 npm notice run omniroute@3.8.53 postbuild
+#19 55.76 npm notice run node scripts/build/colocate-standalone.mjs
+#19 55.83 
+#19 55.83   .build/next/standalone/src/lib/db/healthCheckWorker.js  53.0kb
+#19 55.83 
+#19 55.83 ⚡ Done in 5ms
+#19 55.87 
+#19 55.87   .build/next/standalone/src/lib/usage/callLogArtifactWorker.js  12.9kb
+#19 55.87 
+#19 55.87 ⚡ Done in 4ms
+#19 55.88 [colocate-standalone] ✅ call-log artifact worker bundled
+#19 55.93 
+#19 55.93   .build/next/standalone/src/lib/logExport/exportChild.js  139.2kb
+#19 55.93 
+#19 55.93 ⚡ Done in 9ms
+#19 55.93 [colocate-standalone] ✅ log-export child bundled
+#19 56.12 
+#19 56.12   ...xt/standalone/open-sse/services/compression/compressionWorker.js  3.2mb ⚠️
+#19 56.12 
+#19 56.12 ⚡ Done in 162ms
+#19 56.13 [colocate-standalone] ✅ compression worker bundled
+#19 56.17 
+#19 56.17   ...lone/open-sse/services/compression/engines/llmlingua/onnxWorker.js  4.4kb
+#19 56.17 
+#19 56.17 ⚡ Done in 9ms
+#19 56.18 [colocate-standalone] ✅ LLMLingua worker bundled into standalone tree
+#19 56.18 [colocate-standalone] ✅ optional-dep closure: 4 packages (copied 0)
+#19 56.18 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/src/lib/db/package.json
+#19 56.18 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/src/lib/usage/package.json
+#19 56.18 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/src/lib/logExport/package.json
+#19 56.18 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/open-sse/services/compression/package.json
+#19 56.18 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/open-sse/services/compression/engines/llmlingua/package.json
+#19 DONE 57.5s
+
+#20 [runner-base 1/7] RUN mkdir -p /app/data && chown node:node /app /app/data
+#20 CACHED
+
+#21 [runner-base 2/7] COPY --chown=node:node --from=builder /app/.build/next/standalone ./
+#21 DONE 4.0s
+
+#22 [runner-base 3/7] COPY --chown=node:node --from=builder /app/node_modules/better-sqlite3 ./node_modules/better-sqlite3
+#22 DONE 0.3s
+
+#23 [runner-base 4/7] COPY --chown=node:node --from=builder /app/node_modules/next ./node_modules/next
+#23 DONE 1.2s
+
+#24 [runner-base 5/7] RUN test -f /app/node_modules/better-sqlite3/build/Release/better_sqlite3.node   && test -f /app/node_modules/next/dist/server/next.js
+#24 DONE 0.4s
+
+#25 [runner-base 6/7] COPY --chown=node:node --from=builder /app/scripts/dev/healthcheck.mjs ./healthcheck.mjs
+#25 DONE 0.0s
+
+#26 [runner-base 7/7] COPY --chmod=755 scripts/check-permissions.sh /app/check-permissions.sh
+#26 DONE 0.0s
+
+#27 [runner-cli-core 1/5] COPY --from=builder /app/node_modules/playwright-core ./node_modules/playwright-core
+#27 DONE 0.1s
+
+#28 [runner-cli-core 2/5] COPY --from=builder /app/node_modules/playwright ./node_modules/playwright
+#28 DONE 0.0s
+
+#29 [runner-cli-core 3/5] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-cache,target=/var/cache/apt,sharing=locked   --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-lists,target=/var/lib/apt/lists,sharing=locked   apt-get update   && apt-get install -y --no-install-recommends git ca-certificates   && rm -rf /var/lib/apt/lists/*   && git config --system url."https://github.com/".insteadOf "ssh://git@github.com/"
+#29 0.376 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#29 0.421 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#29 0.421 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#29 0.469 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9678 kB]
+#29 0.600 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#29 0.610 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [304 kB]
+#29 1.335 Fetched 10.2 MB in 1s (10.2 MB/s)
+#29 1.335 Reading package lists...
+#29 1.843 Reading package lists...
+#29 2.349 Building dependency tree...
+#29 2.451 Reading state information...
+#29 2.626 ca-certificates is already the newest version (20250419+deb13u1).
+#29 2.626 The following additional packages will be installed:
+#29 2.626   git-man libbrotli1 libcom-err2 libcurl3t64-gnutls liberror-perl libexpat1
+#29 2.626   libgdbm-compat4t64 libgdbm6t64 libgnutls30t64 libgssapi-krb5-2 libidn2-0
+#29 2.626   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2 libnghttp2-14
+#29 2.626   libnghttp3-9 libngtcp2-16 libngtcp2-crypto-gnutls8 libp11-kit0 libperl5.40
+#29 2.627   libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64 libtasn1-6
+#29 2.627   libunistring5 perl perl-modules-5.40
+#29 2.628 Suggested packages:
+#29 2.628   gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+#29 2.628   git-svn gdbm-l10n gnutls-bin krb5-doc krb5-user sensible-utils perl-doc
+#29 2.628   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+#29 2.628   libtap-harness-archive-perl
+#29 2.628 Recommended packages:
+#29 2.628   patch less ssh-client krb5-locales libldap-common publicsuffix
+#29 2.628   libsasl2-modules netbase
+#29 2.820 The following NEW packages will be installed:
+#29 2.820   git git-man libbrotli1 libcom-err2 libcurl3t64-gnutls liberror-perl
+#29 2.820   libexpat1 libgdbm-compat4t64 libgdbm6t64 libgnutls30t64 libgssapi-krb5-2
+#29 2.820   libidn2-0 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2
+#29 2.821   libnghttp2-14 libnghttp3-9 libngtcp2-16 libngtcp2-crypto-gnutls8 libp11-kit0
+#29 2.821   libperl5.40 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64
+#29 2.821   libtasn1-6 libunistring5 perl perl-modules-5.40
+#29 2.860 0 upgraded, 32 newly installed, 0 to remove and 0 not upgraded.
+#29 2.860 Need to get 23.7 MB of archives.
+#29 2.860 After this operation, 119 MB of additional disk space will be used.
+#29 2.860 Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+#29 2.885 Get:2 http://deb.debian.org/debian trixie/main amd64 perl-modules-5.40 all 5.40.1-6+deb13u1 [3014 kB]
+#29 2.944 Get:3 http://deb.debian.org/debian trixie/main amd64 libgdbm6t64 amd64 1.24-2 [75.2 kB]
+#29 2.945 Get:4 http://deb.debian.org/debian trixie/main amd64 libgdbm-compat4t64 amd64 1.24-2 [50.3 kB]
+#29 2.951 Get:5 http://deb.debian.org/debian trixie/main amd64 libperl5.40 amd64 5.40.1-6+deb13u1 [4326 kB]
+#29 3.029 Get:6 http://deb.debian.org/debian trixie/main amd64 perl amd64 5.40.1-6+deb13u1 [268 kB]
+#29 3.042 Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+#29 3.046 Get:8 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+#29 3.055 Get:9 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+#29 3.058 Get:10 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+#29 3.065 Get:11 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2+deb13u1 [50.1 kB]
+#29 3.066 Get:12 http://deb.debian.org/debian trixie/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+#29 3.089 Get:13 http://deb.debian.org/debian trixie/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u1 [33.1 kB]
+#29 3.089 Get:14 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+#29 3.089 Get:15 http://deb.debian.org/debian trixie/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u1 [81.2 kB]
+#29 3.090 Get:16 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+#29 3.091 Get:17 http://deb.debian.org/debian trixie/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u1 [326 kB]
+#29 3.096 Get:18 http://deb.debian.org/debian trixie/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u1 [138 kB]
+#29 3.098 Get:19 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+#29 3.098 Get:20 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+#29 3.100 Get:21 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+#29 3.102 Get:22 http://deb.debian.org/debian trixie/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u1 [76.2 kB]
+#29 3.110 Get:23 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+#29 3.111 Get:24 http://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+#29 3.113 Get:25 http://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+#29 3.113 Get:26 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+#29 3.114 Get:27 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+#29 3.114 Get:28 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1+deb13u2 [245 kB]
+#29 3.128 Get:29 http://deb.debian.org/debian-security trixie-security/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u7 [385 kB]
+#29 3.131 Get:30 http://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+#29 3.131 Get:31 http://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+#29 3.170 Get:32 http://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8862 kB]
+#29 3.450 debconf: unable to initialize frontend: Dialog
+#29 3.450 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#29 3.450 debconf: falling back to frontend: Readline
+#29 3.450 debconf: unable to initialize frontend: Readline
+#29 3.450 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 32.)
+#29 3.450 debconf: falling back to frontend: Teletype
+#29 3.454 debconf: unable to initialize frontend: Teletype
+#29 3.454 debconf: (This frontend requires a controlling tty.)
+#29 3.454 debconf: falling back to frontend: Noninteractive
+#29 4.468 Fetched 23.7 MB in 0s (49.3 MB/s)
+#29 4.490 Selecting previously unselected package libexpat1:amd64.
+#29 4.490 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5735 files and directories currently installed.)
+#29 4.503 Preparing to unpack .../00-libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+#29 4.508 Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#29 4.535 Selecting previously unselected package perl-modules-5.40.
+#29 4.536 Preparing to unpack .../01-perl-modules-5.40_5.40.1-6+deb13u1_all.deb ...
+#29 4.537 Unpacking perl-modules-5.40 (5.40.1-6+deb13u1) ...
+#29 4.754 Selecting previously unselected package libgdbm6t64:amd64.
+#29 4.755 Preparing to unpack .../02-libgdbm6t64_1.24-2_amd64.deb ...
+#29 4.757 Unpacking libgdbm6t64:amd64 (1.24-2) ...
+#29 4.785 Selecting previously unselected package libgdbm-compat4t64:amd64.
+#29 4.786 Preparing to unpack .../03-libgdbm-compat4t64_1.24-2_amd64.deb ...
+#29 4.788 Unpacking libgdbm-compat4t64:amd64 (1.24-2) ...
+#29 4.823 Selecting previously unselected package libperl5.40:amd64.
+#29 4.826 Preparing to unpack .../04-libperl5.40_5.40.1-6+deb13u1_amd64.deb ...
+#29 4.829 Unpacking libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+#29 5.080 Selecting previously unselected package perl.
+#29 5.081 Preparing to unpack .../05-perl_5.40.1-6+deb13u1_amd64.deb ...
+#29 5.083 Unpacking perl (5.40.1-6+deb13u1) ...
+#29 5.118 Selecting previously unselected package libbrotli1:amd64.
+#29 5.119 Preparing to unpack .../06-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+#29 5.121 Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+#29 5.161 Selecting previously unselected package libunistring5:amd64.
+#29 5.162 Preparing to unpack .../07-libunistring5_1.3-2_amd64.deb ...
+#29 5.164 Unpacking libunistring5:amd64 (1.3-2) ...
+#29 5.226 Selecting previously unselected package libidn2-0:amd64.
+#29 5.227 Preparing to unpack .../08-libidn2-0_2.3.8-2_amd64.deb ...
+#29 5.229 Unpacking libidn2-0:amd64 (2.3.8-2) ...
+#29 5.256 Selecting previously unselected package libp11-kit0:amd64.
+#29 5.257 Preparing to unpack .../09-libp11-kit0_0.25.5-3_amd64.deb ...
+#29 5.259 Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+#29 5.302 Selecting previously unselected package libtasn1-6:amd64.
+#29 5.303 Preparing to unpack .../10-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+#29 5.305 Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+#29 5.399 Selecting previously unselected package libgnutls30t64:amd64.
+#29 5.400 Preparing to unpack .../11-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+#29 5.402 Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+#29 5.478 Selecting previously unselected package libkrb5support0:amd64.
+#29 5.479 Preparing to unpack .../12-libkrb5support0_1.21.3-5+deb13u1_amd64.deb ...
+#29 5.481 Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u1) ...
+#29 5.509 Selecting previously unselected package libcom-err2:amd64.
+#29 5.510 Preparing to unpack .../13-libcom-err2_1.47.2-3+b12_amd64.deb ...
+#29 5.512 Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+#29 5.545 Selecting previously unselected package libk5crypto3:amd64.
+#29 5.548 Preparing to unpack .../14-libk5crypto3_1.21.3-5+deb13u1_amd64.deb ...
+#29 5.551 Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u1) ...
+#29 5.612 Selecting previously unselected package libkeyutils1:amd64.
+#29 5.614 Preparing to unpack .../15-libkeyutils1_1.6.3-6_amd64.deb ...
+#29 5.617 Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+#29 5.662 Selecting previously unselected package libkrb5-3:amd64.
+#29 5.666 Preparing to unpack .../16-libkrb5-3_1.21.3-5+deb13u1_amd64.deb ...
+#29 5.669 Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u1) ...
+#29 5.744 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#29 5.745 Preparing to unpack .../17-libgssapi-krb5-2_1.21.3-5+deb13u1_amd64.deb ...
+#29 5.747 Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u1) ...
+#29 5.775 Selecting previously unselected package libsasl2-modules-db:amd64.
+#29 5.779 Preparing to unpack .../18-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+#29 5.783 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+#29 5.830 Selecting previously unselected package libsasl2-2:amd64.
+#29 5.833 Preparing to unpack .../19-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+#29 5.837 Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+#29 5.891 Selecting previously unselected package libldap2:amd64.
+#29 5.895 Preparing to unpack .../20-libldap2_2.6.10+dfsg-1_amd64.deb ...
+#29 5.898 Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+#29 5.976 Selecting previously unselected package libnghttp2-14:amd64.
+#29 5.980 Preparing to unpack .../21-libnghttp2-14_1.64.0-1.1+deb13u1_amd64.deb ...
+#29 5.983 Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u1) ...
+#29 6.042 Selecting previously unselected package libnghttp3-9:amd64.
+#29 6.046 Preparing to unpack .../22-libnghttp3-9_1.8.0-1_amd64.deb ...
+#29 6.048 Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+#29 6.105 Selecting previously unselected package libngtcp2-16:amd64.
+#29 6.109 Preparing to unpack .../23-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+#29 6.112 Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#29 6.183 Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+#29 6.186 Preparing to unpack .../24-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+#29 6.189 Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#29 6.238 Selecting previously unselected package libpsl5t64:amd64.
+#29 6.241 Preparing to unpack .../25-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+#29 6.245 Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+#29 6.300 Selecting previously unselected package librtmp1:amd64.
+#29 6.303 Preparing to unpack .../26-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+#29 6.308 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#29 6.363 Selecting previously unselected package libssh2-1t64:amd64.
+#29 6.366 Preparing to unpack .../27-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+#29 6.370 Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+#29 6.435 Selecting previously unselected package libcurl3t64-gnutls:amd64.
+#29 6.437 Preparing to unpack .../28-libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb ...
+#29 6.440 Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#29 6.502 Selecting previously unselected package liberror-perl.
+#29 6.503 Preparing to unpack .../29-liberror-perl_0.17030-1_all.deb ...
+#29 6.505 Unpacking liberror-perl (0.17030-1) ...
+#29 6.527 Selecting previously unselected package git-man.
+#29 6.528 Preparing to unpack .../30-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+#29 6.530 Unpacking git-man (1:2.47.3-0+deb13u1) ...
+#29 6.601 Selecting previously unselected package git.
+#29 6.602 Preparing to unpack .../31-git_1%3a2.47.3-0+deb13u1_amd64.deb ...
+#29 6.608 Unpacking git (1:2.47.3-0+deb13u1) ...
+#29 6.865 Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#29 6.874 Setting up libkeyutils1:amd64 (1.6.3-6) ...
+#29 6.880 Setting up libgdbm6t64:amd64 (1.24-2) ...
+#29 6.886 Setting up libgdbm-compat4t64:amd64 (1.24-2) ...
+#29 6.893 Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+#29 6.902 Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u1) ...
+#29 6.907 Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+#29 6.914 Setting up libkrb5support0:amd64 (1.21.3-5+deb13u1) ...
+#29 6.920 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+#29 6.927 Setting up libp11-kit0:amd64 (0.25.5-3) ...
+#29 6.935 Setting up libunistring5:amd64 (1.3-2) ...
+#29 6.946 Setting up libk5crypto3:amd64 (1.21.3-5+deb13u1) ...
+#29 6.954 Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+#29 6.962 Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+#29 6.970 Setting up perl-modules-5.40 (5.40.1-6+deb13u1) ...
+#29 6.979 Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+#29 6.988 Setting up git-man (1:2.47.3-0+deb13u1) ...
+#29 6.998 Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#29 7.009 Setting up libkrb5-3:amd64 (1.21.3-5+deb13u1) ...
+#29 7.018 Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+#29 7.026 Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+#29 7.035 Setting up libidn2-0:amd64 (2.3.8-2) ...
+#29 7.044 Setting up libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+#29 7.053 Setting up perl (5.40.1-6+deb13u1) ...
+#29 7.077 Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u1) ...
+#29 7.088 Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+#29 7.097 Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+#29 7.106 Setting up liberror-perl (0.17030-1) ...
+#29 7.114 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#29 7.123 Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#29 7.135 Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#29 7.144 Setting up git (1:2.47.3-0+deb13u1) ...
+#29 7.170 Processing triggers for libc-bin (2.41-12+deb13u4) ...
+#29 DONE 7.3s
+
+#30 [runner-cli-core 4/5] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-npm-cache,target=/root/.npm   npm install -g --no-audit --no-fund --allow-scripts=@anthropic-ai/claude-code,@qoder-ai/qodercli,droid,openclaw,sharp,@google/genai,tree-sitter-bash,protobufjs     @openai/codex@0.165.0     @anthropic-ai/claude-code@2.1.260     droid@0.212.0     openclaw@2026.9.1     @qoder-ai/qodercli@1.1.63
+#30 19.89 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+#30 28.54 
+#30 28.54 added 348 packages in 28s
+#30 28.54 npm warn install-scripts 1 package had install scripts blocked because they are not covered by allowScripts:
+#30 28.54 npm warn install-scripts   koffi@3.1.6 (install: node ./cnoke.cjs -P . -D src/koffi --prebuild --release)
+#30 28.54 npm warn install-scripts
+#30 28.54 npm warn install-scripts Run `npm install -g --allow-scripts=koffi` to allow these scripts once, or `npm config set allow-scripts=koffi --location=user` to allow them for all global installs.
+#30 DONE 29.4s
+
+#31 [runner-cli-core 5/5] RUN --network=none codex --version   && claude --version   && droid --version   && openclaw --version   && qodercli --version
+#31 0.337 codex-cli 0.165.0
+#31 0.350 2.1.260 (Claude Code)
+#31 0.708 0.212.0
+#31 0.763 OpenClaw 2026.9.1 (ad6fe23)
+#31 2.223 1.1.63
+#31 DONE 2.3s
+
+#32 [runner-cli 1/1] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-cache,target=/var/cache/apt,sharing=locked   --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-lists,target=/var/lib/apt/lists,sharing=locked   apt-get update   && apt-get install -y --no-install-recommends docker.io docker-compose   && rm -rf /var/lib/apt/lists/*
+#32 0.417 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#32 0.461 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#32 0.461 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#32 0.518 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9678 kB]
+#32 0.662 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#32 0.672 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [304 kB]
+#32 1.394 Fetched 10.2 MB in 1s (10.1 MB/s)
+#32 1.394 Reading package lists...
+#32 1.913 Reading package lists...
+#32 2.428 Building dependency tree...
+#32 2.541 Reading state information...
+#32 2.719 The following additional packages will be installed:
+#32 2.720   containerd iptables libip4tc2 libip6tc2 libmnl0 libnetfilter-conntrack3
+#32 2.721   libnfnetlink0 libnftnl11 libxtables12 netbase runc tini
+#32 2.722 Suggested packages:
+#32 2.722   containernetworking-plugins docker-doc aufs-tools btrfs-progs cgroupfs-mount
+#32 2.722   debootstrap e2fsprogs rinse rootlesskit xfsprogs zfs-fuse | zfsutils-linux
+#32 2.722   firewalld kmod
+#32 2.722 Recommended packages:
+#32 2.722   docker-cli apparmor dbus-user-session needrestart xz-utils nftables criu
+#32 2.812 The following NEW packages will be installed:
+#32 2.812   containerd docker-compose docker.io iptables libip4tc2 libip6tc2 libmnl0
+#32 2.813   libnetfilter-conntrack3 libnfnetlink0 libnftnl11 libxtables12 netbase runc
+#32 2.813   tini
+#32 2.856 0 upgraded, 14 newly installed, 0 to remove and 0 not upgraded.
+#32 2.856 Need to get 72.9 MB of archives.
+#32 2.856 After this operation, 298 MB of additional disk space will be used.
+#32 2.856 Get:1 http://deb.debian.org/debian trixie/main amd64 runc amd64 1.1.15+ds1-2+b4 [3230 kB]
+#32 2.951 Get:2 http://deb.debian.org/debian trixie/main amd64 containerd amd64 1.7.24~ds1-6+deb13u1 [32.8 MB]
+#32 3.482 Get:3 http://deb.debian.org/debian trixie/main amd64 libip4tc2 amd64 1.8.11-2 [20.0 kB]
+#32 3.482 Get:4 http://deb.debian.org/debian trixie/main amd64 libip6tc2 amd64 1.8.11-2 [20.3 kB]
+#32 3.483 Get:5 http://deb.debian.org/debian trixie/main amd64 libxtables12 amd64 1.8.11-2 [31.9 kB]
+#32 3.483 Get:6 http://deb.debian.org/debian trixie/main amd64 netbase all 6.5 [12.4 kB]
+#32 3.483 Get:7 http://deb.debian.org/debian trixie/main amd64 libmnl0 amd64 1.0.5-3 [11.9 kB]
+#32 3.483 Get:8 http://deb.debian.org/debian trixie/main amd64 libnfnetlink0 amd64 1.0.2-3 [14.4 kB]
+#32 3.484 Get:9 http://deb.debian.org/debian trixie/main amd64 libnetfilter-conntrack3 amd64 1.1.0-1 [42.1 kB]
+#32 3.484 Get:10 http://deb.debian.org/debian trixie/main amd64 libnftnl11 amd64 1.2.9-1 [65.0 kB]
+#32 3.491 Get:11 http://deb.debian.org/debian trixie/main amd64 iptables amd64 1.8.11-2 [361 kB]
+#32 3.507 Get:12 http://deb.debian.org/debian trixie/main amd64 tini amd64 0.19.0-3+b8 [280 kB]
+#32 3.519 Get:13 http://deb.debian.org/debian trixie/main amd64 docker.io amd64 26.1.5+dfsg1-9+deb13u1 [23.0 MB]
+#32 3.866 Get:14 http://deb.debian.org/debian trixie/main amd64 docker-compose amd64 2.26.1-4 [13.0 MB]
+#32 4.176 debconf: unable to initialize frontend: Dialog
+#32 4.176 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#32 4.176 debconf: falling back to frontend: Readline
+#32 4.182 debconf: unable to initialize frontend: Readline
+#32 4.182 debconf: (This frontend requires a controlling tty.)
+#32 4.182 debconf: falling back to frontend: Teletype
+#32 4.186 debconf: unable to initialize frontend: Teletype
+#32 4.186 debconf: (This frontend requires a controlling tty.)
+#32 4.186 debconf: falling back to frontend: Noninteractive
+#32 5.064 Fetched 72.9 MB in 1s (59.7 MB/s)
+#32 5.080 Selecting previously unselected package runc.
+#32 5.080 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9278 files and directories currently installed.)
+#32 5.098 Preparing to unpack .../00-runc_1.1.15+ds1-2+b4_amd64.deb ...
+#32 5.100 Unpacking runc (1.1.15+ds1-2+b4) ...
+#32 5.265 Selecting previously unselected package containerd.
+#32 5.268 Preparing to unpack .../01-containerd_1.7.24~ds1-6+deb13u1_amd64.deb ...
+#32 5.272 Unpacking containerd (1.7.24~ds1-6+deb13u1) ...
+#32 5.880 Selecting previously unselected package libip4tc2:amd64.
+#32 5.881 Preparing to unpack .../02-libip4tc2_1.8.11-2_amd64.deb ...
+#32 5.885 Unpacking libip4tc2:amd64 (1.8.11-2) ...
+#32 5.907 Selecting previously unselected package libip6tc2:amd64.
+#32 5.908 Preparing to unpack .../03-libip6tc2_1.8.11-2_amd64.deb ...
+#32 5.910 Unpacking libip6tc2:amd64 (1.8.11-2) ...
+#32 5.939 Selecting previously unselected package libxtables12:amd64.
+#32 5.940 Preparing to unpack .../04-libxtables12_1.8.11-2_amd64.deb ...
+#32 5.943 Unpacking libxtables12:amd64 (1.8.11-2) ...
+#32 5.988 Selecting previously unselected package netbase.
+#32 5.992 Preparing to unpack .../05-netbase_6.5_all.deb ...
+#32 5.996 Unpacking netbase (6.5) ...
+#32 6.043 Selecting previously unselected package libmnl0:amd64.
+#32 6.047 Preparing to unpack .../06-libmnl0_1.0.5-3_amd64.deb ...
+#32 6.050 Unpacking libmnl0:amd64 (1.0.5-3) ...
+#32 6.100 Selecting previously unselected package libnfnetlink0:amd64.
+#32 6.103 Preparing to unpack .../07-libnfnetlink0_1.0.2-3_amd64.deb ...
+#32 6.107 Unpacking libnfnetlink0:amd64 (1.0.2-3) ...
+#32 6.155 Selecting previously unselected package libnetfilter-conntrack3:amd64.
+#32 6.159 Preparing to unpack .../08-libnetfilter-conntrack3_1.1.0-1_amd64.deb ...
+#32 6.162 Unpacking libnetfilter-conntrack3:amd64 (1.1.0-1) ...
+#32 6.220 Selecting previously unselected package libnftnl11:amd64.
+#32 6.224 Preparing to unpack .../09-libnftnl11_1.2.9-1_amd64.deb ...
+#32 6.227 Unpacking libnftnl11:amd64 (1.2.9-1) ...
+#32 6.283 Selecting previously unselected package iptables.
+#32 6.287 Preparing to unpack .../10-iptables_1.8.11-2_amd64.deb ...
+#32 6.290 Unpacking iptables (1.8.11-2) ...
+#32 6.358 Selecting previously unselected package tini.
+#32 6.359 Preparing to unpack .../11-tini_0.19.0-3+b8_amd64.deb ...
+#32 6.361 Unpacking tini (0.19.0-3+b8) ...
+#32 6.399 Selecting previously unselected package docker.io.
+#32 6.401 Preparing to unpack .../12-docker.io_26.1.5+dfsg1-9+deb13u1_amd64.deb ...
+#32 6.447 Unpacking docker.io (26.1.5+dfsg1-9+deb13u1) ...
+#32 6.900 Selecting previously unselected package docker-compose.
+#32 6.901 Preparing to unpack .../13-docker-compose_2.26.1-4_amd64.deb ...
+#32 6.903 Unpacking docker-compose (2.26.1-4) ...
+#32 7.243 Setting up libip4tc2:amd64 (1.8.11-2) ...
+#32 7.253 Setting up docker-compose (2.26.1-4) ...
+#32 7.259 Setting up libip6tc2:amd64 (1.8.11-2) ...
+#32 7.266 Setting up runc (1.1.15+ds1-2+b4) ...
+#32 7.273 Setting up libmnl0:amd64 (1.0.5-3) ...
+#32 7.279 Setting up tini (0.19.0-3+b8) ...
+#32 7.287 Setting up libxtables12:amd64 (1.8.11-2) ...
+#32 7.297 Setting up libnfnetlink0:amd64 (1.0.2-3) ...
+#32 7.306 Setting up netbase (6.5) ...
+#32 7.332 Setting up containerd (1.7.24~ds1-6+deb13u1) ...
+#32 7.486 Setting up libnftnl11:amd64 (1.2.9-1) ...
+#32 7.493 Setting up libnetfilter-conntrack3:amd64 (1.1.0-1) ...
+#32 7.503 Setting up iptables (1.8.11-2) ...
+#32 7.510 update-alternatives: using /usr/sbin/iptables-legacy to provide /usr/sbin/iptables (iptables) in auto mode
+#32 7.513 update-alternatives: using /usr/sbin/ip6tables-legacy to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+#32 7.515 update-alternatives: using /usr/sbin/iptables-nft to provide /usr/sbin/iptables (iptables) in auto mode
+#32 7.516 update-alternatives: using /usr/sbin/ip6tables-nft to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+#32 7.518 update-alternatives: using /usr/sbin/arptables-nft to provide /usr/sbin/arptables (arptables) in auto mode
+#32 7.521 update-alternatives: using /usr/sbin/ebtables-nft to provide /usr/sbin/ebtables (ebtables) in auto mode
+#32 7.524 Setting up docker.io (26.1.5+dfsg1-9+deb13u1) ...
+#32 7.627 invoke-rc.d: could not determine current runlevel
+#32 7.630 invoke-rc.d: policy-rc.d denied execution of start.
+#32 7.849 Processing triggers for libc-bin (2.41-12+deb13u4) ...
+#32 DONE 8.2s
+
+#33 exporting to image
+#33 exporting layers
+#33 exporting layers 66.3s done
+#33 exporting manifest sha256:cca1733534057d7439666ac4d3a2d73a7d4bc3e607a4a0c01c3e187a25e7b023 done
+#33 exporting config sha256:6e901555dbb2ce5e4a48e5e415ebf3f7334c07a444bc8002a04f54ec8e8df143 done
+#33 exporting attestation manifest sha256:452c130f638dbbe9506f72bbf750cba1cc9e9f80b2a5653a5b7407a25d39161b 0.0s done
+#33 exporting manifest list sha256:87726a8603fadf0e06e7959f037bd9f99fd5a723025c276950a4244b1d800b17 0.0s done
+#33 naming to docker.io/library/omniroute-global-nadir:3.8.53-full-pool done
+#33 unpacking to docker.io/library/omniroute-global-nadir:3.8.53-full-pool
+#33 unpacking to docker.io/library/omniroute-global-nadir:3.8.53-full-pool 24.8s done
+#33 DONE 91.2s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "REQUIRE_API_KEY") (line 296)

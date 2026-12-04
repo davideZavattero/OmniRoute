@@ -1,0 +1,15 @@
+{
+  "name": "auto-intelligente",
+  "displayName": "Auto Intelligente (catalogo globale)",
+  "description": "Shortlist dinamica sul catalogo OmniRoute tramite control plane; connessioni, quote, fallback ed esecuzione restano in OmniRoute.",
+  "models": [],
+  "strategy": "auto",
+  "config": {
+    "routerStrategy": "global-nadir",
+    "globalNadir": {
+      "localOnly": false,
+      "maxCandidates": 60,
+      "timeoutMs": 2000
+    }
+  }
+}

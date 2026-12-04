@@ -217,7 +217,7 @@ export const comboRuntimeConfigSchema = z
     maxComboDepth: z.coerce.number().int().min(1).max(10).optional(),
     // #11134: shared per-request attempt budget. Bounds mirror
     // MAX_GLOBAL_ATTEMPTS_HARD_CAP (200) in comboPredicates.ts.
-    maxGlobalAttempts: z.coerce.number().int().min(1).max(200).optional(),
+    maxGlobalAttempts: z.coerce.number().int().min(1).max(300).optional(),
     nestedComboMode: z.enum(["flatten", "execute"]).optional(),
     trackMetrics: z.boolean().optional(),
     reasoningTokenBufferEnabled: z.boolean().optional(),
@@ -491,6 +491,26 @@ export const universalHandoffSchema = z
   })
   .strict();
 
+type ComboModelRequirementState = {
+  models?: unknown;
+  strategy?: string;
+  config?: { routerStrategy?: string };
+};
+
+/** Empty models are the opt-in full-catalog pool only for global-nadir. */
+function validateComboModelRequirement(
+  value: ComboModelRequirementState,
+  ctx: z.RefinementCtx
+): void {
+  if (!Array.isArray(value.models) || value.models.length > 0) return;
+  if (value.strategy === "auto" && value.config?.routerStrategy === "global-nadir") return;
+  ctx.addIssue({
+    code: z.ZodIssueCode.custom,
+    message: "a combo requires at least one model",
+    path: ["models"],
+  });
+}
+
 export const createComboSchema = z
   .object({
     name: comboNameSchema,
@@ -498,7 +518,7 @@ export const createComboSchema = z
     // Optional label advertised as `display_name` in /v1/models. Lets a combo
     // carry a machine-oriented name while clients show something readable.
     displayName: z.string().trim().max(200).optional(),
-    models: z.array(comboModelEntry).min(1, "a combo requires at least one model"),
+    models: z.array(comboModelEntry),
     strategy: comboStrategySchema.optional().default("priority"),
     config: comboRuntimeConfigSchema.optional(),
     routes: comboCapabilityRoutesSchema.optional(),
@@ -523,7 +543,10 @@ export const createComboSchema = z
       .optional()
       .nullable(),
   })
-  .superRefine(validateQuotaOnlyComboRefs);
+  .superRefine((value, ctx) => {
+    validateComboModelRequirement(value, ctx);
+    validateQuotaOnlyComboRefs(value, ctx);
+  });
 
 export const updateComboDefaultsSchema = z
   .object({
@@ -563,13 +586,8 @@ export const updateComboSchema = z
     name: comboNameBaseSchema.optional(),
     description: z.string().max(2000).optional().nullable(),
     displayName: z.string().trim().max(200).optional().nullable(),
-    // An update may not remove every model from a combo, or a working combo
-    // loses every target. Creation refuses an empty list too: since the CLI
-    // gained --models (#10954), an empty draft has no remaining legitimate path.
-    models: z
-      .array(comboModelEntry)
-      .min(1, "an update cannot remove every model from a combo")
-      .optional(),
+    // Empty models remain forbidden except for an explicit global-nadir auto pool.
+    models: z.array(comboModelEntry).optional(),
     strategy: comboStrategySchema.optional(),
     config: comboRuntimeConfigSchema.optional(),
     routes: comboCapabilityRoutesSchema.optional().nullable(),
@@ -602,6 +620,7 @@ export const updateComboSchema = z
       .nullable(),
   })
   .superRefine((value, ctx) => {
+    validateComboModelRequirement(value, ctx);
     if (
       value.name === undefined &&
       value.description === undefined &&

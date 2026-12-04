@@ -78,6 +78,7 @@ import {
 } from "./autoEvaluationTrace";
 import { computeAdvertisedLimits } from "./advertisedLimits";
 import { createCooperativeYieldBudget, type CooperativeYieldBudget } from "./cooperativeYield";
+import { filterAutoMetaRouterCandidates } from "./autoPoolEligibility";
 
 export { computeAdvertisedLimits };
 
@@ -750,6 +751,9 @@ export async function prepareVirtualAutoComboInputs(
         bypassNoAuthAllowlist
       ),
     ];
+    // Upstream routers conceal the concrete model/provider and bypass OmniRoute's
+    // own task/quota/tier decision. Remove only those model IDs, never a provider.
+    pool = filterAutoMetaRouterCandidates(pool, (candidate) => candidate);
 
     const traceInvocationId = options.traceInvocationId;
     recordAutoCandidatePool(traceInvocationId, pool);
@@ -1137,8 +1141,8 @@ export async function createVirtualAutoComboFromPrepared(
     const autoConfig = {
       candidatePool: emptyPool,
       weights: { ...DEFAULT_WEIGHTS },
-      explorationRate: 0.05,
-      routerStrategy: "lkgp",
+      explorationRate: 0,
+      routerStrategy: "score",
       ...failClosedAutoConfig(spec),
     };
     return {
@@ -1159,8 +1163,11 @@ export async function createVirtualAutoComboFromPrepared(
   }
 
   let weights: ScoringWeights = { ...DEFAULT_WEIGHTS };
-  let explorationRate = 0.05; // Default exploration rate
-  let routerStrategy = "lkgp"; // All auto variants use LKGP
+  // Rank the complete pool by task fit, quota, tier, cost and reliability. Random
+  // exploration and provider-sticky LKGP can select an inadequate model even when
+  // a better-scoring candidate on another active provider is available.
+  const explorationRate = 0;
+  const routerStrategy = "score";
 
   switch (variant) {
     case "coding":
@@ -1177,17 +1184,15 @@ export async function createVirtualAutoComboFromPrepared(
       break;
     case "smart":
       weights = { ...MODE_PACKS["quality-first"] };
-      explorationRate = 0.1; // Override default exploration rate
       break;
     case "lkgp":
-      // LKGP is default for all auto variants, this variant just explicitly names it.
-      // Use default weights.
+      // Keep the existing model ID for compatibility; selection still uses the
+      // deterministic full-pool score rather than pinning the last provider.
       break;
     case "chaos":
       // Chaos mode: select top-N most stable models and fan them out in parallel
       // (strategy "fusion"). Prioritize health + stability via the chaos-mode pack.
       weights = { ...MODE_PACKS["chaos-mode"] };
-      explorationRate = 0; // no exploration — only the proven-stable set
       break;
     case undefined: // Default auto
       // Use default weights

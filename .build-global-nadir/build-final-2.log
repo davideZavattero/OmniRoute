@@ -1,0 +1,1312 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 27.05kB done
+#1 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "REQUIRE_API_KEY") (line 287)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:26.12.1-trixie-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 4.20kB done
+#3 DONE 0.0s
+
+#4 [base 1/4] FROM docker.io/library/node:26.12.1-trixie-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0
+#4 resolve docker.io/library/node:26.12.1-trixie-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.27MB 4.3s done
+#5 DONE 4.3s
+
+#6 [builder  5/10] COPY scripts/build/postinstallSupport.mjs ./scripts/build/postinstallSupport.mjs
+#6 CACHED
+
+#7 [base 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [base 4/4] RUN set -eux;   npm install -g npm@latest;   npm install --prefix /tmp/npm-cve-patch --no-audit --no-fund --ignore-scripts     --install-strategy=nested     brace-expansion@5.0.12 ip-address@10.7.4 postcss-selector-parser@7.1.6 tar@7.5.22 undici@6.29.1;   for pkg in brace-expansion ip-address postcss-selector-parser tar undici; do     test -d "/usr/local/lib/node_modules/npm/node_modules/$pkg";     rm -rf "/usr/local/lib/node_modules/npm/node_modules/$pkg";     cp -R "/tmp/npm-cve-patch/node_modules/$pkg"       "/usr/local/lib/node_modules/npm/node_modules/$pkg";   done;   rm -rf /tmp/npm-cve-patch;   node -e "for (const p of ['brace-expansion','ip-address','postcss-selector-parser','tar','undici']) console.log(p, require('/usr/local/lib/node_modules/npm/node_modules/'+p+'/package.json').version);";   npm --version;   npm cache clean --force
+#8 CACHED
+
+#9 [builder  3/10] COPY open-sse/package.json ./open-sse/package.json
+#9 CACHED
+
+#10 [builder  4/10] COPY scripts/build/postinstall.mjs ./scripts/build/postinstall.mjs
+#10 CACHED
+
+#11 [base 3/4] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-cache,target=/var/cache/apt,sharing=locked   --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-lists,target=/var/lib/apt/lists,sharing=locked   sed -i -E "s|https?://deb.debian.org|http://deb.debian.org|g" /etc/apt/sources.list.d/debian.sources   && if [ -n "" ]; then npm config set registry ""; fi   && apt-get update   && apt-get upgrade -y   && apt-get install -y --no-install-recommends libsecret-1-0 ca-certificates   && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [builder  1/10] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-cache,target=/var/cache/apt,sharing=locked   --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-apt-lists,target=/var/lib/apt/lists,sharing=locked   apt-get update   && apt-get install -y --no-install-recommends python3 make g++   && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [builder  6/10] COPY scripts/build/native-binary-compat.mjs ./scripts/build/native-binary-compat.mjs
+#13 CACHED
+
+#14 [builder  7/10] RUN test -f package-lock.json   || (echo "package-lock.json is required for reproducible Docker builds" >&2 && exit 1)
+#14 CACHED
+
+#15 [builder  2/10] COPY package*.json ./
+#15 CACHED
+
+#16 [builder  8/10] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-npm-cache,target=/root/.npm   npm ci --include=optional --no-audit --no-fund --legacy-peer-deps --ignore-scripts   && (cd node_modules/better-sqlite3       && if [ -n "" ]; then export NODEJS_ORG_MIRROR=""; fi       && node /usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js rebuild --force_build=1)   && test -f node_modules/better-sqlite3/build/Release/better_sqlite3.node   && node -e "require('better-sqlite3')(':memory:').close()"   && node -e "const wreq=require('wreq-js'); if(typeof wreq.createTransport!=='function') process.exit(1)"
+#16 CACHED
+
+#17 [builder  9/10] COPY . ./
+#17 DONE 6.7s
+
+#18 [builder 10/10] RUN --mount=type=cache,id=s/92ca8a61-c1ba-421f-a389-d48ac7258c2d-next-cache,target=/app/.build/next/cache   mkdir -p /app/data   && npm run build   && node --input-type=module -e "import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; const standaloneRoot = '/app/.build/next/standalone/node_modules/'; const require = createRequire('/app/.build/next/standalone/package.json'); for (const pkg of ['@atjsh/llmlingua-2', '@huggingface/transformers', 'js-tiktoken']) { const resolved = require.resolve(pkg); if (!resolved.startsWith(standaloneRoot)) throw new Error(pkg + ' resolved outside standalone: ' + resolved); await import(pathToFileURL(resolved).href); } const onnxRuntime = require.resolve('onnxruntime-node'); if (!onnxRuntime.startsWith(standaloneRoot)) throw new Error('onnxruntime-node resolved outside standalone: ' + onnxRuntime); await import(pathToFileURL(onnxRuntime).href);"
+#18 0.499 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#18 0.506 npm notice run omniroute@3.8.53 prebuild
+#18 0.507 npm notice run npm run check:native-deps
+#18 0.594 npm warn Unknown env config "onnxruntime-node-install". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+#18 0.607 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#18 0.612 npm notice run omniroute@3.8.53 check:native-deps
+#18 0.612 npm notice run node scripts/check/check-native-deps.mjs
+#18 0.648 [check-native-deps] OK — all 32 externalised packages resolve (8 optional deps checked).
+#18 0.662 npm notice run omniroute@3.8.53 build
+#18 0.662 npm notice run node scripts/build/build-next-isolated.mjs
+#18 1.561 ▲ Next.js 16.4.2 (webpack)
+#18 1.896 [MDX] generated files in 29.562985000000026ms
+#18 1.919 ✓ Running next.config.mjs took 356ms
+#18 1.945 - Experiments (use with caution):
+#18 1.945   · optimizePackageImports
+#18 1.945   · proxyClientMaxBodySize: "512mb"
+#18 1.945   · proxyTimeout: 600000
+#18 1.945   · serverActions
+#18 1.945   ✓ webpackBuildWorker
+#18 1.945   ✓ webpackMemoryOptimizations
+#18 1.945 
+#18 2.066   Creating an optimized production build ...
+#18 190.3 ⚠ Compiled with warnings in 3.1min
+#18 190.3 
+#18 190.3 ./open-sse/executors/codex.ts
+#18 190.3 Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+#18 190.3 
+#18 190.3 Import trace for requested module:
+#18 190.3 ./open-sse/executors/codex.ts
+#18 190.3 ./open-sse/services/codexAccount/quota.ts
+#18 190.3 ./open-sse/services/codexAccount/index.ts
+#18 190.3 ./src/sse/services/auth.ts
+#18 190.3 ./src/server/authz/policies/management.ts
+#18 190.3 ./src/server/authz/pipeline.ts
+#18 190.3 
+#18 190.3 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 190.3 module.createRequire failed parsing argument.
+#18 190.3 
+#18 190.3 Import trace for requested module:
+#18 190.3 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 190.3 ./open-sse/vendor/codex-chatgpt-web/browser-login.ts
+#18 190.3 ./open-sse/executors/chatgpt-web-codex/storageState.ts
+#18 190.3 ./open-sse/executors/chatgpt-web-codex/runtime.ts
+#18 190.3 ./src/lib/gracefulShutdown.ts
+#18 190.3 ./src/server/authz/pipeline.ts
+#18 190.3 
+#18 190.3 ./open-sse/executors/codex.ts
+#18 190.3 Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+#18 190.3 
+#18 190.3 Import trace for requested module:
+#18 190.3 ./open-sse/executors/codex.ts
+#18 190.3 ./src/lib/services/quotaAutoPing.ts
+#18 190.3 ./src/instrumentation-node.ts
+#18 190.3 
+#18 190.3 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 190.3 module.createRequire failed parsing argument.
+#18 190.3 
+#18 190.3 Import trace for requested module:
+#18 190.3 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 190.3 ./open-sse/vendor/codex-chatgpt-web/browser-login.ts
+#18 190.3 ./open-sse/executors/chatgpt-web-codex/storageState.ts
+#18 190.3 ./open-sse/executors/chatgpt-web-codex/runtime.ts
+#18 190.3 ./src/lib/gracefulShutdown.ts
+#18 190.3 ./src/instrumentation-node.ts
+#18 190.3 
+#18 190.3 ./src/lib/logExport/destinations/otlpHttp.ts
+#18 190.3 Should not import the named export 'version' (imported as 'version') from default-exporting module (only default export is available soon)
+#18 190.3 
+#18 190.3 Import trace for requested module:
+#18 190.3 ./src/lib/logExport/destinations/otlpHttp.ts
+#18 190.3 ./src/lib/logExport/registry.ts
+#18 190.3 ./src/lib/logExport/runner.ts
+#18 190.3 ./src/lib/jobs/logExportJob.ts
+#18 190.3 ./src/lib/initCloudSync.ts
+#18 190.3 ./src/instrumentation-node.ts
+#18 190.3 
+#18 190.3 ./open-sse/executors/codex.ts
+#18 190.3 Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+#18 190.3 
+#18 190.3 Import trace for requested module:
+#18 190.3 ./open-sse/executors/codex.ts
+#18 190.3 ./src/app/api/internal/codex-responses-ws/route.ts
+#18 190.3 
+#18 190.3 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 190.3 module.createRequire failed parsing argument.
+#18 190.3 
+#18 190.3 Import trace for requested module:
+#18 190.3 ./open-sse/utils/optionalPlaywrightCore.ts
+#18 190.3 ./open-sse/vendor/codex-chatgpt-web/browser-login.ts
+#18 190.3 ./open-sse/executors/chatgpt-web-codex/doctor.ts
+#18 190.3 ./open-sse/services/chatgptWebCodexAdmin.ts
+#18 190.3 ./src/app/api/providers/[id]/chatgpt-web-codex-doctor/route.ts
+#18 190.3 
+#18 190.3 ./src/lib/logExport/destinations/otlpHttp.ts
+#18 190.3 Should not import the named export 'version' (imported as 'version') from default-exporting module (only default export is available soon)
+#18 190.3 
+#18 190.3 Import trace for requested module:
+#18 190.3 ./src/lib/logExport/destinations/otlpHttp.ts
+#18 190.3 ./src/lib/logExport/registry.ts
+#18 190.3 ./src/app/api/log-export/destinations/route.ts
+#18 190.3 
+#18 266.0 ✓ Compiled successfully in 4.3min
+#18 266.0   Skipping validation of types
+#18 266.0   Finished TypeScript config validation in 6ms ...
+#18 266.0   Collecting page data using 1 worker ...
+#18 267.0 [DB] Build phase detected — using no-op SQLite stub (never queried)
+#18 267.1 [REDIS] REDIS_URL is not set in production. Using in-memory rate limiting.
+#18 268.2 [INFO] [PLUGIN_SCANNER] scanner.dir_resolved {"dir":"/root/.omniroute/plugins","source":"home"}
+#18 268.2 [INFO] [MEMORY_MANAGER] Registered backend {"id":"sqlite","displayName":"SQLite"}
+#18 269.7 [CREDENTIALS] No external credentials file found, using defaults.
+#18 272.2   Generating static pages using 1 worker (0/661) ...
+#18 287.4   Generating static pages using 1 worker (165/661) 
+#18 287.7   Generating static pages using 1 worker (330/661) 
+#18 288.0   Generating static pages using 1 worker (495/661) 
+#18 291.8 ✓ Generating static pages using 1 worker (661/661) in 19.6s
+#18 295.6   Finalizing page optimization ...
+#18 295.6   Collecting build traces ...
+#18 412.5 
+#18 412.5 Route (app)
+#18 412.5 ┌ ƒ /
+#18 412.5 ├ ƒ /_not-found
+#18 412.5 ├ ƒ /.well-known/agent-card.json
+#18 412.5 ├ ƒ /.well-known/agent.json
+#18 412.5 ├ ƒ /400
+#18 412.5 ├ ƒ /401
+#18 412.5 ├ ƒ /403
+#18 412.5 ├ ƒ /408
+#18 412.5 ├ ƒ /429
+#18 412.5 ├ ƒ /500
+#18 412.5 ├ ƒ /502
+#18 412.5 ├ ƒ /503
+#18 412.5 ├ ƒ /a2a
+#18 412.5 ├ ƒ /api/[...omnirouteApiCatchAll]
+#18 412.5 ├ ƒ /api/a2a/status
+#18 412.5 ├ ƒ /api/a2a/tasks
+#18 412.5 ├ ƒ /api/a2a/tasks/[id]
+#18 412.5 ├ ƒ /api/a2a/tasks/[id]/cancel
+#18 412.5 ├ ƒ /api/a2a/tasks/history
+#18 412.5 ├ ƒ /api/acp/agents
+#18 412.5 ├ ƒ /api/admin/concurrency
+#18 412.5 ├ ƒ /api/admin/proxy-pool-visibility
+#18 412.5 ├ ƒ /api/agent-skills
+#18 412.5 ├ ƒ /api/agent-skills/[id]
+#18 412.5 ├ ƒ /api/agent-skills/[id]/raw
+#18 412.5 ├ ƒ /api/agent-skills/coverage
+#18 412.5 ├ ƒ /api/agent-skills/generate
+#18 412.5 ├ ƒ /api/analytics/auto-routing
+#18 412.5 ├ ƒ /api/analytics/compression
+#18 412.5 ├ ƒ /api/analytics/diversity
+#18 412.5 ├ ƒ /api/assess
+#18 412.5 ├ ƒ /api/auth/csrf
+#18 412.5 ├ ƒ /api/auth/login
+#18 412.5 ├ ƒ /api/auth/logout
+#18 412.5 ├ ƒ /api/auth/mfa/disable
+#18 412.5 ├ ƒ /api/auth/mfa/enable
+#18 412.5 ├ ƒ /api/auth/mfa/setup
+#18 412.5 ├ ƒ /api/auth/mfa/status
+#18 412.5 ├ ƒ /api/auth/mfa/verify
+#18 412.5 ├ ƒ /api/auth/oidc/callback
+#18 412.5 ├ ƒ /api/auth/oidc/login
+#18 412.5 ├ ƒ /api/auth/sso/config
+#18 412.5 ├ ƒ /api/auth/status
+#18 412.5 ├ ƒ /api/batches
+#18 412.5 ├ ƒ /api/batches/[id]
+#18 412.5 ├ ƒ /api/cache
+#18 412.5 ├ ƒ /api/cache/entries
+#18 412.5 ├ ƒ /api/cache/reasoning
+#18 412.5 ├ ƒ /api/cache/stats
+#18 412.5 ├ ƒ /api/chaos/config
+#18 412.5 ├ ƒ /api/chaos/run
+#18 412.5 ├ ƒ /api/cli-tools/all-statuses
+#18 412.5 ├ ƒ /api/cli-tools/antigravity-mitm
+#18 412.5 ├ ƒ /api/cli-tools/antigravity-mitm/alias
+#18 412.5 ├ ƒ /api/cli-tools/apply
+#18 412.5 ├ ƒ /api/cli-tools/backups
+#18 412.5 ├ ƒ /api/cli-tools/claude-settings
+#18 412.5 ├ ƒ /api/cli-tools/cline-settings
+#18 412.5 ├ ƒ /api/cli-tools/codewhale-settings
+#18 412.5 ├ ƒ /api/cli-tools/codex-profiles
+#18 412.5 ├ ƒ /api/cli-tools/codex-settings
+#18 412.5 ├ ƒ /api/cli-tools/config
+#18 412.5 ├ ƒ /api/cli-tools/crush-settings
+#18 412.5 ├ ƒ /api/cli-tools/deepseek-tui-settings
+#18 412.5 ├ ƒ /api/cli-tools/detect
+#18 412.5 ├ ƒ /api/cli-tools/droid-settings
+#18 412.5 ├ ƒ /api/cli-tools/forge-settings
+#18 412.5 ├ ƒ /api/cli-tools/grok-build-settings
+#18 412.5 ├ ƒ /api/cli-tools/guide-settings/[toolId]
+#18 412.5 ├ ƒ /api/cli-tools/hermes-agent-settings
+#18 412.5 ├ ƒ /api/cli-tools/jcode-settings
+#18 412.5 ├ ƒ /api/cli-tools/keys
+#18 412.5 ├ ƒ /api/cli-tools/kilo-settings
+#18 412.5 ├ ƒ /api/cli-tools/letta-settings
+#18 412.5 ├ ƒ /api/cli-tools/logs
+#18 412.5 ├ ƒ /api/cli-tools/omp-settings
+#18 412.5 ├ ƒ /api/cli-tools/openclaw-settings
+#18 412.5 ├ ƒ /api/cli-tools/openclaw/auto-order
+#18 412.5 ├ ƒ /api/cli-tools/pi-settings
+#18 412.5 ├ ƒ /api/cli-tools/qwen-settings
+#18 412.5 ├ ƒ /api/cli-tools/runtime/[toolId]
+#18 412.5 ├ ƒ /api/cli-tools/smelt-settings
+#18 412.5 ├ ƒ /api/cli-tools/status
+#18 412.5 ├ ƒ /api/cli-tools/whycodes-settings
+#18 412.5 ├ ƒ /api/cli/connect
+#18 412.5 ├ ƒ /api/cli/tokens
+#18 412.5 ├ ƒ /api/cli/tokens/[id]
+#18 412.5 ├ ƒ /api/cli/whoami
+#18 412.5 ├ ƒ /api/cloud/auth
+#18 412.5 ├ ƒ /api/cloud/credentials/update
+#18 412.5 ├ ƒ /api/cloud/model/resolve
+#18 412.5 ├ ƒ /api/cloud/models/alias
+#18 412.5 ├ ƒ /api/codex/connect/[token]
+#18 412.5 ├ ƒ /api/combos
+#18 412.5 ├ ƒ /api/combos/[id]
+#18 412.5 ├ ƒ /api/combos/auto
+#18 412.5 ├ ƒ /api/combos/builder/options
+#18 412.5 ├ ƒ /api/combos/duplicate
+#18 412.5 ├ ƒ /api/combos/export
+#18 412.5 ├ ƒ /api/combos/import
+#18 412.5 ├ ƒ /api/combos/metrics
+#18 412.5 ├ ƒ /api/combos/reorder
+#18 412.5 ├ ƒ /api/combos/test
+#18 412.5 ├ ƒ /api/compliance/audit-log
+#18 412.5 ├ ƒ /api/compression/compare
+#18 412.5 ├ ƒ /api/compression/compare/verify
+#18 412.5 ├ ƒ /api/compression/engines
+#18 412.5 ├ ƒ /api/compression/language-packs
+#18 412.5 ├ ƒ /api/compression/preview
+#18 412.5 ├ ƒ /api/compression/retrieve
+#18 412.5 ├ ƒ /api/compression/rules
+#18 412.5 ├ ƒ /api/conductor/ask
+#18 412.5 ├ ƒ /api/conductor/fleet
+#18 412.5 ├ ƒ /api/conductor/tasks
+#18 412.5 ├ ƒ /api/conductor/tasks/[id]
+#18 412.5 ├ ƒ /api/conductor/tasks/[id]/cancel
+#18 412.5 ├ ƒ /api/context/analytics
+#18 412.5 ├ ƒ /api/context/analytics/engine
+#18 412.5 ├ ƒ /api/context/caveman/config
+#18 412.5 ├ ƒ /api/context/combos
+#18 412.5 ├ ƒ /api/context/combos/[id]
+#18 412.5 ├ ƒ /api/context/combos/[id]/assignments
+#18 412.5 ├ ƒ /api/context/combos/default
+#18 412.5 ├ ƒ /api/context/rtk/config
+#18 412.5 ├ ƒ /api/context/rtk/discover
+#18 412.5 ├ ƒ /api/context/rtk/filters
+#18 412.5 ├ ƒ /api/context/rtk/import
+#18 412.5 ├ ƒ /api/context/rtk/learn
+#18 412.5 ├ ƒ /api/context/rtk/raw-output/[id]
+#18 412.5 ├ ƒ /api/context/rtk/test
+#18 412.5 ├ ƒ /api/conversations
+#18 412.5 ├ ƒ /api/conversations/[id]
+#18 412.5 ├ ƒ /api/conversations/[id]/tree
+#18 412.5 ├ ƒ /api/copilot/chat
+#18 412.5 ├ ƒ /api/cursor-cli/[...path]
+#18 412.5 ├ ƒ /api/dahl/tokens
+#18 412.5 ├ ƒ /api/db-backups
+#18 412.5 ├ ƒ /api/db-backups/export
+#18 412.5 ├ ƒ /api/db-backups/exportAll
+#18 412.5 ├ ƒ /api/db-backups/import
+#18 412.5 ├ ƒ /api/db/health
+#18 412.5 ├ ƒ /api/discovery/results
+#18 412.5 ├ ƒ /api/discovery/results/[id]
+#18 412.5 ├ ƒ /api/discovery/scan
+#18 412.5 ├ ƒ /api/discovery/verify/[id]
+#18 412.5 ├ ○ /api/docs
+#18 412.5 ├ ƒ /api/docs/codex-cli
+#18 412.5 ├ ƒ /api/evals
+#18 412.5 ├ ƒ /api/evals/[suiteId]
+#18 412.5 ├ ƒ /api/evals/suites
+#18 412.5 ├ ƒ /api/evals/suites/[suiteId]
+#18 412.5 ├ ƒ /api/fallback/chains
+#18 412.5 ├ ƒ /api/files
+#18 412.5 ├ ƒ /api/files/[id]/content
+#18 412.5 ├ ƒ /api/free-models
+#18 412.5 ├ ƒ /api/free-provider-rankings
+#18 412.5 ├ ƒ /api/free-tier/summary
+#18 412.5 ├ ƒ /api/gamification/anomalies
+#18 412.5 ├ ƒ /api/gamification/badges
+#18 412.5 ├ ƒ /api/gamification/badges/earned
+#18 412.5 ├ ƒ /api/gamification/federation/leaderboard
+#18 412.5 ├ ƒ /api/gamification/federation/score
+#18 412.5 ├ ƒ /api/gamification/invite
+#18 412.5 ├ ƒ /api/gamification/invite/redeem
+#18 412.5 ├ ƒ /api/gamification/leaderboard
+#18 412.5 ├ ƒ /api/gamification/level
+#18 412.5 ├ ƒ /api/gamification/notifications
+#18 412.5 ├ ƒ /api/gamification/rotate
+#18 412.5 ├ ƒ /api/gamification/servers
+#18 412.5 ├ ƒ /api/gamification/stream
+#18 412.5 ├ ƒ /api/gamification/transfer
+#18 412.5 ├ ƒ /api/github-skills
+#18 412.5 ├ ƒ /api/guardrails
+#18 412.5 ├ ƒ /api/guardrails/test
+#18 412.5 ├ ƒ /api/headroom/start
+#18 412.5 ├ ƒ /api/headroom/status
+#18 412.5 ├ ƒ /api/headroom/stop
+#18 412.5 ├ ƒ /api/health
+#18 412.5 ├ ƒ /api/health/degradation
+#18 412.5 ├ ƒ /api/health/ping
+#18 412.5 ├ ƒ /api/init
+#18 412.5 ├ ƒ /api/intelligence/sync
+#18 412.5 ├ ƒ /api/internal/codex-responses-ws
+#18 412.5 ├ ƒ /api/issue-agent/runs
+#18 412.5 ├ ƒ /api/jobs
+#18 412.5 ├ ƒ /api/jobs/[id]/disable
+#18 412.5 ├ ƒ /api/jobs/[id]/enable
+#18 412.5 ├ ƒ /api/jobs/[id]/run-now
+#18 412.5 ├ ƒ /api/jobs/[id]/runs
+#18 412.5 ├ ƒ /api/keys
+#18 412.5 ├ ƒ /api/keys/[id]
+#18 412.5 ├ ƒ /api/keys/[id]/access
+#18 412.5 ├ ƒ /api/keys/[id]/devices
+#18 412.5 ├ ƒ /api/keys/[id]/regenerate
+#18 412.5 ├ ƒ /api/keys/[id]/reveal
+#18 412.5 ├ ƒ /api/keys/[id]/usage-limits
+#18 412.5 ├ ƒ /api/keys/groups
+#18 412.5 ├ ƒ /api/keys/groups/[id]
+#18 412.5 ├ ƒ /api/keys/groups/[id]/keys
+#18 412.5 ├ ƒ /api/keys/groups/[id]/permissions
+#18 412.5 ├ ƒ /api/local/redis/start
+#18 412.5 ├ ƒ /api/local/redis/status
+#18 412.5 ├ ƒ /api/local/redis/stop
+#18 412.5 ├ ƒ /api/log-export/destinations
+#18 412.5 ├ ƒ /api/log-export/destinations/[id]
+#18 412.5 ├ ƒ /api/log-export/destinations/[id]/run
+#18 412.5 ├ ƒ /api/log-export/destinations/[id]/test
+#18 412.5 ├ ƒ /api/log-export/status
+#18 412.5 ├ ƒ /api/log-export/types
+#18 412.5 ├ ƒ /api/logs/[id]
+#18 412.5 ├ ƒ /api/logs/console
+#18 412.5 ├ ƒ /api/logs/detail
+#18 412.5 ├ ƒ /api/logs/export
+#18 412.5 ├ ƒ /api/mcp/audit
+#18 412.5 ├ ƒ /api/mcp/audit/stats
+#18 412.5 ├ ƒ /api/mcp/restart
+#18 412.5 ├ ƒ /api/mcp/sse
+#18 412.5 ├ ƒ /api/mcp/status
+#18 412.5 ├ ƒ /api/mcp/stream
+#18 412.5 ├ ƒ /api/mcp/tools
+#18 412.5 ├ ƒ /api/memory
+#18 412.5 ├ ƒ /api/memory/[id]
+#18 412.5 ├ ƒ /api/memory/embedding-providers
+#18 412.5 ├ ƒ /api/memory/engine-status
+#18 412.5 ├ ƒ /api/memory/health
+#18 412.5 ├ ƒ /api/memory/reindex
+#18 412.5 ├ ƒ /api/memory/rerank-providers
+#18 412.5 ├ ƒ /api/memory/retrieve-preview
+#18 412.5 ├ ƒ /api/memory/summarize
+#18 412.5 ├ ƒ /api/middleware/hooks
+#18 412.5 ├ ƒ /api/middleware/hooks/[name]
+#18 412.5 ├ ƒ /api/modality-bridge/stats
+#18 412.5 ├ ƒ /api/modality-bridge/video/drilldown
+#18 412.5 ├ ƒ /api/modality-bridge/video/extract
+#18 412.5 ├ ƒ /api/modality-bridge/video/runtime
+#18 412.5 ├ ƒ /api/model-capability-overrides
+#18 412.5 ├ ƒ /api/model-combo-mappings
+#18 412.5 ├ ƒ /api/model-combo-mappings/[id]
+#18 412.5 ├ ƒ /api/models
+#18 412.5 ├ ƒ /api/models/alias
+#18 412.5 ├ ƒ /api/models/catalog
+#18 412.5 ├ ƒ /api/models/openrouter-catalog
+#18 412.5 ├ ƒ /api/models/test
+#18 412.5 ├ ƒ /api/models/test-all
+#18 412.5 ├ ƒ /api/monitoring/compression
+#18 412.5 ├ ƒ /api/monitoring/health
+#18 412.5 ├ ƒ /api/monitoring/model-health
+#18 412.5 ├ ƒ /api/network/info
+#18 412.5 ├ ƒ /api/oauth/[provider]/[action]
+#18 412.5 ├ ƒ /api/oauth/[provider]/import-export
+#18 412.5 ├ ƒ /api/oauth/[provider]/paste-credentials
+#18 412.5 ├ ƒ /api/oauth/cliproxy-import
+#18 412.5 ├ ƒ /api/oauth/codex/import
+#18 412.5 ├ ƒ /api/oauth/codex/import-token
+#18 412.5 ├ ƒ /api/oauth/cursor/auto-import
+#18 412.5 ├ ƒ /api/oauth/cursor/import
+#18 412.5 ├ ƒ /api/oauth/cursor/login/cancel
+#18 412.5 ├ ƒ /api/oauth/cursor/login/poll
+#18 412.5 ├ ƒ /api/oauth/cursor/login/start
+#18 412.5 ├ ƒ /api/oauth/kiro/api-key
+#18 412.5 ├ ƒ /api/oauth/kiro/auto-import
+#18 412.5 ├ ƒ /api/oauth/kiro/import
+#18 412.5 ├ ƒ /api/oauth/kiro/social-authorize
+#18 412.5 ├ ƒ /api/oauth/kiro/social-exchange
+#18 412.5 ├ ƒ /api/oauth/trae/authorize-state
+#18 412.5 ├ ƒ /api/oauth/trae/import
+#18 412.5 ├ ƒ /api/omniroute/route/preview
+#18 412.5 ├ ƒ /api/omniroute/status
+#18 412.5 ├ ƒ /api/openapi/spec
+#18 412.5 ├ ƒ /api/openapi/try
+#18 412.5 ├ ƒ /api/playground/improve-prompt
+#18 412.5 ├ ƒ /api/playground/presets
+#18 412.5 ├ ƒ /api/playground/presets/[id]
+#18 412.5 ├ ƒ /api/playground/simulate-route
+#18 412.5 ├ ƒ /api/plugins
+#18 412.5 ├ ƒ /api/plugins/[name]
+#18 412.5 ├ ƒ /api/plugins/[name]/activate
+#18 412.5 ├ ƒ /api/plugins/[name]/config
+#18 412.5 ├ ƒ /api/plugins/[name]/deactivate
+#18 412.5 ├ ƒ /api/plugins/marketplace
+#18 412.5 ├ ƒ /api/plugins/marketplace/install
+#18 412.5 ├ ƒ /api/plugins/scan
+#18 412.5 ├ ƒ /api/policies
+#18 412.5 ├ ƒ /api/pricing
+#18 412.5 ├ ƒ /api/pricing/defaults
+#18 412.5 ├ ƒ /api/pricing/models
+#18 412.5 ├ ƒ /api/pricing/sync
+#18 412.5 ├ ƒ /api/pricing/unpriced-usage
+#18 412.5 ├ ƒ /api/provider-metrics
+#18 412.5 ├ ƒ /api/provider-models
+#18 412.5 ├ ƒ /api/provider-models/validate-and-add
+#18 412.5 ├ ƒ /api/provider-nodes
+#18 412.5 ├ ƒ /api/provider-nodes/[id]
+#18 412.5 ├ ƒ /api/provider-nodes/validate
+#18 412.5 ├ ƒ /api/provider-stats
+#18 412.5 ├ ƒ /api/providers
+#18 412.5 ├ ƒ /api/providers/[id]
+#18 412.5 ├ ƒ /api/providers/[id]/cc-alias
+#18 412.5 ├ ƒ /api/providers/[id]/chatgpt-web-codex-doctor
+#18 412.5 ├ ƒ /api/providers/[id]/claude-auth/apply-local
+#18 412.5 ├ ƒ /api/providers/[id]/claude-auth/export
+#18 412.5 ├ ƒ /api/providers/[id]/codex-auth/apply-local
+#18 412.5 ├ ƒ /api/providers/[id]/codex-auth/export
+#18 412.5 ├ ƒ /api/providers/[id]/interception-rules
+#18 412.5 ├ ƒ /api/providers/[id]/login
+#18 412.5 ├ ƒ /api/providers/[id]/models
+#18 412.5 ├ ƒ /api/providers/[id]/param-filters
+#18 412.5 ├ ƒ /api/providers/[id]/ping
+#18 412.5 ├ ƒ /api/providers/[id]/refresh
+#18 412.5 ├ ƒ /api/providers/[id]/refresh-cursor
+#18 412.5 ├ ƒ /api/providers/[id]/refresh-token
+#18 412.5 ├ ƒ /api/providers/[id]/sync-models
+#18 412.5 ├ ƒ /api/providers/[id]/test
+#18 412.5 ├ ƒ /api/providers/[id]/test-message
+#18 412.5 ├ ƒ /api/providers/agy-auth/apply-local
+#18 412.5 ├ ƒ /api/providers/agy-auth/import
+#18 412.5 ├ ƒ /api/providers/agy-auth/import-bulk
+#18 412.5 ├ ƒ /api/providers/agy-auth/zip-extract
+#18 412.5 ├ ƒ /api/providers/bulk
+#18 412.5 ├ ƒ /api/providers/bulk-web-session
+#18 412.5 ├ ƒ /api/providers/claude-auth/import
+#18 412.5 ├ ƒ /api/providers/claude-auth/import-bulk
+#18 412.5 ├ ƒ /api/providers/claude-auth/zip-extract
+#18 412.5 ├ ƒ /api/providers/client
+#18 412.5 ├ ƒ /api/providers/codex-auth/import
+#18 412.5 ├ ƒ /api/providers/codex-auth/import-bulk
+#18 412.5 ├ ƒ /api/providers/codex-auth/zip-extract
+#18 412.5 ├ ƒ /api/providers/codex-cooldown
+#18 412.5 ├ ƒ /api/providers/command-code/auth/apply
+#18 412.5 ├ ƒ /api/providers/command-code/auth/callback
+#18 412.5 ├ ƒ /api/providers/command-code/auth/start
+#18 412.5 ├ ƒ /api/providers/command-code/auth/status
+#18 412.5 ├ ƒ /api/providers/cursor/agent-availability
+#18 412.5 ├ ƒ /api/providers/deprecated
+#18 412.5 ├ ƒ /api/providers/devin-cli-agentic/auth-status
+#18 412.5 ├ ƒ /api/providers/expiration
+#18 412.5 ├ ƒ /api/providers/free-onboarding
+#18 412.5 ├ ƒ /api/providers/health-autopilot
+#18 412.5 ├ ƒ /api/providers/health-autopilot/actions
+#18 412.5 ├ ƒ /api/providers/health-matrix
+#18 412.5 ├ ƒ /api/providers/import
+#18 412.5 ├ ƒ /api/providers/openrouter-stats
+#18 412.5 ├ ƒ /api/providers/quota-windows
+#18 412.5 ├ ƒ /api/providers/test-batch
+#18 412.5 ├ ƒ /api/providers/validate
+#18 412.5 ├ ƒ /api/providers/volcengine-plan/connect
+#18 412.5 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/cancel
+#18 412.5 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/code
+#18 412.5 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/identity
+#18 412.5 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/resend
+#18 412.5 ├ ƒ /api/providers/volcengine-plan/connect/[sessionId]/status
+#18 412.5 ├ ƒ /api/providers/web-session-contract
+#18 412.5 ├ ƒ /api/providers/zed/discover
+#18 412.5 ├ ƒ /api/providers/zed/import
+#18 412.5 ├ ƒ /api/providers/zed/manual-import
+#18 412.5 ├ ƒ /api/proxy-fallback/test
+#18 412.5 ├ ƒ /api/quota/groups
+#18 412.5 ├ ƒ /api/quota/groups/[id]
+#18 412.5 ├ ƒ /api/quota/keys/[id]/models
+#18 412.5 ├ ƒ /api/quota/plans
+#18 412.5 ├ ƒ /api/quota/plans/[connectionId]
+#18 412.5 ├ ƒ /api/quota/pools
+#18 412.5 ├ ƒ /api/quota/pools/[id]
+#18 412.5 ├ ƒ /api/quota/pools/[id]/log
+#18 412.5 ├ ƒ /api/quota/pools/[id]/schedules
+#18 412.5 ├ ƒ /api/quota/pools/[id]/usage
+#18 412.5 ├ ƒ /api/quota/preview
+#18 412.5 ├ ƒ /api/radar/catalog
+#18 412.5 ├ ƒ /api/radar/intel
+#18 412.5 ├ ƒ /api/radar/intel/sync
+#18 412.5 ├ ƒ /api/radar/local-model-state
+#18 412.5 ├ ƒ /api/radar/offers
+#18 412.5 ├ ƒ /api/radar/offers/sync
+#18 412.5 ├ ƒ /api/radar/referrals
+#18 412.5 ├ ƒ /api/radar/settings
+#18 412.5 ├ ƒ /api/radar/status
+#18 412.5 ├ ƒ /api/radar/sync
+#18 412.5 ├ ƒ /api/radar/sync-all
+#18 412.5 ├ ƒ /api/rate-limit
+#18 412.5 ├ ƒ /api/rate-limits
+#18 412.5 ├ ƒ /api/relay/tokens
+#18 412.5 ├ ƒ /api/relay/tokens/[id]
+#18 412.5 ├ ƒ /api/resilience
+#18 412.5 ├ ƒ /api/resilience/connections
+#18 412.5 ├ ƒ /api/resilience/cooldowns
+#18 412.5 ├ ƒ /api/resilience/model-cooldowns
+#18 412.5 ├ ƒ /api/resilience/reset
+#18 412.5 ├ ƒ /api/restart
+#18 412.5 ├ ƒ /api/routing/decisions/[requestId]
+#18 412.5 ├ ƒ /api/search/providers
+#18 412.5 ├ ƒ /api/search/stats
+#18 412.5 ├ ƒ /api/services/[name]/logs
+#18 412.5 ├ ƒ /api/services/9router/auto-restart-adopted
+#18 412.5 ├ ƒ /api/services/9router/auto-start
+#18 412.5 ├ ƒ /api/services/9router/install
+#18 412.5 ├ ƒ /api/services/9router/models
+#18 412.5 ├ ƒ /api/services/9router/provider-expose
+#18 412.5 ├ ƒ /api/services/9router/restart
+#18 412.5 ├ ƒ /api/services/9router/rotate-key
+#18 412.5 ├ ƒ /api/services/9router/start
+#18 412.5 ├ ƒ /api/services/9router/status
+#18 412.5 ├ ƒ /api/services/9router/stop
+#18 412.5 ├ ƒ /api/services/9router/update
+#18 412.5 ├ ƒ /api/services/bifrost/auto-restart-adopted
+#18 412.5 ├ ƒ /api/services/bifrost/auto-start
+#18 412.5 ├ ƒ /api/services/bifrost/install
+#18 412.5 ├ ƒ /api/services/bifrost/restart
+#18 412.5 ├ ƒ /api/services/bifrost/start
+#18 412.5 ├ ƒ /api/services/bifrost/status
+#18 412.5 ├ ƒ /api/services/bifrost/stop
+#18 412.5 ├ ƒ /api/services/bifrost/update
+#18 412.5 ├ ƒ /api/services/cliproxy/accounts
+#18 412.5 ├ ƒ /api/services/cliproxy/auto-restart-adopted
+#18 412.5 ├ ƒ /api/services/cliproxy/auto-start
+#18 412.5 ├ ƒ /api/services/cliproxy/install
+#18 412.5 ├ ƒ /api/services/cliproxy/provider-expose
+#18 412.5 ├ ƒ /api/services/cliproxy/restart
+#18 412.5 ├ ƒ /api/services/cliproxy/start
+#18 412.5 ├ ƒ /api/services/cliproxy/status
+#18 412.5 ├ ƒ /api/services/cliproxy/stop
+#18 412.5 ├ ƒ /api/services/cliproxy/update
+#18 412.5 ├ ƒ /api/services/dario/admin/accounts
+#18 412.5 ├ ƒ /api/services/dario/admin/import-from-omniroute
+#18 412.5 ├ ƒ /api/services/dario/admin/login-complete
+#18 412.5 ├ ƒ /api/services/dario/admin/login-start
+#18 412.5 ├ ƒ /api/services/dario/auto-restart-adopted
+#18 412.5 ├ ƒ /api/services/dario/auto-start
+#18 412.5 ├ ƒ /api/services/dario/install
+#18 412.5 ├ ƒ /api/services/dario/restart
+#18 412.5 ├ ƒ /api/services/dario/start
+#18 412.5 ├ ƒ /api/services/dario/status
+#18 412.5 ├ ƒ /api/services/dario/stop
+#18 412.5 ├ ƒ /api/services/dario/update
+#18 412.5 ├ ƒ /api/services/llmlingua/auto-restart-adopted
+#18 412.5 ├ ƒ /api/services/llmlingua/auto-start
+#18 412.5 ├ ƒ /api/services/llmlingua/install
+#18 412.5 ├ ƒ /api/services/llmlingua/restart
+#18 412.5 ├ ƒ /api/services/llmlingua/start
+#18 412.5 ├ ƒ /api/services/llmlingua/status
+#18 412.5 ├ ƒ /api/services/llmlingua/stop
+#18 412.5 ├ ƒ /api/services/llmlingua/update
+#18 412.5 ├ ƒ /api/services/mux/auto-restart-adopted
+#18 412.5 ├ ƒ /api/services/mux/auto-start
+#18 412.5 ├ ƒ /api/services/mux/install
+#18 412.5 ├ ƒ /api/services/mux/restart
+#18 412.5 ├ ƒ /api/services/mux/start
+#18 412.5 ├ ƒ /api/services/mux/status
+#18 412.5 ├ ƒ /api/services/mux/stop
+#18 412.5 ├ ƒ /api/services/mux/update
+#18 412.5 ├ ƒ /api/services/openwa/auto-restart-adopted
+#18 412.5 ├ ƒ /api/services/openwa/auto-start
+#18 412.5 ├ ƒ /api/services/openwa/install
+#18 412.5 ├ ƒ /api/services/openwa/restart
+#18 412.5 ├ ƒ /api/services/openwa/start
+#18 412.5 ├ ƒ /api/services/openwa/status
+#18 412.5 ├ ƒ /api/services/openwa/stop
+#18 412.5 ├ ƒ /api/services/openwa/update
+#18 412.5 ├ ƒ /api/services/singbox/auto-restart-adopted
+#18 412.5 ├ ƒ /api/services/singbox/auto-start
+#18 412.5 ├ ƒ /api/services/singbox/install
+#18 412.5 ├ ƒ /api/services/singbox/restart
+#18 412.5 ├ ƒ /api/services/singbox/start
+#18 412.5 ├ ƒ /api/services/singbox/status
+#18 412.5 ├ ƒ /api/services/singbox/stop
+#18 412.5 ├ ƒ /api/services/singbox/update
+#18 412.5 ├ ƒ /api/session-pools
+#18 412.5 ├ ƒ /api/session-pools/[provider]
+#18 412.5 ├ ƒ /api/sessions
+#18 412.5 ├ ƒ /api/settings
+#18 412.5 ├ ƒ /api/settings/authz-inventory
+#18 412.5 ├ ƒ /api/settings/auto-disable-accounts
+#18 412.5 ├ ƒ /api/settings/background-degradation
+#18 412.5 ├ ƒ /api/settings/cache-config
+#18 412.5 ├ ƒ /api/settings/cache-config/embedding-options
+#18 412.5 ├ ƒ /api/settings/cache-config/test-embedding
+#18 412.5 ├ ƒ /api/settings/cache-metrics
+#18 412.5 ├ ƒ /api/settings/cc-discovery-metrics
+#18 412.5 ├ ƒ /api/settings/cli-versions
+#18 412.5 ├ ƒ /api/settings/codex-wakeups
+#18 412.5 ├ ƒ /api/settings/combo-defaults
+#18 412.5 ├ ƒ /api/settings/compression
+#18 412.5 ├ ƒ /api/settings/compression/mcp-accessibility
+#18 412.5 ├ ƒ /api/settings/compression/rules
+#18 412.5 ├ ƒ /api/settings/compression/run-telemetry
+#18 412.5 ├ ƒ /api/settings/database
+#18 412.5 ├ ƒ /api/settings/database/integrity-check
+#18 412.5 ├ ƒ /api/settings/database/refresh-stats
+#18 412.5 ├ ƒ /api/settings/database/vacuum
+#18 412.5 ├ ƒ /api/settings/export-json
+#18 412.5 ├ ƒ /api/settings/favicon
+#18 412.5 ├ ƒ /api/settings/feature-flags
+#18 412.5 ├ ƒ /api/settings/free-proxies
+#18 412.5 ├ ƒ /api/settings/free-proxies/[id]/add-to-pool
+#18 412.5 ├ ƒ /api/settings/free-proxies/bulk-add-to-pool
+#18 412.5 ├ ƒ /api/settings/free-proxies/stats
+#18 412.5 ├ ƒ /api/settings/free-proxies/sync
+#18 412.5 ├ ƒ /api/settings/import-json
+#18 412.5 ├ ƒ /api/settings/ip-filter
+#18 412.5 ├ ƒ /api/settings/lkgp-cache
+#18 412.5 ├ ƒ /api/settings/local-corpus
+#18 412.5 ├ ƒ /api/settings/memory
+#18 412.5 ├ ƒ /api/settings/mitm
+#18 412.5 ├ ƒ /api/settings/model-aliases
+#18 412.5 ├ ƒ /api/settings/models-dev
+#18 412.5 ├ ƒ /api/settings/notion
+#18 412.5 ├ ƒ /api/settings/obsidian
+#18 412.5 ├ ƒ /api/settings/obsidian/webdav
+#18 412.5 ├ ƒ /api/settings/oneproxy
+#18 412.5 ├ ƒ /api/settings/oneproxy/rotate
+#18 412.5 ├ ƒ /api/settings/payload-rules
+#18 412.5 ├ ƒ /api/settings/pii
+#18 412.5 ├ ƒ /api/settings/pii/test
+#18 412.5 ├ ƒ /api/settings/proxies
+#18 412.5 ├ ƒ /api/settings/proxies/[id]/repair-relay
+#18 412.5 ├ ƒ /api/settings/proxies/assignments
+#18 412.5 ├ ƒ /api/settings/proxies/auto-test
+#18 412.5 ├ ƒ /api/settings/proxies/batch-activate
+#18 412.5 ├ ƒ /api/settings/proxies/batch-delete
+#18 412.5 ├ ƒ /api/settings/proxies/bulk-assign
+#18 412.5 ├ ƒ /api/settings/proxies/bulk-import
+#18 412.5 ├ ƒ /api/settings/proxies/egress
+#18 412.5 ├ ƒ /api/settings/proxies/health
+#18 412.5 ├ ƒ /api/settings/proxies/migrate
+#18 412.5 ├ ƒ /api/settings/proxies/operator-egress
+#18 412.5 ├ ƒ /api/settings/proxies/pool
+#18 412.5 ├ ƒ /api/settings/proxies/pool/egress-observation
+#18 412.5 ├ ƒ /api/settings/proxies/pool/member-egress
+#18 412.5 ├ ƒ /api/settings/proxies/pool/uniform-egress
+#18 412.5 ├ ƒ /api/settings/proxy
+#18 412.5 ├ ƒ /api/settings/proxy/cloudflare-deploy
+#18 412.5 ├ ƒ /api/settings/proxy/deno-deploy
+#18 412.5 ├ ƒ /api/settings/proxy/test
+#18 412.5 ├ ƒ /api/settings/proxy/vercel-deploy
+#18 412.5 ├ ƒ /api/settings/purge-call-logs
+#18 412.5 ├ ƒ /api/settings/purge-detailed-logs
+#18 412.5 ├ ƒ /api/settings/purge-logs
+#18 412.5 ├ ƒ /api/settings/purge-quota-snapshots
+#18 412.5 ├ ƒ /api/settings/purge-request-history
+#18 412.5 ├ ƒ /api/settings/purge-usage-history
+#18 412.5 ├ ƒ /api/settings/qdrant
+#18 412.5 ├ ƒ /api/settings/qdrant/cleanup
+#18 412.5 ├ ƒ /api/settings/qdrant/embedding-models
+#18 412.5 ├ ƒ /api/settings/qdrant/health
+#18 412.5 ├ ƒ /api/settings/qdrant/search
+#18 412.5 ├ ƒ /api/settings/quota-store
+#18 412.5 ├ ƒ /api/settings/quota/state
+#18 412.5 ├ ƒ /api/settings/reasoning-routing-rules
+#18 412.5 ├ ƒ /api/settings/reasoning-routing-rules/[id]
+#18 412.5 ├ ƒ /api/settings/reasoning-routing-rules/simulate
+#18 412.5 ├ ƒ /api/settings/require-login
+#18 412.5 ├ ƒ /api/settings/system-prompt
+#18 412.5 ├ ƒ /api/settings/task-routing
+#18 412.5 ├ ƒ /api/settings/thinking-budget
+#18 412.5 ├ ƒ /api/settings/tier-config
+#18 412.5 ├ ƒ /api/settings/transfer/catalog
+#18 412.5 ├ ƒ /api/settings/transfer/export
+#18 412.5 ├ ƒ /api/settings/transfer/import
+#18 412.5 ├ ƒ /api/settings/transfer/preview
+#18 412.5 ├ ƒ /api/shutdown
+#18 412.5 ├ ƒ /api/skills
+#18 412.5 ├ ƒ /api/skills/[id]
+#18 412.5 ├ ƒ /api/skills/collect/chaos
+#18 412.5 ├ ƒ /api/skills/collect/detect
+#18 412.5 ├ ƒ /api/skills/collect/install
+#18 412.5 ├ ƒ /api/skills/executions
+#18 412.5 ├ ƒ /api/skills/install
+#18 412.5 ├ ƒ /api/skills/marketplace
+#18 412.5 ├ ƒ /api/skills/marketplace/install
+#18 412.5 ├ ƒ /api/skills/skillssh
+#18 412.5 ├ ƒ /api/skills/skillssh/install
+#18 412.5 ├ ƒ /api/storage/health
+#18 412.5 ├ ƒ /api/sync/bundle
+#18 412.5 ├ ƒ /api/sync/cloud
+#18 412.5 ├ ƒ /api/sync/initialize
+#18 412.5 ├ ƒ /api/sync/tokens
+#18 412.5 ├ ƒ /api/sync/tokens/[id]
+#18 412.5 ├ ƒ /api/synced-available-models
+#18 412.5 ├ ƒ /api/system/env/repair
+#18 412.5 ├ ƒ /api/system/metrics
+#18 412.5 ├ ƒ /api/system/version
+#18 412.5 ├ ƒ /api/tags
+#18 412.5 ├ ƒ /api/teams
+#18 412.5 ├ ƒ /api/teams/[id]
+#18 412.5 ├ ƒ /api/teams/[id]/members
+#18 412.5 ├ ƒ /api/teams/[id]/usage
+#18 412.5 ├ ƒ /api/telegram/update
+#18 412.5 ├ ƒ /api/telemetry/summary
+#18 412.5 ├ ƒ /api/token-health
+#18 412.5 ├ ƒ /api/tools/agent-bridge/agents
+#18 412.5 ├ ƒ /api/tools/agent-bridge/agents/[id]
+#18 412.5 ├ ƒ /api/tools/agent-bridge/agents/[id]/detect
+#18 412.5 ├ ƒ /api/tools/agent-bridge/agents/[id]/detected-models
+#18 412.5 ├ ƒ /api/tools/agent-bridge/agents/[id]/dns
+#18 412.5 ├ ƒ /api/tools/agent-bridge/agents/[id]/mappings
+#18 412.5 ├ ƒ /api/tools/agent-bridge/agents/[id]/reset
+#18 412.5 ├ ƒ /api/tools/agent-bridge/bypass
+#18 412.5 ├ ƒ /api/tools/agent-bridge/cert
+#18 412.5 ├ ƒ /api/tools/agent-bridge/cert/download
+#18 412.5 ├ ƒ /api/tools/agent-bridge/cert/regenerate
+#18 412.5 ├ ƒ /api/tools/agent-bridge/config
+#18 412.5 ├ ƒ /api/tools/agent-bridge/diagnose
+#18 412.5 ├ ƒ /api/tools/agent-bridge/repair
+#18 412.5 ├ ƒ /api/tools/agent-bridge/server
+#18 412.5 ├ ƒ /api/tools/agent-bridge/state
+#18 412.5 ├ ƒ /api/tools/agent-bridge/tproxy
+#18 412.5 ├ ƒ /api/tools/agent-bridge/upstream-ca
+#18 412.5 ├ ƒ /api/tools/agent-bridge/upstream-ca/test
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/capture-modes
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/capture-modes/http-proxy
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/capture-modes/system-proxy
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/export.har
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/hosts
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/hosts/[host]
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/internal/ingest
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/requests
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/requests/[id]
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/requests/[id]/annotation
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/requests/[id]/replay
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/sessions
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/sessions/[id]
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/sessions/[id]/export.har
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/sessions/[id]/requests
+#18 412.5 ├ ƒ /api/tools/traffic-inspector/ws
+#18 412.5 ├ ƒ /api/translator/detect
+#18 412.5 ├ ƒ /api/translator/history
+#18 412.5 ├ ƒ /api/translator/send
+#18 412.5 ├ ƒ /api/translator/transform-stream
+#18 412.5 ├ ƒ /api/translator/translate
+#18 412.5 ├ ƒ /api/tunnels/cloudflared
+#18 412.5 ├ ƒ /api/tunnels/ngrok
+#18 412.5 ├ ƒ /api/tunnels/tailscale
+#18 412.5 ├ ƒ /api/tunnels/tailscale/check
+#18 412.5 ├ ƒ /api/tunnels/tailscale/disable
+#18 412.5 ├ ƒ /api/tunnels/tailscale/enable
+#18 412.5 ├ ƒ /api/tunnels/tailscale/install
+#18 412.5 ├ ƒ /api/tunnels/tailscale/login
+#18 412.5 ├ ƒ /api/tunnels/tailscale/start-daemon
+#18 412.5 ├ ƒ /api/upstream-proxy/[providerId]
+#18 412.5 ├ ƒ /api/usage/[connectionId]
+#18 412.5 ├ ƒ /api/usage/analytics
+#18 412.5 ├ ƒ /api/usage/availability
+#18 412.5 ├ ƒ /api/usage/budget
+#18 412.5 ├ ƒ /api/usage/budget/bulk
+#18 412.5 ├ ƒ /api/usage/by-run
+#18 412.5 ├ ƒ /api/usage/cache-health
+#18 412.5 ├ ƒ /api/usage/call-logs
+#18 412.5 ├ ƒ /api/usage/call-logs/[id]
+#18 412.5 ├ ƒ /api/usage/call-logs/filters
+#18 412.5 ├ ƒ /api/usage/codex-reset-credit
+#18 412.5 ├ ƒ /api/usage/combo-forecast
+#18 412.5 ├ ƒ /api/usage/combo-health
+#18 412.5 ├ ƒ /api/usage/combo-health-autopilot
+#18 412.5 ├ ƒ /api/usage/combo-health-dashboard
+#18 412.5 ├ ƒ /api/usage/combo-scoring-inspector
+#18 412.5 ├ ƒ /api/usage/combo-trace/[id]
+#18 412.5 ├ ƒ /api/usage/glm-reset-card
+#18 412.5 ├ ƒ /api/usage/history
+#18 412.5 ├ ƒ /api/usage/key-quota
+#18 412.5 ├ ƒ /api/usage/logs
+#18 412.5 ├ ƒ /api/usage/model-latency-stats
+#18 412.5 ├ ƒ /api/usage/om-usage
+#18 412.5 ├ ƒ /api/usage/provider-limits
+#18 412.5 ├ ƒ /api/usage/provider-window-costs
+#18 412.5 ├ ƒ /api/usage/proxy-logs
+#18 412.5 ├ ƒ /api/usage/quota
+#18 412.5 ├ ƒ /api/usage/request-logs
+#18 412.5 ├ ƒ /api/usage/requests-by-provider-date
+#18 412.5 ├ ƒ /api/usage/route-explain/[id]
+#18 412.5 ├ ƒ /api/usage/token-limits
+#18 412.5 ├ ƒ /api/usage/utilization
+#18 412.5 ├ ƒ /api/v0/management/api-call
+#18 412.5 ├ ƒ /api/v0/management/auth-files
+#18 412.5 ├ ƒ /api/v0/management/reset-quota
+#18 412.5 ├ ƒ /api/v1
+#18 412.5 ├ ƒ /api/v1/[...omnirouteCatchAll]
+#18 412.5 ├ ƒ /api/v1/accounts/[id]/limits
+#18 412.5 ├ ƒ /api/v1/agents/credentials
+#18 412.5 ├ ƒ /api/v1/agents/health
+#18 412.5 ├ ƒ /api/v1/agents/tasks
+#18 412.5 ├ ƒ /api/v1/agents/tasks/[id]
+#18 412.5 ├ ƒ /api/v1/alpha/search
+#18 412.5 ├ ƒ /api/v1/antigravity
+#18 412.5 ├ ƒ /api/v1/api/chat
+#18 412.5 ├ ƒ /api/v1/audio/speech
+#18 412.5 ├ ƒ /api/v1/audio/transcriptions
+#18 412.5 ├ ƒ /api/v1/audio/translations
+#18 412.5 ├ ƒ /api/v1/auto-combo/[channel]/candidates
+#18 412.5 ├ ƒ /api/v1/batches
+#18 412.5 ├ ƒ /api/v1/batches/[id]
+#18 412.5 ├ ƒ /api/v1/batches/[id]/cancel
+#18 412.5 ├ ƒ /api/v1/batches/delete-completed
+#18 412.5 ├ ƒ /api/v1/chat/completions
+#18 412.5 ├ ƒ /api/v1/classify
+#18 412.5 ├ ƒ /api/v1/combos
+#18 412.5 ├ ƒ /api/v1/completions
+#18 412.5 ├ ƒ /api/v1/embeddings
+#18 412.5 ├ ƒ /api/v1/explain/routing
+#18 412.5 ├ ƒ /api/v1/files
+#18 412.5 ├ ƒ /api/v1/files/[id]
+#18 412.5 ├ ƒ /api/v1/files/[id]/content
+#18 412.5 ├ ƒ /api/v1/images/edits
+#18 412.5 ├ ƒ /api/v1/images/generations
+#18 412.5 ├ ƒ /api/v1/images/upscale
+#18 412.5 ├ ƒ /api/v1/issues/report
+#18 412.5 ├ ƒ /api/v1/management/proxies
+#18 412.5 ├ ƒ /api/v1/management/proxies/assignments
+#18 412.5 ├ ƒ /api/v1/management/proxies/bulk-assign
+#18 412.5 ├ ƒ /api/v1/management/proxies/health
+#18 412.5 ├ ƒ /api/v1/management/proxy-subscriptions
+#18 412.5 ├ ƒ /api/v1/management/proxy-subscriptions/[id]
+#18 412.5 ├ ƒ /api/v1/management/proxy-subscriptions/[id]/nodes
+#18 412.5 ├ ƒ /api/v1/management/proxy-subscriptions/[id]/refresh
+#18 412.5 ├ ƒ /api/v1/me/status
+#18 412.5 ├ ƒ /api/v1/media/[id]
+#18 412.5 ├ ƒ /api/v1/messages
+#18 412.5 ├ ƒ /api/v1/messages/count_tokens
+#18 412.5 ├ ƒ /api/v1/models
+#18 412.5 ├ ƒ /api/v1/models/[...model]
+#18 412.5 ├ ƒ /api/v1/models/health
+#18 412.5 ├ ƒ /api/v1/models/query
+#18 412.5 ├ ƒ /api/v1/moderations
+#18 412.5 ├ ƒ /api/v1/multimodal-embeddings
+#18 412.5 ├ ƒ /api/v1/muse-code/models
+#18 412.5 ├ ƒ /api/v1/music
+#18 412.5 ├ ƒ /api/v1/music/detailed
+#18 412.5 ├ ƒ /api/v1/music/detailed/stream
+#18 412.5 ├ ƒ /api/v1/music/generations
+#18 412.5 ├ ƒ /api/v1/music/plan
+#18 412.5 ├ ƒ /api/v1/music/stream
+#18 412.5 ├ ƒ /api/v1/ocr
+#18 412.5 ├ ƒ /api/v1/provider-plugin-manifest
+#18 412.5 ├ ƒ /api/v1/providers/[provider]/chat/completions
+#18 412.5 ├ ƒ /api/v1/providers/[provider]/embeddings
+#18 412.5 ├ ƒ /api/v1/providers/[provider]/images/generations
+#18 412.5 ├ ƒ /api/v1/providers/[provider]/limits
+#18 412.5 ├ ƒ /api/v1/providers/[provider]/models
+#18 412.5 ├ ƒ /api/v1/providers/[provider]/voices
+#18 412.5 ├ ƒ /api/v1/providers/[provider]/voices/[voiceId]
+#18 412.5 ├ ƒ /api/v1/providers/suggested-models
+#18 412.5 ├ ƒ /api/v1/quota-recoveries/[id]
+#18 412.5 ├ ƒ /api/v1/quotas/check
+#18 412.5 ├ ƒ /api/v1/registered-keys
+#18 412.5 ├ ƒ /api/v1/registered-keys/[id]
+#18 412.5 ├ ƒ /api/v1/registered-keys/[id]/revoke
+#18 412.5 ├ ƒ /api/v1/relay/chat/completions
+#18 412.5 ├ ƒ /api/v1/relay/chat/completions/bifrost
+#18 412.5 ├ ƒ /api/v1/rerank
+#18 412.5 ├ ƒ /api/v1/responses
+#18 412.5 ├ ƒ /api/v1/responses/[...path]
+#18 412.5 ├ ƒ /api/v1/responses/input_tokens
+#18 412.5 ├ ƒ /api/v1/search
+#18 412.5 ├ ƒ /api/v1/search/analytics
+#18 412.5 ├ ƒ /api/v1/segment
+#18 412.5 ├ ƒ /api/v1/session-leases
+#18 412.5 ├ ƒ /api/v1/sound-generation
+#18 412.5 ├ ƒ /api/v1/speech-to-text
+#18 412.5 ├ ƒ /api/v1/systemone
+#18 412.5 ├ ƒ /api/v1/text-to-speech/[voiceId]
+#18 412.5 ├ ƒ /api/v1/video-bridge/drilldown
+#18 412.5 ├ ƒ /api/v1/videos/generations
+#18 412.5 ├ ƒ /api/v1/voices
+#18 412.5 ├ ƒ /api/v1/vscode/[token]
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/api/chat
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/api/show
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/api/tags
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/api/version
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/chat/completions
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/combos
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/models
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/responses
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/v1/chat/completions
+#18 412.5 ├ ƒ /api/v1/vscode/[token]/v1/models
+#18 412.5 ├ ƒ /api/v1/vscode/combos/[token]/[[...slug]]
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/api/chat
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/api/show
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/api/tags
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/api/version
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/chat/completions
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/combos
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/models
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/responses
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/v1/chat/completions
+#18 412.5 ├ ƒ /api/v1/vscode/raw/[token]/v1/models
+#18 412.5 ├ ƒ /api/v1/web/fetch
+#18 412.5 ├ ƒ /api/v1/web/map
+#18 412.5 ├ ƒ /api/v1/ws
+#18 412.5 ├ ƒ /api/v1beta/models
+#18 412.5 ├ ƒ /api/v1beta/models/[...path]
+#18 412.5 ├ ƒ /api/version-manager/check-update
+#18 412.5 ├ ƒ /api/version-manager/install
+#18 412.5 ├ ƒ /api/version-manager/restart
+#18 412.5 ├ ƒ /api/version-manager/start
+#18 412.5 ├ ƒ /api/version-manager/status
+#18 412.5 ├ ƒ /api/version-manager/stop
+#18 412.5 ├ ƒ /api/vnc-session
+#18 412.5 ├ ƒ /api/vnc-session/[...params]
+#18 412.5 ├ ƒ /api/webhooks
+#18 412.5 ├ ƒ /api/webhooks/[id]
+#18 412.5 ├ ƒ /api/webhooks/[id]/deliveries
+#18 412.5 ├ ƒ /api/webhooks/[id]/test
+#18 412.5 ├ ƒ /api/webhooks/validate-url
+#18 412.5 ├ ƒ /auth/callback
+#18 412.5 ├ ƒ /authorize
+#18 412.5 ├ ƒ /callback
+#18 412.5 ├ ƒ /connect/codex/[token]
+#18 412.5 ├ ƒ /dashboard
+#18 412.5 ├ ƒ /dashboard/a2a
+#18 412.5 ├ ƒ /dashboard/acp-agents
+#18 412.5 ├ ƒ /dashboard/activity
+#18 412.5 ├ ƒ /dashboard/agent-skills
+#18 412.5 ├ ƒ /dashboard/analytics
+#18 412.5 ├ ƒ /dashboard/analytics/combo-health
+#18 412.5 ├ ƒ /dashboard/analytics/compression
+#18 412.5 ├ ƒ /dashboard/analytics/evals
+#18 412.5 ├ ƒ /dashboard/analytics/search
+#18 412.5 ├ ƒ /dashboard/analytics/utilization
+#18 412.5 ├ ƒ /dashboard/api-endpoints
+#18 412.5 ├ ƒ /dashboard/api-manager
+#18 412.5 ├ ƒ /dashboard/api-manager/[id]/access
+#18 412.5 ├ ƒ /dashboard/api-manager/routing
+#18 412.5 ├ ƒ /dashboard/audit
+#18 412.5 ├ ƒ /dashboard/audit/a2a
+#18 412.5 ├ ƒ /dashboard/audit/mcp
+#18 412.5 ├ ƒ /dashboard/auto-combo
+#18 412.5 ├ ƒ /dashboard/batch
+#18 412.5 ├ ƒ /dashboard/batch/files
+#18 412.5 ├ ƒ /dashboard/cache
+#18 412.5 ├ ƒ /dashboard/cache/media
+#18 412.5 ├ ƒ /dashboard/changelog
+#18 412.5 ├ ƒ /dashboard/chaos
+#18 412.5 ├ ƒ /dashboard/cli-agents
+#18 412.5 ├ ƒ /dashboard/cli-agents/[id]
+#18 412.5 ├ ƒ /dashboard/cli-code
+#18 412.5 ├ ƒ /dashboard/cli-code/[id]
+#18 412.5 ├ ƒ /dashboard/cloud-agents
+#18 412.5 ├ ƒ /dashboard/combos
+#18 412.5 ├ ƒ /dashboard/combos/[id]
+#18 412.5 ├ ƒ /dashboard/combos/live
+#18 412.5 ├ ƒ /dashboard/combos/playground
+#18 412.5 ├ ƒ /dashboard/compression
+#18 412.5 ├ ƒ /dashboard/compression/exclusions
+#18 412.5 ├ ƒ /dashboard/compression/live
+#18 412.5 ├ ƒ /dashboard/compression/studio
+#18 412.5 ├ ƒ /dashboard/conductor
+#18 412.5 ├ ƒ /dashboard/context
+#18 412.5 ├ ƒ /dashboard/context/aggressive
+#18 412.5 ├ ƒ /dashboard/context/caveman
+#18 412.5 ├ ƒ /dashboard/context/ccr
+#18 412.5 ├ ƒ /dashboard/context/combos
+#18 412.5 ├ ƒ /dashboard/context/headroom
+#18 412.5 ├ ƒ /dashboard/context/lite
+#18 412.5 ├ ƒ /dashboard/context/llmlingua
+#18 412.5 ├ ƒ /dashboard/context/omniglyph
+#18 412.5 ├ ƒ /dashboard/context/rtk
+#18 412.5 ├ ƒ /dashboard/context/session-dedup
+#18 412.5 ├ ƒ /dashboard/context/settings
+#18 412.5 ├ ƒ /dashboard/context/ultra
+#18 412.5 ├ ƒ /dashboard/conversations
+#18 412.5 ├ ƒ /dashboard/costs
+#18 412.5 ├ ƒ /dashboard/costs/budget
+#18 412.5 ├ ƒ /dashboard/costs/pricing
+#18 412.5 ├ ƒ /dashboard/costs/quota-share
+#18 412.5 ├ ƒ /dashboard/costs/teams
+#18 412.5 ├ ƒ /dashboard/discovery
+#18 412.5 ├ ƒ /dashboard/endpoint
+#18 412.5 ├ ƒ /dashboard/free-provider-rankings
+#18 412.5 ├ ƒ /dashboard/free-tiers
+#18 412.5 ├ ƒ /dashboard/gamification/admin
+#18 412.5 ├ ƒ /dashboard/health
+#18 412.5 ├ ƒ /dashboard/leaderboard
+#18 412.5 ├ ƒ /dashboard/limits
+#18 412.5 ├ ƒ /dashboard/log-export
+#18 412.5 ├ ƒ /dashboard/logs
+#18 412.5 ├ ƒ /dashboard/logs/activity
+#18 412.5 ├ ƒ /dashboard/logs/console
+#18 412.5 ├ ƒ /dashboard/logs/proxy
+#18 412.5 ├ ƒ /dashboard/logs/timeline
+#18 412.5 ├ ƒ /dashboard/mcp
+#18 412.5 ├ ƒ /dashboard/media-providers
+#18 412.5 ├ ƒ /dashboard/media-providers/[kind]
+#18 412.5 ├ ƒ /dashboard/media-providers/[kind]/[id]
+#18 412.5 ├ ƒ /dashboard/memory
+#18 412.5 ├ ƒ /dashboard/models
+#18 412.5 ├ ƒ /dashboard/omni-skills
+#18 412.5 ├ ƒ /dashboard/onboarding
+#18 412.5 ├ ƒ /dashboard/orchestration
+#18 412.5 ├ ƒ /dashboard/playground
+#18 412.5 ├ ƒ /dashboard/plugins
+#18 412.5 ├ ƒ /dashboard/plugins/[name]/config
+#18 412.5 ├ ƒ /dashboard/profile
+#18 412.5 ├ ƒ /dashboard/provider-stats
+#18 412.5 ├ ƒ /dashboard/providers
+#18 412.5 ├ ƒ /dashboard/providers/[id]
+#18 412.5 ├ ƒ /dashboard/providers/new
+#18 412.5 ├ ƒ /dashboard/providers/services
+#18 412.5 ├ ƒ /dashboard/providers/services/[name]/embed/[[...path]]
+#18 412.5 ├ ƒ /dashboard/quota
+#18 412.5 ├ ƒ /dashboard/radar
+#18 412.5 ├ ƒ /dashboard/radar/combos
+#18 412.5 ├ ƒ /dashboard/radar/intel
+#18 412.5 ├ ƒ /dashboard/radar/offers
+#18 412.5 ├ ƒ /dashboard/radar/setup
+#18 412.5 ├ ƒ /dashboard/relay
+#18 412.5 ├ ƒ /dashboard/resilience/connections
+#18 412.5 ├ ƒ /dashboard/resilience/cooldowns
+#18 412.5 ├ ƒ /dashboard/runtime
+#18 412.5 ├ ƒ /dashboard/search-tools
+#18 412.5 ├ ƒ /dashboard/settings
+#18 412.5 ├ ƒ /dashboard/settings/access-tokens
+#18 412.5 ├ ƒ /dashboard/settings/advanced
+#18 412.5 ├ ƒ /dashboard/settings/ai
+#18 412.5 ├ ƒ /dashboard/settings/appearance
+#18 412.5 ├ ƒ /dashboard/settings/cache
+#18 412.5 ├ ƒ /dashboard/settings/feature-flags
+#18 412.5 ├ ƒ /dashboard/settings/general
+#18 412.5 ├ ƒ /dashboard/settings/modality-bridge
+#18 412.5 ├ ƒ /dashboard/settings/pricing
+#18 412.5 ├ ƒ /dashboard/settings/resilience
+#18 412.5 ├ ƒ /dashboard/settings/routing
+#18 412.5 ├ ƒ /dashboard/settings/security
+#18 412.5 ├ ƒ /dashboard/settings/sidebar
+#18 412.5 ├ ƒ /dashboard/system/1proxy
+#18 412.5 ├ ƒ /dashboard/system/mitm-proxy
+#18 412.5 ├ ƒ /dashboard/system/proxy
+#18 412.5 ├ ƒ /dashboard/tokens
+#18 412.5 ├ ƒ /dashboard/tools/agent-bridge
+#18 412.5 ├ ƒ /dashboard/tools/traffic-inspector
+#18 412.5 ├ ƒ /dashboard/translator
+#18 412.5 ├ ƒ /dashboard/usage
+#18 412.5 ├ ƒ /dashboard/webhooks
+#18 412.5 ├ ƒ /docs
+#18 412.5 ├ ƒ /docs/[...slug]
+#18 412.5 ├ ƒ /docs/api-explorer
+#18 412.5 ├ ƒ /docs/api/search
+#18 412.5 ├ ƒ /forbidden
+#18 412.5 ├ ƒ /forgot-password
+#18 412.5 ├ ƒ /healthz
+#18 412.5 ├ ƒ /home
+#18 412.5 ├ ƒ /landing
+#18 412.5 ├ ƒ /livez
+#18 412.5 ├ ƒ /login
+#18 412.5 ├ ƒ /maintenance
+#18 412.5 ├ ○ /manifest.webmanifest
+#18 412.5 ├ ƒ /miniapp
+#18 412.5 ├ ƒ /offline
+#18 412.5 ├ ƒ /privacy
+#18 412.5 ├ ƒ /readyz
+#18 412.5 ├ ƒ /status
+#18 412.5 └ ƒ /terms
+#18 412.5 
+#18 412.5 
+#18 412.5 ƒ Proxy (Middleware)
+#18 412.5 
+#18 412.5 ○  (Static)   prerendered as static content
+#18 412.5 ƒ  (Dynamic)  server-rendered on demand
+#18 412.5 
+#18 413.2 [build-next-isolated] Copied docs/ to standalone output
+#18 413.7 npm warn Unknown env config "onnxruntime-node-install". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+#18 413.7 npm warn Unknown project config "onnxruntime-node-install". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#18 413.7 npm notice run omniroute@3.8.53 npx
+#18 413.7 npm notice run 'node-gyp' rebuild
+#18 413.7 gyp info it worked if it ends with ok
+#18 413.7 gyp info using node-gyp@12.4.0
+#18 413.7 gyp info using node@26.12.1 | linux | x64
+#18 413.8 gyp info find Python using Python version 3.13.5 found at "/usr/bin/python3"
+#18 413.9 
+#18 413.9 gyp info spawn /usr/bin/python3
+#18 413.9 gyp info spawn args [
+#18 413.9 gyp info spawn args '/app/node_modules/node-gyp/gyp/gyp_main.py',
+#18 413.9 gyp info spawn args 'binding.gyp',
+#18 413.9 gyp info spawn args '-f',
+#18 413.9 gyp info spawn args 'make',
+#18 413.9 gyp info spawn args '-I',
+#18 413.9 gyp info spawn args '/app/src/mitm/tproxy/native/build/config.gypi',
+#18 413.9 gyp info spawn args '-I',
+#18 413.9 gyp info spawn args '/app/node_modules/node-gyp/addon.gypi',
+#18 413.9 gyp info spawn args '-I',
+#18 413.9 gyp info spawn args '/root/.cache/node-gyp/26.12.1/include/node/common.gypi',
+#18 413.9 gyp info spawn args '-Dlibrary=shared_library',
+#18 413.9 gyp info spawn args '-Dvisibility=default',
+#18 413.9 gyp info spawn args '-Dnode_root_dir=/root/.cache/node-gyp/26.12.1',
+#18 413.9 gyp info spawn args '-Dnode_gyp_dir=/app/node_modules/node-gyp',
+#18 413.9 gyp info spawn args '-Dnode_lib_file=/root/.cache/node-gyp/26.12.1/<(target_arch)/node.lib',
+#18 413.9 gyp info spawn args '-Dmodule_root_dir=/app/src/mitm/tproxy/native',
+#18 413.9 gyp info spawn args '-Dnode_engine=v8',
+#18 413.9 gyp info spawn args '--depth=.',
+#18 413.9 gyp info spawn args '--no-parallel',
+#18 413.9 gyp info spawn args '--generator-output',
+#18 413.9 gyp info spawn args 'build',
+#18 413.9 gyp info spawn args '-Goutput_dir=.'
+#18 413.9 gyp info spawn args ]
+#18 414.1 gyp info spawn make
+#18 414.1 gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+#18 414.1 make: Entering directory '/app/src/mitm/tproxy/native/build'
+#18 414.1   CC(target) Release/obj.target/transparent/transparent.o
+#18 414.3   SOLINK_MODULE(target) Release/obj.target/transparent.node
+#18 414.4   COPY Release/transparent.node
+#18 414.4 make: Leaving directory '/app/src/mitm/tproxy/native/build'
+#18 414.4 gyp info ok 
+#18 414.4 [build-next-isolated] Built TPROXY native addon (transparent.node)
+#18 414.4 [build-next-isolated] Assembling standalone bundle (static + public + natives + extras)...
+#18 414.4 [assembleStandalone] Removed 'type':'module' from standalone package.json (server.js is CJS)
+#18 415.5 [assembleStandalone] Copied native asset: better-sqlite3 native binary
+#18 415.5 [assembleStandalone] Copied native asset: better-sqlite3 prebuilt native binaries
+#18 415.8 [assembleStandalone] Copied native asset: onnxruntime-node native binaries (libonnxruntime .so + .node addon)
+#18 415.8 [assembleStandalone] Copied native asset: TPROXY transparent-socket addon (Linux-only, opt-in)
+#18 415.8 [assembleStandalone] Synced module: tsx CLI loader
+#18 415.8 [assembleStandalone] Synced module: esbuild CLI compiler
+#18 415.9 [assembleStandalone] Synced module: esbuild platform binaries
+#18 415.9 [assembleStandalone] Synced module: wreq-js TLS runtime
+#18 415.9 [assembleStandalone] Synced module: @wreq-js/binding-linux-x64-gnu native binding
+#18 415.9 [assembleStandalone] Synced module: wreq-js native provenance manifest
+#18 415.9 [assembleStandalone] Synced module: wreq-js Rust license inventory
+#18 415.9 [assembleStandalone] Synced module: wreq-js Rust/native notice bundle
+#18 416.0 [assembleStandalone] Synced module: @swc/helpers
+#18 416.0 [assembleStandalone] Synced module: pino-abstract-transport
+#18 416.0 [assembleStandalone] Synced module: pino-pretty
+#18 416.0 [assembleStandalone] Synced module: split2
+#18 416.0 [assembleStandalone] Synced module: compression worker external: uuid
+#18 416.0 [assembleStandalone] Synced module: compression worker external: @toon-format/toon
+#18 416.1 [assembleStandalone] Synced module: compression worker external: omniglyph
+#18 416.5 [assembleStandalone] Synced module: compression worker external: gpt-tokenizer
+#18 416.5 [assembleStandalone] Synced module: compression worker external: safe-regex
+#18 416.5 [assembleStandalone] Synced module: compression worker external: regexp-tree
+#18 416.5 [assembleStandalone] Synced module: compression worker external: smol-toml
+#18 416.5 [assembleStandalone] Synced module: compression worker external: socks
+#18 416.5 [assembleStandalone] Synced module: compression worker external: ip-address
+#18 416.5 [assembleStandalone] Synced module: compression worker external: smart-buffer
+#18 416.5 [assembleStandalone] Synced module: compression worker external: xxhash-wasm
+#18 416.5 [assembleStandalone] Synced module: compression worker external: yazl
+#18 416.5 [assembleStandalone] Synced module: compression worker external: buffer-crc32
+#18 416.5 [assembleStandalone] Synced module: ioredis (dynamic import — #6559)
+#18 416.5 [assembleStandalone] Synced module: bcryptjs (bin/cli/settings-store.mjs — reset-password CLI)
+#18 416.5 [assembleStandalone] Synced module: migrations
+#18 416.5 [assembleStandalone] Synced module: MITM server
+#18 416.5 [assembleStandalone] Synced module: MITM _internal shims (#9451)
+#18 416.5 [assembleStandalone] Synced module: selfsigned (MITM rootCaShim dynamic import — #9451)
+#18 416.5 [assembleStandalone] Synced module: run-standalone script
+#18 416.5 [assembleStandalone] Synced module: WS/peer-stamp standalone server wrapper
+#18 416.5 [assembleStandalone] Synced module: peer-stamp helper (server-ws.mjs dependency)
+#18 416.5 [assembleStandalone] Synced module: main-server timeouts (server-ws.mjs dependency, #7003/#7065-class)
+#18 416.5 [assembleStandalone] Synced module: systemd sd_notify helper (server-ws.mjs dependency)
+#18 416.5 [assembleStandalone] Synced module: HTTP method guard (server-ws.mjs dependency)
+#18 416.5 [assembleStandalone] Synced module: HEAD response guard (server-ws.mjs dependency)
+#18 416.5 [assembleStandalone] Synced module: h2c upgrade guard (server-ws.mjs dependency)
+#18 416.5 [assembleStandalone] Synced module: responses-ws-proxy (server-ws.mjs dependency)
+#18 416.5 [assembleStandalone] Synced module: http client abort guard (server-ws.mjs dependency)
+#18 416.6 [assembleStandalone] Synced module: ChatGPT Web Codex MCP tunnel entrypoint
+#18 416.6 [assembleStandalone] Synced module: webdav-handler (server-ws.mjs dependency)
+#18 416.6 [assembleStandalone] Synced module: tls-options (server-ws.mjs dependency)
+#18 416.6 [assembleStandalone] Synced module: runtime-env script
+#18 416.6 [assembleStandalone] Synced module: bootstrap-env script
+#18 416.6 [assembleStandalone] Synced module: normalizeBasePath helper
+#18 416.6 [assembleStandalone] Synced module: docker basePath entrypoint
+#18 416.6 [assembleStandalone] Synced module: docker basePath patcher
+#18 416.6 [assembleStandalone] Synced module: healthcheck script
+#18 416.6 [assembleStandalone] Synced module: public directory
+#18 416.6 [assembleStandalone] Synced module: playwright-core (dynamic import by gemini-web executor)
+#18 416.7 [assembleStandalone] Synced module: undici (MCP server static import — #7701)
+#18 416.7 [assembleStandalone] Synced module: ws (externalized runtime package shadow fix)
+#18 416.7 [assembleStandalone] Synced module: sql.js WASM fallback runtime
+#18 416.7 [assembleStandalone] Synced module: sqlite-vec wrapper (vector memory - loaded at runtime via createRequire)
+#18 416.7 [assembleStandalone] Synced module: sqlite-vec-linux-x64
+#18 418.3 [assembleStandalone] ✅ Co-located 40 LLMLingua SLM optional package(s) into standalone node_modules.
+#18 418.7 [assembleStandalone] ✅ Co-located 35 LLMLingua SLM optional package(s) into standalone node_modules.
+#18 418.8 [assembleStandalone] Pruned 951 Next.js trace manifest(s)
+#18 418.8 [write-build-base-path] Recorded basePath (root) -> .build/next/standalone/BUILD_OMNIROUTE_BASE_PATH
+#18 418.9 npm notice run omniroute@3.8.53 postbuild
+#18 418.9 npm notice run node scripts/build/colocate-standalone.mjs
+#18 418.9 
+#18 418.9   .build/next/standalone/src/lib/db/healthCheckWorker.js  53.0kb
+#18 418.9 
+#18 418.9 ⚡ Done in 5ms
+#18 419.0 
+#18 419.0   .build/next/standalone/src/lib/usage/callLogArtifactWorker.js  12.9kb
+#18 419.0 
+#18 419.0 ⚡ Done in 4ms
+#18 419.0 [colocate-standalone] ✅ call-log artifact worker bundled
+#18 419.0 
+#18 419.0   .build/next/standalone/src/lib/logExport/exportChild.js  139.2kb
+#18 419.0 
+#18 419.0 ⚡ Done in 13ms
+#18 419.1 [colocate-standalone] ✅ log-export child bundled
+#18 419.3 
+#18 419.3   ...xt/standalone/open-sse/services/compression/compressionWorker.js  3.2mb ⚠️
+#18 419.3 
+#18 419.3 ⚡ Done in 165ms
+#18 419.3 [colocate-standalone] ✅ compression worker bundled
+#18 419.3 
+#18 419.3   ...lone/open-sse/services/compression/engines/llmlingua/onnxWorker.js  4.4kb
+#18 419.3 
+#18 419.3 ⚡ Done in 3ms
+#18 419.3 [colocate-standalone] ✅ LLMLingua worker bundled into standalone tree
+#18 419.3 [colocate-standalone] ✅ optional-dep closure: 4 packages (copied 0)
+#18 419.3 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/src/lib/db/package.json
+#18 419.3 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/src/lib/usage/package.json
+#18 419.3 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/src/lib/logExport/package.json
+#18 419.3 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/open-sse/services/compression/package.json
+#18 419.3 [colocate-standalone] ✅ ESM scope written: /app/.build/next/standalone/open-sse/services/compression/engines/llmlingua/package.json
+#18 DONE 420.8s
+
+#19 [runner-base 1/6] RUN mkdir -p /app/data && chown node:node /app /app/data
+#19 CACHED
+
+#20 [runner-base 2/6] COPY --chown=node:node --from=builder /app/.build/next/standalone ./
+#20 DONE 4.2s
+
+#21 [runner-base 3/6] COPY --chown=node:node --from=builder /app/node_modules/better-sqlite3 ./node_modules/better-sqlite3
+#21 DONE 0.3s
+
+#22 [runner-base 4/6] RUN test -f /app/node_modules/better-sqlite3/build/Release/better_sqlite3.node
+#22 DONE 0.4s
+
+#23 [runner-base 5/6] COPY --chown=node:node --from=builder /app/scripts/dev/healthcheck.mjs ./healthcheck.mjs
+#23 DONE 0.0s
+
+#24 [runner-base 6/6] COPY --chmod=755 scripts/check-permissions.sh /app/check-permissions.sh
+#24 DONE 0.0s
+
+#25 exporting to image
+#25 exporting layers
+#25 exporting layers 49.0s done
+#25 exporting manifest sha256:793e9d3a7ad4bc6a4d0b4e6e9d6f91f0d9311176b03cf5cd2f88bc11cf0845c3 done
+#25 exporting config sha256:af101bd9d51535600cdd5abc4292e09713958286595d7e850bd525884733193e done
+#25 exporting attestation manifest sha256:18d866ec882538b354888c0057cb8fdccd0f3713cf1af91ee13b03c19eead3f8 done
+#25 exporting manifest list sha256:11c9571df8d0612fc00c17d605d7f420d9b1c7d609fe3a6a728053dfb08268d2 done
+#25 naming to docker.io/library/omniroute-global-nadir:3.8.53-shadow done
+#25 unpacking to docker.io/library/omniroute-global-nadir:3.8.53-shadow
+#25 unpacking to docker.io/library/omniroute-global-nadir:3.8.53-shadow 9.6s done
+#25 DONE 58.7s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "REQUIRE_API_KEY") (line 287)

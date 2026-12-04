@@ -1,0 +1,36 @@
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* https: ws: wss:; worker-src 'self' blob:; manifest-src 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=()
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+access-control-allow-headers: Content-Type, Authorization, x-api-key, anthropic-version, x-omniroute-connection, X-OmniRoute-Lease-Owner, X-OmniRoute-Lease-Generation, x-internal-test, accept
+access-control-allow-methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
+access-control-allow-origin: *
+vary: Origin, Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-omniroute-route-class: CLIENT_API
+x-request-id: 0b453fe2-dac3-4d65-a9d0-f579a470d920
+content-length: 539
+content-type: application/json
+x-conversationid: conv_68fc4655-ee5a-44a5-bf5f-cbf2670ca080
+x-correlation-id: d5c1f0fb-368c-4cb5-868b-de3e65cbc5c0
+x-omniroute-cache: MISS
+x-omniroute-cache-hit: false
+x-omniroute-compression: stacked; source=default
+x-omniroute-decision: strategy=single; provider=openrouter; latency_ms=1804
+x-omniroute-latency-ms: 1804
+x-omniroute-model: openrouter/auto
+x-omniroute-provider: openrouter
+x-omniroute-request-id: d0266992-ba97-4d2a-b3fb-008bb1286511
+x-omniroute-response-cost: 0.0001776500
+x-omniroute-selected-connection-id: 0498a78a-9ed4-47f8-916e-da5d7cfb70af
+x-omniroute-session-id: 60e281cee9d528c8
+x-omniroute-tokens-in: 1406
+x-omniroute-tokens-out: 4
+x-omniroute-version: 3.8.53
+Date: Sat, 14 Nov 2026 23:56:34 GMT
+Connection: keep-alive
+Keep-Alive: timeout=65
+
