@@ -91,12 +91,12 @@ export const scoringWeightsSchema = z
     latencyInv: z.number().min(0).max(1),
     taskFit: z.number().min(0).max(1),
     stability: z.number().min(0).max(1),
-    tierPriority: z.number().min(0).max(1).optional().default(0.05),
-    tierAffinity: z.number().min(0).max(1).optional().default(0.05),
-    specificityMatch: z.number().min(0).max(1).optional().default(0.05),
-    contextAffinity: z.number().min(0).max(1).optional().default(0.08),
+    tierPriority: z.number().min(0).max(1).optional().default(0.0276),
+    tierAffinity: z.number().min(0).max(1).optional().default(0),
+    specificityMatch: z.number().min(0).max(1).optional().default(0),
+    contextAffinity: z.number().min(0).max(1).optional().default(0),
     cacheAffinity: z.number().min(0).max(1).optional().default(0),
-    sessionAvailability: z.number().min(0).max(1).optional().default(0.05),
+    sessionAvailability: z.number().min(0).max(1).optional().default(0.0476),
     resetWindowAffinity: z.number().min(0).max(1).optional().default(0),
     // The scorer weighs these two as well (`DEFAULT_WEIGHTS`); leaving them out
     // meant zod dropped them from a saved config, and `normalizeScoringWeights`
@@ -106,12 +106,12 @@ export const scoringWeightsSchema = z
     //
     // The defaults below therefore DO change the effective weights of a stored
     // config that omitted these keys: the other thirteen stop being renormalized
-    // upward (quota 0.1549 -> 0.1429, health 0.1740 -> 0.1605, and so on). That is
+    // upward (quota 0.0815 -> 0.0752, and so on). That is
     // the correction, not a side effect — but it is a behaviour change, and the
     // PR says so rather than claiming the routing is untouched.
     connectionDensity: z.number().min(0).max(1).optional().default(0.0476),
     quality: z.number().min(0).max(1).optional().default(0.03),
-    reliability: z.number().min(0).max(1).optional().default(0),
+    reliability: z.number().min(0).max(1).optional().default(0.03),
   })
   .optional();
 

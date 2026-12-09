@@ -26,13 +26,13 @@ function candidate(overrides: Partial<ProviderCandidate> = {}): ProviderCandidat
 
 const factorsOf = (c: ProviderCandidate) => calculateFactors(c, [c], "default", () => 0.5);
 
-test("the default ranking is untouched — the new factor does not vote", () => {
+test("the enabled reliability factor changes the default ranking", () => {
   const pool = [
     candidate({ provider: "solid", model: "solid/m", errorRate: 0.01 }),
     candidate({ provider: "broken", model: "broken/m", errorRate: 0.99 }),
   ];
   const scores = scorePool(pool, "default").map((r) => r.score);
-  assert.equal(scores[0], scores[1], "weight 0 must leave the ranking exactly as it was");
+  assert.notEqual(scores[0], scores[1], "active reliability weight must affect the ranking");
 });
 
 test("given a weight, a provider that fails nearly every call drops", () => {
@@ -100,5 +100,5 @@ test("the default weights still sum to one", () => {
 
 test("reliability is a declared weight, so an operator can give it one", () => {
   assert.ok("reliability" in DEFAULT_WEIGHTS, "the factor must be declared to be settable");
-  assert.equal(DEFAULT_WEIGHTS.reliability, 0, "it ships silent");
+  assert.equal(DEFAULT_WEIGHTS.reliability, 0.03, "it ships enabled");
 });

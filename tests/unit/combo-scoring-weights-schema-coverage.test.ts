@@ -105,10 +105,10 @@ test("a config saved without the two keys now scores with the engine's distribut
 
   assert.equal(
     Number((before.quota ?? 0).toFixed(4)),
-    0.1549,
+    0.0815,
     "before the fix the thirteen surviving weights were renormalized upward"
   );
-  assert.equal(Number((after.quota ?? 0).toFixed(4)), 0.1429, "now they are the engine's values");
+  assert.equal(Number((after.quota ?? 0).toFixed(4)), 0.0752, "now they are the engine's values");
   assert.equal(before.connectionDensity ?? 0, 0, "anti-concentration used to be silently off");
   assert.ok((after.connectionDensity ?? 0) > 0, "and now it votes, which is the point");
 });

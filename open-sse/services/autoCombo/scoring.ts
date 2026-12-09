@@ -60,31 +60,22 @@ export interface ScoringWeights {
 }
 
 export const DEFAULT_WEIGHTS: ScoringWeights = {
-  quota: 0.1429,
-  health: 0.1605,
-  costInv: 0.1429,
-  latencyInv: 0.1143,
-  taskFit: 0.0762,
-  stability: 0.0476,
-  tierPriority: 0.0476,
-  tierAffinity: 0.0476,
-  specificityMatch: 0.0476,
-  contextAffinity: 0.0476,
+  quota: 0.0752,
+  health: 0.1714,
+  costInv: 0.0276,
+  latencyInv: 0.0476,
+  taskFit: 0.3524,
+  stability: 0.1429,
+  tierPriority: 0.0276,
+  tierAffinity: 0,
+  specificityMatch: 0,
+  contextAffinity: 0,
   cacheAffinity: 0,
   sessionAvailability: 0.0476,
   resetWindowAffinity: 0,
   connectionDensity: 0.0476,
-  // Shifted from `health` (0.1905 → 0.1605): availability stays dominant, and
-  // the new quality signal (observed output quality over time) gets a real,
-  // if smaller, vote. Sum remains exactly 1.0.
   quality: 0.03,
-  // Declared but silent in DEFAULT (like `cacheAffinity`/`resetWindowAffinity`):
-  // every candidate already carries a measured failure rate (24h of usage
-  // history behind a ten-sample floor, real-time metrics otherwise) and the
-  // scorer had no way to read it. Which weight it deserves is a product call
-  // backed by measurement, so DEFAULT ships at 0 and leaves the ranking as
-  // it was; `reliability-first` ships at 0.04 and generic packs at 0.03.
-  reliability: 0,
+  reliability: 0.03,
 };
 
 /** Normalize independently configured UI weights into a scoring distribution. */

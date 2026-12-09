@@ -329,6 +329,7 @@ export const MODEL_PERMANENTLY_UNAVAILABLE_PATTERNS = [
   /\bhas reached (?:its |the )?end.?of.?life\b/i,
   /\bmodel[\s\S]{0,40}?\b(?:deprecated|retired|discontinued|decommissioned)\b/i,
   /\b(?:deprecated|retired|discontinued|decommissioned)[\s\S]{0,40}?\bmodel\b/i,
+  /\bhas been retired\b/i,
 ];
 
 // A provider that has permanently retired its API base_url — the old endpoint
@@ -2221,7 +2222,7 @@ export function checkFallbackError(
   // upstream-verified reset, honored in full, not clamped to the ~20min ceiling.
   if (
     status === HTTP_STATUS.GONE ||
-    (status === HTTP_STATUS.NOT_FOUND && isModelPermanentlyUnavailable(errorStr))
+    ((status === HTTP_STATUS.NOT_FOUND || status === HTTP_STATUS.BAD_REQUEST || status === HTTP_STATUS.UNPROCESSABLE_ENTITY) && isModelPermanentlyUnavailable(errorStr))
   ) {
     const cooldownMs = 24 * 60 * 60 * 1000; // 24h
     return {
