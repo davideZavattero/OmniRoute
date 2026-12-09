@@ -33,7 +33,6 @@ import { isRegistryPassthroughProvider } from "./passthroughRegistry.ts";
 import {
   getProviderCategory,
   getRegistryEntry,
-  isLocalProvider,
 } from "../config/providerRegistry.ts";
 import {
   DEFAULT_RESILIENCE_SETTINGS,
@@ -614,10 +613,6 @@ export function isOAuthInvalidToken(errorText: string): boolean {
 }
 
 // ─── Resilience Profile Helper ──────────────────────────────────────────────
-
-function asRecord(value: unknown): JsonRecord {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as JsonRecord) : {};
-}
 
 function isCompatibleProvider(provider: string | null | undefined): boolean {
   return (
@@ -2918,7 +2913,7 @@ export { isAccountSemaphoreFull } from "./accountSemaphore.ts";
  */
 export function getAccountHealth(
   account: AccountState | null | undefined,
-  model?: unknown
+  _model?: unknown
 ): number {
   if (!account) return 0;
   let score = 100;
