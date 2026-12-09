@@ -186,6 +186,18 @@
       "provider": "Filteren op provider-ID",
       "check": "Weergeven of quota beschikbaar is voor een nieuwe aanvraag"
     },
+    "agy": {
+      "description": "Quota weergeven voor het lokaal aangemelde Antigravity CLI account",
+      "json": "Schrijf het systeemeigen quotumantwoord als JSON",
+      "error": {
+        "output": "Antigravity-gebruik ondersteunt tekst en JSON. Gebruik --output json voor JSON.",
+        "timeout_value": "Antizwaartekrachtgebruik vereist een positieve --timeout in milliseconden.",
+        "not_found": "Antizwaartekracht CLI (agy) werd niet gevonden op PATH. Installeer het op https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Er is een time-out opgetreden bij het opzoeken van anti-zwaartekrachtquota.",
+        "execution": "Kan agy-gebruik niet uitvoeren. {message}",
+        "signal": "agy-gebruik werd onderbroken door {signal}."
+      }
+    },
     "logs": {
       "description": "Logboeken van aanvraagaanroepen weergeven",
       "limit": "Aantal te retourneren logboekvermeldingen (standaard: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Installeer systeemeigen afhankelijkheden opnieuw in de runtime-map",
     "repair_force": "Forceer herinstallatie, zelfs als ze geldig zijn",
     "clean": "Verwijder de runtime-map (maakt schijfruimte vrij)",
-    "clean_yes": "Sla bevestiging over"
+    "clean_yes": "Sla bevestiging over",
+    "agy": {
+      "description": "Update de geïnstalleerde Antigravity CLI met behulp van de officiële updater",
+      "error": {
+        "not_found": "Antizwaartekracht CLI (agy) werd niet gevonden op PATH. Installeer het eerst: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Kan agy-update niet uitvoeren: {message}",
+        "signal": "agy-update werd onderbroken door {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interactieve REPL met meerdere beurten en een LLM",

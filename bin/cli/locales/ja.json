@@ -186,6 +186,18 @@
       "provider": "プロバイダーIDで絞り込み",
       "check": "新しいリクエストに対してクォータが利用可能かどうかを表示"
     },
+    "agy": {
+      "description": "ローカルでサインインしている Antigravity CLIアカウントのクォータを表示する",
+      "json": "ネイティブ クォータ応答をJSONとして書き込みます",
+      "error": {
+        "output": "反重力の使用では、テキストとJSONがサポートされます。 JSONには--output json を使用します。",
+        "timeout_value": "反重力を使用するには、ミリ秒単位で正の--timeout必要です。",
+        "not_found": "Antigravity CLI (agy) がPATHに見つかりませんでした。 https://antigravity.google/docs/cli/tutorialにインストールします",
+        "timeout": "反重力クォータの検索がタイムアウトしました。",
+        "execution": "agy の使用法を実行できませんでした。 {message}",
+        "signal": "agy の使用は{signal}によって中断されました。"
+      }
+    },
     "logs": {
       "description": "リクエスト呼び出しログを表示",
       "limit": "返すログエントリ数（デフォルト: 100）",
@@ -1287,7 +1299,15 @@
     "repair": "ランタイムディレクトリ内のネイティブ依存関係を再インストール",
     "repair_force": "有効な場合でも強制的に再インストール",
     "clean": "ランタイムディレクトリを削除（ディスク容量を解放）",
-    "clean_yes": "確認をスキップ"
+    "clean_yes": "確認をスキップ",
+    "agy": {
+      "description": "公式アップデータを使用して、インストールされている Antigravity CLIを更新します",
+      "error": {
+        "not_found": "Antigravity CLI (agy) がPATHに見つかりませんでした。最初にインストールします: https://antigravity.google/docs/cli/tutorial",
+        "execution": "agy アップデートを実行できませんでした: {message}",
+        "signal": "agy の更新は{signal}によって中断されました。"
+      }
+    }
   },
   "repl": {
     "description": "LLMとの対話型マルチターンREPL",

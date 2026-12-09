@@ -186,6 +186,18 @@
       "provider": "Filtrar por ID de proveedor",
       "check": "Mostrar si hay cuota disponible para una nueva solicitud"
     },
+    "agy": {
+      "description": "Mostrar cuota para la cuenta Antigravity CLI iniciada localmente",
+      "json": "Escriba la respuesta de cuota nativa como JSON",
+      "error": {
+        "output": "El uso de antigravedad admite texto y JSON. Utilice --output json para JSON.",
+        "timeout_value": "El uso de antigravedad requiere un --timeout positivo en milisegundos.",
+        "not_found": "Antigravedad CLI (agy) no se encontró en PATH. Instálalo en https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Se agotó el tiempo de espera para la búsqueda de cuota antigravedad.",
+        "execution": "No se pudo ejecutar el uso agy. {message}",
+        "signal": "El uso de agy fue interrumpido por {signal}."
+      }
+    },
     "logs": {
       "description": "Mostrar registros de llamadas de solicitudes",
       "limit": "Número de entradas de registro que se devolverán (predeterminado: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Reinstalar las dependencias nativas en el directorio del entorno de ejecución",
     "repair_force": "Forzar la reinstalación aunque sean válidas",
     "clean": "Eliminar el directorio del entorno de ejecución (libera espacio en disco)",
-    "clean_yes": "Omitir la confirmación"
+    "clean_yes": "Omitir la confirmación",
+    "agy": {
+      "description": "Actualice el Antigravity CLI instalado usando su actualizador oficial",
+      "error": {
+        "not_found": "Antigravedad CLI (agy) no se encontró en PATH. Instálalo primero: https://antigravity.google/docs/cli/tutorial",
+        "execution": "No se pudo ejecutar la actualización agy: {message}",
+        "signal": "La actualización de agy fue interrumpida por {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL interactivo de varios turnos con LLM",

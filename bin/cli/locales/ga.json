@@ -186,6 +186,18 @@
       "provider": "Scag de réir aitheantóra soláthraí",
       "check": "Taispeáin an bhfuil ceadúnas ar fáil d'iarratas nua"
     },
+    "agy": {
+      "description": "Taispeáin cuóta don chuntas Antigravity CLI atá sínithe isteach go háitiúil",
+      "json": "Scríobh an freagra cuóta dúchais mar JSON",
+      "error": {
+        "output": "Tacaíonn úsáid antigravity le téacs agus JSON. Úsáid --output json le haghaidh JSON.",
+        "timeout_value": "Teastaíonn --timeout dearfach i milleasoicindí le húsáid antagravity.",
+        "not_found": "Níor aimsíodh antigravity CLI (agy) ar PATH. Suiteáil é ag https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Chuaigh cuardach cuóta antagravity i gcrích.",
+        "execution": "Níorbh fhéidir úsáid agy a rith. {message}",
+        "signal": "chuir {signal} isteach ar úsáid agy ."
+      }
+    },
     "logs": {
       "description": "Taispeáin Loganna Glao Iarratais",
       "limit": "Líon na n-iontrálacha loga le filleadh (réamhshocrú: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Athshuiteáil spleácháin phrimitive i comhadlann rith",
     "repair_force": "Forced athshuiteáil fiú má tá bailí",
     "clean": "Bain comhadlann rith (sábháil spás diosca)",
-    "clean_yes": "Scipeáil dearbhú"
+    "clean_yes": "Scipeáil dearbhú",
+    "agy": {
+      "description": "Nuashonraigh an Antigravity CLI suiteáilte ag baint úsáide as a nuashonrú oifigiúil",
+      "error": {
+        "not_found": "Níor aimsíodh antigravity CLI (agy) ar PATH. Suiteáil é ar dtús: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Níorbh fhéidir agy update a rith: {message}",
+        "signal": "chuir {signal} isteach ar an nuashonrú agy ."
+      }
+    }
   },
   "repl": {
     "description": "REPL idirghníomhach il-imeartha le LLM",

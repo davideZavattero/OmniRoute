@@ -186,6 +186,18 @@
       "provider": "Lọc theo ID nhà cung cấp",
       "check": "Hiển thị hạn ngạch có khả dụng cho yêu cầu mới hay không"
     },
+    "agy": {
+      "description": "Hiển thị hạn ngạch cho tài khoản CLI Anti Gravity đã đăng nhập cục bộ",
+      "json": "Viết phản hồi hạn ngạch gốc dưới dạng JSON",
+      "error": {
+        "output": "Việc sử dụng phản trọng lực hỗ trợ văn bản và JSON. Sử dụng --output json cho JSON.",
+        "timeout_value": "Việc sử dụng phản trọng lực yêu cầu --timeout dương tính bằng mili giây.",
+        "not_found": "Phản lực hấp dẫn CLI (agy) không được tìm thấy trên PATH. Cài đặt nó tại https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Đã hết thời gian tra cứu hạn ngạch phản trọng lực.",
+        "execution": "Không thể chạy cách sử dụng agy. {message}",
+        "signal": "Việc sử dụng agy đã bị gián đoạn bởi {signal}."
+      }
+    },
     "logs": {
       "description": "Hiển thị nhật ký các lệnh gọi yêu cầu",
       "limit": "Số mục nhật ký cần trả về (mặc định: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Cài đặt lại các phần phụ thuộc gốc trong thư mục runtime",
     "repair_force": "Buộc cài đặt lại ngay cả khi vẫn hợp lệ",
     "clean": "Xóa thư mục runtime (giải phóng dung lượng ổ đĩa)",
-    "clean_yes": "Bỏ qua bước xác nhận"
+    "clean_yes": "Bỏ qua bước xác nhận",
+    "agy": {
+      "description": "Cập nhật CLI AntiGravity đã cài đặt bằng trình cập nhật chính thức của nó",
+      "error": {
+        "not_found": "Phản lực hấp dẫn CLI (agy) không được tìm thấy trên PATH. Cài đặt nó trước: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Không thể chạy bản cập nhật agy: {message}",
+        "signal": "cập nhật agy bị gián đoạn bởi {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL tương tác nhiều lượt với LLM",

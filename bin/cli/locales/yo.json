@@ -186,6 +186,18 @@
       "provider": "Ṣe àlẹ̀mọ́ nípasẹ̀ ID olùpèsè",
       "check": "Ṣàfihàn bóyá ìwọ̀n lílò wà fún ìbéèrè tuntun"
     },
+    "agy": {
+      "description": "Ṣafihan ipin fun akọọlẹ Antigravity CLI ti o wọle ni agbegbe",
+      "json": "Kọ idahun ipin ipin abinibi bi JSON",
+      "error": {
+        "output": "Lilo Antigravity ṣe atilẹyin ọrọ ati JSON. Lo --output json fun JSON.",
+        "timeout_value": "Lilo Antigravity nilo --timeout rere kan ni milliseconds.",
+        "not_found": "Antigravity CLI (agy) ko ri lori PATH. Fi sori ẹrọ ni https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Wiwa ipin Antigravity ti pari.",
+        "execution": "Ko le ṣiṣẹ lilo agy. {message}",
+        "signal": "lilo agy ni idilọwọ nipasẹ {signal}."
+      }
+    },
     "logs": {
       "description": "Ṣàfihàn àwọn àkọsílẹ̀ ìpè ìbéèrè",
       "limit": "Iye àkọsílẹ̀ tí a ó dá padà (àìyípadà: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Tún àwọn ìgbẹ́kẹ̀lé abinibi fi sílẹ̀ nínú àkójọ runtime",
     "repair_force": "Fipá tún un fi sílẹ̀ kódà bí ó bá fẹsẹ̀ múlẹ̀",
     "clean": "Yọ àkójọ runtime kúrò (ó ń tú ààyè disiki sílẹ̀)",
-    "clean_yes": "Fò ìmúdájú kọjá"
+    "clean_yes": "Fò ìmúdájú kọjá",
+    "agy": {
+      "description": "Ṣe imudojuiwọn CLI Antigravity ti a fi sori ẹrọ ni lilo imudojuiwọn osise rẹ",
+      "error": {
+        "not_found": "Antigravity CLI (agy) ko ri lori PATH. Fi sori ẹrọ ni akọkọ: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Ko le mu imudojuiwọn agy ṣiṣẹ: {message}",
+        "signal": "imudojuiwọn agy ni idilọwọ nipasẹ {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL ìbánisọ̀rọ̀ olóríṣiríṣi ìyípo pẹ̀lú LLM",

@@ -186,6 +186,18 @@
       "provider": "Filtru permezz tal-ID tal-provveditur",
       "check": "Uri jekk il-kwota hija disponibbli għal talba ġdida"
     },
+    "agy": {
+      "description": "Uri kwota għall-kont Antigravity CLI ffirmat lokalment",
+      "json": "Ikteb ir-rispons tal-kwota nattiva bħala JSON",
+      "error": {
+        "output": "L-użu tal-antigravità jappoġġja test u JSON. Uża --output json għal JSON.",
+        "timeout_value": "L-użu tal-antigravità jeħtieġ --timeout pożittiv f'millisekondi.",
+        "not_found": "Antigravity CLI (agy) ma nstabx fuq PATH. Installaha fuq https://antigravity.google/docs/cli/tutorial",
+        "timeout": "It-tiftix tal-kwota antigravità skada.",
+        "execution": "Ma setgħetx taħdem agy usage. {message}",
+        "signal": "agy usage kien interrott minn {signal}."
+      }
+    },
     "logs": {
       "description": "Uri logs tal-sejħiet tal-talbiet",
       "limit": "Numru ta' dħulijiet tal-log li għandhom jittellgħu (default: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Erġa' installa d-deps nattivi fid-direttorju tar-runtime",
     "repair_force": "Ġiegħel installazzjoni mill-ġdid anki jekk valida",
     "clean": "Neħħi d-direttorju tar-runtime (jillibera spazju fuq id-disk)",
-    "clean_yes": "Aqbeż il-konferma"
+    "clean_yes": "Aqbeż il-konferma",
+    "agy": {
+      "description": "Aġġorna l-Antigravity CLI installat bl-użu tal-aġġornament uffiċjali tiegħu",
+      "error": {
+        "not_found": "Antigravity CLI (agy) ma nstabx fuq PATH. Installa l-ewwel: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Ma setgħetx taħdem agy update: {message}",
+        "signal": "agy update kien interrott minn {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL interattiv multi-turn mal-LLM",

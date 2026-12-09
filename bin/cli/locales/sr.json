@@ -186,6 +186,18 @@
       "provider": "Филтрирај по ID-у провајдера",
       "check": "Прикажи да ли је квота доступна за нови захтев"
     },
+    "agy": {
+      "description": "Прикажи квоту за локално пријављен Антигравити CLI налог",
+      "json": "Напишите одговор изворне квоте као JSON",
+      "error": {
+        "output": "Употреба антигравитације подржава текст и JSON. Користите --output јсон за JSON.",
+        "timeout_value": "Употреба антигравитације захтева позитиван --timeout у милисекундама.",
+        "not_found": "Антигравитација CLI (аги) није пронађена на PATH. Инсталирајте га на https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Истекло је време тражења антигравитационе квоте.",
+        "execution": "Није могуће покренути аги употребу. {message}",
+        "signal": "употребу аги је прекинуо {signal}."
+      }
+    },
     "logs": {
       "description": "Прикажи логове позива захтева",
       "limit": "Број уноса логова за приказ (подразумевано: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Ponovna instalacija nativnih zavisnosti u direktorijumu za pokretanje",
     "repair_force": "Forsiraj ponovnu instalaciju iako je važeća",
     "clean": "Ukloni direktorijum za pokretanje (oslobađa prostor na disku)",
-    "clean_yes": "Preskoči potvrdu"
+    "clean_yes": "Preskoči potvrdu",
+    "agy": {
+      "description": "Ажурирајте инсталирани Антигравити CLI користећи његов званични програм за ажурирање",
+      "error": {
+        "not_found": "Антигравитација CLI (аги) није пронађена на PATH. Прво га инсталирајте: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Није могуће покренути ажурирање аги: {message}",
+        "signal": "аги ажурирање је прекинуто од стране {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktivni REPL sa više razmena sa LLM-om",

@@ -186,6 +186,18 @@
       "provider": "Filtreeri teenusepakkuja ID järgi",
       "check": "Kuva, kas kvoot on uue päringu jaoks saadaval"
     },
+    "agy": {
+      "description": "Kuva kohalikult sisse logitud Antigravity CLI konto kvoot",
+      "json": "Kirjutage omakvoodi vastuseks JSON",
+      "error": {
+        "output": "Antigravitatsiooni kasutamine toetab teksti ja JSON. Kasutage JSON jaoks --output jsonit.",
+        "timeout_value": "Antigravitatsiooni kasutamine nõuab positiivset --timeout d millisekundites.",
+        "not_found": "Antigravitatsiooni CLI (agy) PATH-l ei leitud. Installige see https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Antigravitatsioonikvoodi otsing aegus.",
+        "execution": "agy kasutust ei saanud käivitada. {message}",
+        "signal": "agy kasutamise katkestas {signal}."
+      }
+    },
     "logs": {
       "description": "Kuva päringute väljakutsete logid",
       "limit": "Tagastatavate logikirjete arv (vaikimisi: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Installi natiivsed sõltuvused käitusaja kausta uuesti",
     "repair_force": "Sunni uuesti installimist ka juhul, kui sõltuvused on kehtivad",
     "clean": "Eemalda käitusaja kaust (vabastab kettaruumi)",
-    "clean_yes": "Jäta kinnitus vahele"
+    "clean_yes": "Jäta kinnitus vahele",
+    "agy": {
+      "description": "Värskendage installitud Antigravity CLI, kasutades selle ametlikku värskendajat",
+      "error": {
+        "not_found": "Antigravitatsiooni CLI (agy) PATH-l ei leitud. Installige see kõigepealt: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Agy värskendust ei õnnestunud käivitada: {message}",
+        "signal": "agy värskenduse katkestas {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktiivne mitmekäiguline REPL koos LLM-iga",

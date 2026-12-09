@@ -186,6 +186,18 @@
       "provider": "按提供者 ID 篩選",
       "check": "顯示新請求是否有可用配額"
     },
+    "agy": {
+      "description": "顯示本機登入 Antigravity CLI帳戶的配額",
+      "json": "將本機配額回應寫入JSON",
+      "error": {
+        "output": "反重力使用支援 text 和JSON。使用--output json 作為JSON。",
+        "timeout_value": "反重力的使用需要以毫秒為單位的正--timeout 。",
+        "not_found": "在PATH上未發現反重力CLI (agy)。安裝在https://antigravity.google/docs/cli/tutorial",
+        "timeout": "反重力配額查找逾時。",
+        "execution": "無法運作 agy 使用。 {message}",
+        "signal": "agy 的使用被{signal}中斷。"
+      }
+    },
     "logs": {
       "description": "顯示請求呼叫日誌",
       "limit": "返回的日誌條目數（預設：100）",
@@ -1287,7 +1299,15 @@
     "repair": "重新安裝執行時目錄中的本地依賴",
     "repair_force": "即使有效也強制重新安裝",
     "clean": "刪除執行時目錄（釋放磁碟空間）",
-    "clean_yes": "跳過確認"
+    "clean_yes": "跳過確認",
+    "agy": {
+      "description": "使用官方更新程式更新已安裝的Antigravity CLI",
+      "error": {
+        "not_found": "在PATH上未發現反重力CLI (agy)。先安裝： https://antigravity.google/docs/cli/tutorial",
+        "execution": "無法運行 agy 更新： {message}",
+        "signal": "agy 更新被{signal}中斷。"
+      }
+    }
   },
   "repl": {
     "description": "與 LLM 互動式多輪 REPL",

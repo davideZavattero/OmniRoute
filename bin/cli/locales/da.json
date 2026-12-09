@@ -186,6 +186,18 @@
       "provider": "Filtrer efter udbyder-id",
       "check": "Vis, om der er tilgængelig kvote til en ny anmodning"
     },
+    "agy": {
+      "description": "Vis kvote for den lokalt loggede Antigravity CLI konto",
+      "json": "Skriv det oprindelige kvotesvar som JSON",
+      "error": {
+        "output": "Antigravity-brug understøtter tekst og JSON. Brug --output json til JSON.",
+        "timeout_value": "Brug af antityngdekraft kræver en positiv --timeout i millisekunder.",
+        "not_found": "Antigravity CLI (agy) blev ikke fundet på PATH. Installer det på https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Antityngdekraftskvoteopslag fik timeout.",
+        "execution": "Kunne ikke køre ældre brug. {message}",
+        "signal": "agy-brug blev afbrudt af {signal}."
+      }
+    },
     "logs": {
       "description": "Vis logfiler for anmodningskald",
       "limit": "Antal logposter, der skal returneres (standard: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Geninstaller native afhængigheder i runtime-mappen",
     "repair_force": "Gennemtving geninstallation, selv hvis de er gyldige",
     "clean": "Fjern runtime-mappen (frigør diskplads)",
-    "clean_yes": "Spring bekræftelse over"
+    "clean_yes": "Spring bekræftelse over",
+    "agy": {
+      "description": "Opdater den installerede Antigravity CLI ved hjælp af dens officielle opdatering",
+      "error": {
+        "not_found": "Antigravity CLI (agy) blev ikke fundet på PATH. Installer det først: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Kunne ikke køre agy update: {message}",
+        "signal": "agy-opdateringen blev afbrudt af {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktiv REPL med flere samtalerunder og LLM",

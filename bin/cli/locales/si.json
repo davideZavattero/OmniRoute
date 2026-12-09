@@ -186,6 +186,18 @@
       "provider": "සපයන්නාගේ ID අනුව පෙරහන් කරන්න",
       "check": "නව ඉල්ලීමක් සඳහා කෝටාව තිබේදැයි පෙන්වන්න"
     },
+    "agy": {
+      "description": "දේශීයව පුරනය වී ඇති Antigravity CLI ගිණුම සඳහා කෝටාව පෙන්වන්න",
+      "json": "ස්වදේශීය කෝටා ප්‍රතිචාරය JSON ලෙස ලියන්න",
+      "error": {
+        "output": "Antigravity භාවිතය පෙළ සහ JSON සඳහා සහය දක්වයි. JSON සඳහා --output json භාවිතා කරන්න.",
+        "timeout_value": "Antigravity භාවිතය සඳහා මිලි තත්පර වලින් ධන --timeout අවශ්‍ය වේ.",
+        "not_found": "Antigravity CLI (agy) PATH හි හමු නොවීය. එය https://antigravity.google/docs/cli/tutorial හි ස්ථාපනය කරන්න",
+        "timeout": "ප්‍රති-ගුරුත්වාකර්ෂණ කෝටා සෙවීමේ කාලය නිමා විය.",
+        "execution": "agy භාවිතය ධාවනය කළ නොහැක. {message}",
+        "signal": "agy භාවිතය {signal} විසින් බාධා කරන ලදී."
+      }
+    },
     "logs": {
       "description": "ඉල්ලීම් ඇමතුම් ලොග් පෙන්වන්න",
       "limit": "ආපසු ලබාදිය යුතු ලොග් ඇතුළත් කිරීම් ගණන (පෙරනිමිය: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "ධාවනකාල නාමාවලියේ ස්වදේශීය පරායත්තතා නැවත ස්ථාපනය කරන්න",
     "repair_force": "වලංගු වුවද බලහත්කාරයෙන් නැවත ස්ථාපනය කරන්න",
     "clean": "ධාවනකාල නාමාවලිය ඉවත් කරන්න (තැටි ඉඩ නිදහස් කරයි)",
-    "clean_yes": "තහවුරු කිරීම මඟ හරින්න"
+    "clean_yes": "තහවුරු කිරීම මඟ හරින්න",
+    "agy": {
+      "description": "ස්ථාපිත Antigravity CLI එහි නිල යාවත්කාලීනය භාවිතයෙන් යාවත්කාලීන කරන්න",
+      "error": {
+        "not_found": "Antigravity CLI (agy) PATH හි හමු නොවීය. මුලින්ම එය ස්ථාපනය කරන්න: https://antigravity.google/docs/cli/tutorial",
+        "execution": "agy යාවත්කාලීන ධාවනය කළ නොහැක: {message}",
+        "signal": "agy යාවත්කාලීන කිරීම {signal} විසින් බාධා කරන ලදී."
+      }
+    }
   },
   "repl": {
     "description": "LLM සමඟ අන්තර්ක්රියාකාරී බහු-වාර REPL",

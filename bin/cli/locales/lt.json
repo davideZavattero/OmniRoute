@@ -186,6 +186,18 @@
       "provider": "Filtruoti pagal teikėjo ID",
       "check": "Rodyti, ar yra pakankama kvota naujai užklausai"
     },
+    "agy": {
+      "description": "Rodyti vietoje prisijungusios „Antigravity CLI paskyros kvotą",
+      "json": "Parašykite savosios kvotos atsakymą kaip JSON",
+      "error": {
+        "output": "Antigravitacijos naudojimas palaiko tekstą ir JSON. JSON naudokite --output json.",
+        "timeout_value": "Antigravitacijos naudojimui reikalingas teigiamas --timeout milisekundėmis.",
+        "not_found": "Antigravitacijos CLI (agy) PATH nerasta. Įdiekite jį https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Baigėsi antigravitacinės kvotos paieškos laikas.",
+        "execution": "Nepavyko paleisti agy naudojimo. {message}",
+        "signal": "agy naudojimą nutraukė {signal}."
+      }
+    },
     "logs": {
       "description": "Rodyti užklausų iškvietimų žurnalus",
       "limit": "Grąžinamų žurnalo įrašų skaičius (numatytoji reikšmė: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Iš naujo įdiegti savąsias priklausomybes vykdymo aplinkos kataloge",
     "repair_force": "Priverstinai įdiegti iš naujo, net jei jos tinkamos",
     "clean": "Pašalinti vykdymo aplinkos katalogą (atlaisvina vietos diske)",
-    "clean_yes": "Praleisti patvirtinimą"
+    "clean_yes": "Praleisti patvirtinimą",
+    "agy": {
+      "description": "Atnaujinkite įdiegtą „Antigravity CLI naudodami oficialų naujintuvą",
+      "error": {
+        "not_found": "Antigravitacijos CLI (agy) PATH nerasta. Pirmiausia įdiekite: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Nepavyko paleisti agy naujinimo: {message}",
+        "signal": "agy atnaujinimą nutraukė {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktyvus kelių žingsnių REPL su LLM",

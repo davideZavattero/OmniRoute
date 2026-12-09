@@ -186,6 +186,18 @@
       "provider": "Provayder ID-sinə görə filtrlə",
       "check": "Yeni sorğu üçün kvotanın mövcud olub-olmadığını göstər"
     },
+    "agy": {
+      "description": "Yerli olaraq daxil olan Antigravity CLI hesabı üçün kvotanı göstərin",
+      "json": "Doğma kvota cavabını JSON olaraq yazın",
+      "error": {
+        "output": "Antigravity istifadəsi mətn və JSON dəstəkləyir. JSON üçün --output json istifadə edin.",
+        "timeout_value": "Qravitasiya əleyhinə istifadə millisaniyələrdə müsbət --timeout tələb edir.",
+        "not_found": "Antigravity CLI (agy) PATH-də tapılmadı. https://antigravity.google/docs/cli/tutorial-də quraşdırın",
+        "timeout": "Qravitasiyaya qarşı kvota axtarışı vaxtı bitdi.",
+        "execution": "İstifadəsi mümkün olmadı. {message}",
+        "signal": "agy istifadə {signal} tərəfindən kəsildi."
+      }
+    },
     "logs": {
       "description": "Sorğu çağırışlarının jurnallarını göstər",
       "limit": "Qaytarılacaq jurnal qeydlərinin sayı (standart: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "İcra mühiti qovluğundakı yerli asılılıqları yenidən quraşdırın",
     "repair_force": "Etibarlı olsa belə, məcburi şəkildə yenidən quraşdırın",
     "clean": "İcra mühiti qovluğunu silin (disk sahəsini boşaldır)",
-    "clean_yes": "Təsdiqi ötürün"
+    "clean_yes": "Təsdiqi ötürün",
+    "agy": {
+      "description": "Quraşdırılmış Antigravity CLI rəsmi yeniləyicidən istifadə edərək yeniləyin",
+      "error": {
+        "not_found": "Antigravity CLI (agy) PATH-də tapılmadı. Əvvəlcə onu quraşdırın: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Agy yeniləməsini işə salmaq mümkün olmadı: {message}",
+        "signal": "agy yeniləmə {signal} tərəfindən kəsildi."
+      }
+    }
   },
   "repl": {
     "description": "LLM ilə interaktiv, çoxmərhələli REPL",

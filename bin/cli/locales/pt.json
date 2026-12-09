@@ -186,6 +186,18 @@
       "provider": "Filtrar por ID do fornecedor",
       "check": "Mostrar se existe quota disponível para um novo pedido"
     },
+    "agy": {
+      "description": "Mostrar quota para a conta CLI do Antigravity ligada localmente",
+      "json": "Escreve a resposta da cota nativa como JSON",
+      "error": {
+        "output": "O uso de antigravidade suporta texto e JSON. Utilize --output json para JSON.",
+        "timeout_value": "O uso da antigravidade requer um --timeout positivo em milissegundos.",
+        "not_found": "A antigravidade CLI (agy) não foi encontrada em PATH. Instale-o no https://antigravity.google/docs/cli/tutorial",
+        "timeout": "A pesquisa de quota antigravidade expirou.",
+        "execution": "Não foi possível executar o uso antigo. {message}",
+        "signal": "o uso agy foi interrompido pelo {signal}."
+      }
+    },
     "logs": {
       "description": "Mostrar registos de chamadas de pedidos",
       "limit": "Número de entradas de registo a devolver (predefinição: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Reinstalar as dependências nativas no diretório do runtime",
     "repair_force": "Forçar a reinstalação mesmo que sejam válidas",
     "clean": "Remover o diretório do runtime (liberta espaço em disco)",
-    "clean_yes": "Ignorar confirmação"
+    "clean_yes": "Ignorar confirmação",
+    "agy": {
+      "description": "Atualize o Antigravity CLI instalado utilizando o seu atualizador oficial",
+      "error": {
+        "not_found": "A antigravidade CLI (agy) não foi encontrada em PATH. Instale primeiro: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Não foi possível executar a atualização agy: {message}",
+        "signal": "A atualização do agy foi interrompida pelo {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL interativo com múltiplas interações e LLM",

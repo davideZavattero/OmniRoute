@@ -186,6 +186,18 @@
       "provider": "Sağlayıcı ID'sine göre filtrele",
       "check": "Yeni bir istek için kota olup olmadığını göster"
     },
+    "agy": {
+      "description": "Yerel olarak oturum açmış Antigravity CLI hesabı için kotayı göster",
+      "json": "Yerel kota yanıtını JSON olarak yazın",
+      "error": {
+        "output": "Antigravity kullanımı text ve JSON destekler. JSON için --output json'u kullanın.",
+        "timeout_value": "Yerçekimine karşı kullanım milisaniye cinsinden pozitif bir --timeout gerektirir.",
+        "not_found": "Anti yerçekimi CLI (agy), PATH bulunamadı. https://antigravity.google/docs/cli/tutorial yükleyin",
+        "timeout": "Yer çekimine karşı kota araması zaman aşımına uğradı.",
+        "execution": "Agy kullanımı çalıştırılamadı. {message}",
+        "signal": "agy kullanımı {signal} tarafından kesintiye uğradı."
+      }
+    },
     "logs": {
       "description": "İstek çağrısı günlüklerini göster",
       "limit": "Döndürülecek günlük girdisi sayısı (varsayılan: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Çalışma zamanı dizinindeki yerel bağımlılıkları yeniden yükle",
     "repair_force": "Geçerli olsalar bile yeniden yüklemeyi zorla",
     "clean": "Çalışma zamanı dizinini kaldır (disk alanı açar)",
-    "clean_yes": "Onayı atla"
+    "clean_yes": "Onayı atla",
+    "agy": {
+      "description": "Kurulu Antigravity CLI resmi güncelleyicisini kullanarak güncelleyin",
+      "error": {
+        "not_found": "Anti yerçekimi CLI (agy), PATH bulunamadı. İlk önce onu yükleyin: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Agy güncellemesi çalıştırılamadı: {message}",
+        "signal": "agy güncellemesi {signal} tarafından kesintiye uğradı."
+      }
+    }
   },
   "repl": {
     "description": "LLM ile etkileşimli, çok turlu REPL",

@@ -186,6 +186,18 @@
       "provider": "Filtrirajte po ID-ju ponudnika",
       "check": "Prikažite, ali je kvota na voljo za novo zahtevo"
     },
+    "agy": {
+      "description": "Prikaži kvoto za lokalno prijavljeni račun Antigravity CLI",
+      "json": "Izvorni odgovor kvote zapišite kot JSON",
+      "error": {
+        "output": "Uporaba antigravitacije podpira besedilo in JSON. Uporabite --output json za JSON.",
+        "timeout_value": "Uporaba antigravitacije zahteva pozitiven --timeout v milisekundah.",
+        "not_found": "Antigravitacije CLI (agy) ni bilo mogoče najti na PATH. Namestite ga na https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Časovna omejitev iskanja antigravitacijske kvote je potekla.",
+        "execution": "Agy uporabe ni bilo mogoče zagnati. {message}",
+        "signal": "uporabo agy je prekinil {signal}."
+      }
+    },
     "logs": {
       "description": "Prikažite dnevnike klicev zahtev",
       "limit": "Število vrnjenih vnosov dnevnika (privzeto: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Znova namesti izvorne odvisnosti v imenik izvajalnega okolja",
     "repair_force": "Vsili ponovno namestitev, tudi če so odvisnosti veljavne",
     "clean": "Odstrani imenik izvajalnega okolja (sprosti prostor na disku)",
-    "clean_yes": "Preskoči potrditev"
+    "clean_yes": "Preskoči potrditev",
+    "agy": {
+      "description": "Posodobite nameščeno Antigravity CLI z uradnim programom za posodobitev",
+      "error": {
+        "not_found": "Antigravitacije CLI (agy) ni bilo mogoče najti na PATH. Najprej ga namestite: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Posodobitve agy ni bilo mogoče zagnati: {message}",
+        "signal": "Posodobitev agy je prekinil {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktivni večkrožni REPL z LLM",

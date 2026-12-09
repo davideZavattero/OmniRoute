@@ -186,6 +186,18 @@
       "provider": "Suodata palveluntarjoajan tunnuksen mukaan",
       "check": "Näytä, onko kiintiötä käytettävissä uudelle pyynnölle"
     },
+    "agy": {
+      "description": "Näytä kiintiö paikallisesti sisäänkirjautuneelle Antigravity CLI -tilille",
+      "json": "Kirjoita alkuperäisen kiintiön vastaukseksi JSON",
+      "error": {
+        "output": "Antigravitaatio tukee tekstiä ja JSON. Käytä --output json -tiedostoa JSON lle.",
+        "timeout_value": "Antigravitaatio vaatii positiivisen --timeout n millisekunneissa.",
+        "not_found": "Antigravitaatiota CLI (agy) ei löytynyt PATH. Asenna se https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Antigravitaatiokiintiön haku aikakatkaistiin.",
+        "execution": "Ei voitu käynnistää agy käyttöä. {message}",
+        "signal": "agy käytön keskeytti {signal}."
+      }
+    },
     "logs": {
       "description": "Näytä pyyntökutsujen lokit",
       "limit": "Palautettavien lokimerkintöjen määrä (oletus: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Asenna natiivit riippuvuudet uudelleen ajonaikaisen ympäristön hakemistoon",
     "repair_force": "Pakota uudelleenasennus, vaikka riippuvuudet olisivat kelvollisia",
     "clean": "Poista ajonaikaisen ympäristön hakemisto (vapauttaa levytilaa)",
-    "clean_yes": "Ohita vahvistus"
+    "clean_yes": "Ohita vahvistus",
+    "agy": {
+      "description": "Päivitä asennettu Antigravity CLI sen virallisella päivitysohjelmalla",
+      "error": {
+        "not_found": "Antigravitaatiota CLI (agy) ei löytynyt PATH. Asenna se ensin: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Ei voitu suorittaa agy päivitystä: {message}",
+        "signal": "agy päivityksen keskeytti {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktiivinen monivaiheinen REPL LLM:n kanssa",

@@ -186,6 +186,18 @@
       "provider": "Tace ta ID na mai samarwa",
       "check": "Nuna ko akwai isasshen rabo don sabuwar buƙata"
     },
+    "agy": {
+      "description": "Nuna keɓaɓɓun keɓaɓɓun asusun Antigravity CLI mai shiga cikin gida",
+      "json": "Rubuta martanin kaso na asali a matsayin JSON",
+      "error": {
+        "output": "Amfani da antigravity yana goyan bayan rubutu da JSON. Yi amfani da --output json don JSON.",
+        "timeout_value": "Amfani da antigravity yana buƙatar ingantaccen --timeout a cikin millise seconds.",
+        "not_found": "Antigravity CLI (agy) ba a samu akan PATH. Sanya shi a https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Neman adadin adadin Antigravity ya ƙare.",
+        "execution": "An kasa yin amfani da rashin hankali. {message}",
+        "signal": "{signal} ta katse amfani da agy."
+      }
+    },
     "logs": {
       "description": "Nuna rajistocin kiran buƙata",
       "limit": "Adadin bayanan rajista da za a dawo da su (tsoho: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Sake shigar da abubuwan dogaro na asali a kundin adireshin runtime",
     "repair_force": "Tilasta sake shigarwa ko da suna ingantattu",
     "clean": "Cire kundin adireshin runtime (yana 'yantar da sararin faifai)",
-    "clean_yes": "Tsallake tabbatarwa"
+    "clean_yes": "Tsallake tabbatarwa",
+    "agy": {
+      "description": "Ƙaddamar da shigar Antigravity CLI ta amfani da sabuntawa na hukuma",
+      "error": {
+        "not_found": "Antigravity CLI (agy) ba a samu akan PATH. Shigar da shi farko: https://antigravity.google/docs/cli/tutorial",
+        "execution": "An kasa gudanar da sabuntawa agy: {message}",
+        "signal": "agy update aka katse ta {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL mai mu'amala da zagaye da yawa tare da LLM",

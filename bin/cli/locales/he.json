@@ -186,6 +186,18 @@
       "provider": "סינון לפי מזהה ספק",
       "check": "הצגה אם המכסה זמינה לבקשה חדשה"
     },
+    "agy": {
+      "description": "הצג מכסה עבור חשבון Antigravity CLI עם כניסה מקומית",
+      "json": "כתוב את תגובת המכסה הילידים כ- JSON",
+      "error": {
+        "output": "שימוש נגד כבידה תומך בטקסט וב- JSON. השתמש ב- --output json עבור JSON.",
+        "timeout_value": "שימוש נגד כבידה דורש --timeout חיובי באלפיות שניות.",
+        "not_found": "Anti-gravity CLI (agy) לא נמצא ב- PATH. תתקין את זה ב- https://antigravity.google/docs/cli/tutorial",
+        "timeout": "הזמן הקצוב לבדיקת מכסת אנטי כבידה.",
+        "execution": "לא ניתן להפעיל שימוש מיושן. {message}",
+        "signal": "השימוש ב-agy הופסק על ידי {signal}."
+      }
+    },
     "logs": {
       "description": "הצגת יומני קריאות בקשות",
       "limit": "מספר רשומות היומן שיוחזרו (ברירת מחדל: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "התקנה מחדש של התלויות המקוריות בספריית זמן הריצה",
     "repair_force": "אילוץ התקנה מחדש גם אם הן תקינות",
     "clean": "הסרת ספריית זמן הריצה (מפנה שטח בדיסק)",
-    "clean_yes": "דילוג על האישור"
+    "clean_yes": "דילוג על האישור",
+    "agy": {
+      "description": "עדכן את Antigravity CLI המותקן באמצעות המעדכן הרשמי שלו",
+      "error": {
+        "not_found": "Anti-gravity CLI (agy) לא נמצא ב- PATH. התקן אותו קודם: https://antigravity.google/docs/cli/tutorial",
+        "execution": "לא ניתן היה להריץ את עדכון Agy: {message}",
+        "signal": "עדכון agy הופסק על ידי {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL אינטראקטיבי רב-שלבי עם LLM",

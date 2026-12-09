@@ -186,6 +186,18 @@
       "provider": "Filtrovať podľa ID poskytovateľa",
       "check": "Zobraziť, či je kvóta dostupná pre novú požiadavku"
     },
+    "agy": {
+      "description": "Zobraziť kvótu pre lokálne prihlásený účet Antigravity CLI",
+      "json": "Napíšte odpoveď na natívnu kvótu ako JSON",
+      "error": {
+        "output": "Antigravitačné použitie podporuje text a JSON. Použite --output json pre JSON.",
+        "timeout_value": "Antigravitačné použitie vyžaduje kladné --timeout v milisekundách.",
+        "not_found": "Antigravitačná CLI (agy) sa na PATH nenašla. Nainštalujte ho na https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Časový limit vyhľadávania antigravitačnej kvóty vypršal.",
+        "execution": "Nepodarilo sa spustiť opakované použitie. {message}",
+        "signal": "agy používanie bolo prerušené {signal}."
+      }
+    },
     "logs": {
       "description": "Zobraziť protokoly volaní požiadaviek",
       "limit": "Počet položiek protokolu, ktoré sa majú vrátiť (predvolené: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Preinštalovať natívne závislosti v adresári behového prostredia",
     "repair_force": "Vynútiť preinštalovanie, aj keď sú platné",
     "clean": "Odstrániť adresár behového prostredia (uvoľní miesto na disku)",
-    "clean_yes": "Preskočiť potvrdenie"
+    "clean_yes": "Preskočiť potvrdenie",
+    "agy": {
+      "description": "Aktualizujte nainštalovaný Antigravity CLI pomocou jeho oficiálneho aktualizátora",
+      "error": {
+        "not_found": "Antigravitačná CLI (agy) sa na PATH nenašla. Najprv ho nainštalujte: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Nepodarilo sa spustiť agy aktualizáciu: {message}",
+        "signal": "Aktualizácia agy bola prerušená {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktívny viackolový REPL s LLM",

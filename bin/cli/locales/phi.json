@@ -186,6 +186,18 @@
       "provider": "I-filter ayon sa provider ID",
       "check": "Ipakita kung may available na quota para sa bagong request"
     },
+    "agy": {
+      "description": "Ipakita ang quota para sa lokal na naka-sign in na Antigravity CLI account",
+      "json": "Isulat ang katutubong tugon sa quota bilang JSON",
+      "error": {
+        "output": "Sinusuportahan ng paggamit ng antigravity ang text at JSON. Gamitin --output json para sa JSON.",
+        "timeout_value": "Ang paggamit ng antigravity ay nangangailangan ng positibong --timeout sa millisecond.",
+        "not_found": "Hindi nakita ang antigravity CLI (agy) sa PATH. I-install ito sa https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Nag-time out ang antigravity quota lookup.",
+        "execution": "Hindi mapatakbo ang agy na paggamit. {message}",
+        "signal": "agy ang paggamit ay naantala ng {signal}."
+      }
+    },
     "logs": {
       "description": "Ipakita ang mga log ng request call",
       "limit": "Bilang ng mga entry sa log na ibabalik (default: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Muling i-install ang mga native dependency sa runtime directory",
     "repair_force": "Pilitin ang muling pag-install kahit valid",
     "clean": "Alisin ang runtime directory (nagpapalaya ng espasyo sa disk)",
-    "clean_yes": "Laktawan ang kumpirmasyon"
+    "clean_yes": "Laktawan ang kumpirmasyon",
+    "agy": {
+      "description": "I-update ang naka-install na Antigravity CLI gamit ang opisyal na updater nito",
+      "error": {
+        "not_found": "Hindi nakita ang antigravity CLI (agy) sa PATH. I-install muna ito: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Hindi mapatakbo ang agy update: {message}",
+        "signal": "agy update ay nagambala ni {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktibong multi-turn REPL gamit ang LLM",

@@ -186,6 +186,18 @@
       "provider": "ត្រងតាមលេខសម្គាល់ provider",
       "check": "បង្ហាញថាតើមានកូតាសម្រាប់សំណើថ្មីឬអត់"
     },
+    "agy": {
+      "description": "បង្ហាញកូតាសម្រាប់គណនី Antigravity CLI ដែលបានចូលក្នុងតំបន់",
+      "json": "សរសេរការឆ្លើយតបកូតាដើមជា JSON",
+      "error": {
+        "output": "ការប្រើប្រាស់ Antigravity គាំទ្រអត្ថបទ និង JSON។ ប្រើ --output json សម្រាប់ JSON។",
+        "timeout_value": "ការប្រើប្រាស់ Antigravity ទាមទារ --timeout វិជ្ជមានគិតជាមិល្លីវិនាទី។",
+        "not_found": "Antigravity CLI (agy) មិនត្រូវបានរកឃើញនៅលើ PATH ទេ។ ដំឡើងវានៅ https://antigravity.google/docs/cli/tutorial",
+        "timeout": "ការរកមើលកូតា Antigravity អស់ពេលហើយ។",
+        "execution": "មិនអាចដំណើរការការប្រើប្រាស់។ {message}",
+        "signal": "ការប្រើប្រាស់ agy ត្រូវបានរំខានដោយ {signal}។"
+      }
+    },
     "logs": {
       "description": "បង្ហាញកំណត់ហេតុការហៅសំណើ",
       "limit": "ចំនួនធាតុកំណត់ហេតុដែលត្រូវត្រឡប់ (លំនាំដើម៖ 100)",
@@ -1287,7 +1299,15 @@
     "repair": "ដំឡើងភាពអាស្រ័យដើមឡើងវិញក្នុងថត runtime",
     "repair_force": "បង្ខំឱ្យដំឡើងឡើងវិញ ទោះបីជាមានសុពលភាពក៏ដោយ",
     "clean": "លុបថត runtime (បង្កើនទំហំថាសទំនេរ)",
-    "clean_yes": "រំលងការបញ្ជាក់"
+    "clean_yes": "រំលងការបញ្ជាក់",
+    "agy": {
+      "description": "ធ្វើបច្ចុប្បន្នភាព Antigravity CLI ដែលបានដំឡើងដោយប្រើកម្មវិធីអាប់ដេតផ្លូវការរបស់វា។",
+      "error": {
+        "not_found": "Antigravity CLI (agy) មិនត្រូវបានរកឃើញនៅលើ PATH ទេ។ ដំឡើងវាជាមុនសិន៖ https://antigravity.google/docs/cli/tutorial",
+        "execution": "មិនអាចដំណើរការអាប់ដេត agy: {message}",
+        "signal": "បច្ចុប្បន្នភាព agy ត្រូវបានរំខានដោយ {signal}។"
+      }
+    }
   },
   "repl": {
     "description": "REPL អន្តរកម្មជាច្រើនវេនជាមួយ LLM",

@@ -186,6 +186,18 @@
       "provider": "Filtruj według identyfikatora dostawcy",
       "check": "Pokaż, czy limit pozwala na nowe żądanie"
     },
+    "agy": {
+      "description": "Pokaż limit dla lokalnie zalogowanego konta Antigravity CLI",
+      "json": "Zapisz natywną odpowiedź dotyczącą przydziału jako JSON",
+      "error": {
+        "output": "Użycie antygrawitacji obsługuje tekst i JSON. Użyj --output json dla JSON.",
+        "timeout_value": "Korzystanie z antygrawitacji wymaga dodatniego --timeout w milisekundach.",
+        "not_found": "Na PATH nie znaleziono antygrawitacji CLI (agy). Zainstaluj go w https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Upłynął limit czasu wyszukiwania limitu antygrawitacyjnego.",
+        "execution": "Nie można uruchomić Agy Use. {message}",
+        "signal": "agy użycie zostało przerwane przez {signal}."
+      }
+    },
     "logs": {
       "description": "Pokaż dzienniki wywołań żądań",
       "limit": "Liczba zwracanych wpisów dziennika (domyślnie: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Zainstaluj ponownie natywne zależności w katalogu środowiska uruchomieniowego",
     "repair_force": "Wymuś ponowną instalację, nawet jeśli zależności są prawidłowe",
     "clean": "Usuń katalog środowiska uruchomieniowego (zwalnia miejsce na dysku)",
-    "clean_yes": "Pomiń potwierdzenie"
+    "clean_yes": "Pomiń potwierdzenie",
+    "agy": {
+      "description": "Zaktualizuj zainstalowaną wersję Antigravity CLI za pomocą oficjalnego aktualizatora",
+      "error": {
+        "not_found": "Na PATH nie znaleziono antygrawitacji CLI (agy). Najpierw zainstaluj: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Nie można uruchomić aktualizacji Agy: {message}",
+        "signal": "Aktualizacja agy została przerwana przez {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktywny, wieloturowy REPL z LLM",

@@ -186,6 +186,18 @@
       "provider": "በአቅራቢ መታወቂያ አጣራ",
       "check": "ለአዲስ ጥያቄ ኮታ መኖሩን አሳይ"
     },
+    "agy": {
+      "description": "በአገር ውስጥ የገባው Antigravity CLI መለያ ኮታ አሳይ",
+      "json": "የቤተኛ ኮታ ምላሽ እንደ JSON ይፃፉ",
+      "error": {
+        "output": "አንቲስበት አጠቃቀም ጽሑፍን እና JSON ን ይደግፋል። ለ JSON--output json ይጠቀሙ።",
+        "timeout_value": "Antigravity አጠቃቀም በሚሊሰከንዶች አዎንታዊ --timeout ያስፈልገዋል።",
+        "not_found": "Antigravity CLI (agy) PATH ላይ አልተገኘም። በ https://antigravity.google/docs/cli/tutorial ላይ ይጫኑት።",
+        "timeout": "የአንቲግራቪቲ ኮታ ፍለጋ ጊዜ አልቋል።",
+        "execution": "የተዛባ አጠቃቀምን ማስኬድ አልተቻለም። {message}",
+        "signal": "የ agy አጠቃቀም በ {signal} ተቋርጧል።"
+      }
+    },
     "logs": {
       "description": "የጥያቄ ጥሪ ምዝግቦችን አሳይ",
       "limit": "የሚመለሱ የምዝግብ ግቤቶች ብዛት (ነባሪ፦ 100)",
@@ -1287,7 +1299,15 @@
     "repair": "በruntime ማውጫ ውስጥ ያሉ የአገርኛ ጥገኞችን እንደገና ጫን",
     "repair_force": "ትክክለኛ ቢሆኑም እንኳ እንደገና በግድ ጫን",
     "clean": "የruntime ማውጫውን አስወግድ (የዲስክ ቦታ ያስለቅቃል)",
-    "clean_yes": "ማረጋገጫን ዝለል"
+    "clean_yes": "ማረጋገጫን ዝለል",
+    "agy": {
+      "description": "የተጫነውን Antigravity CLI ኦፊሴላዊውን ማዘመኛ በመጠቀም ያዘምኑ",
+      "error": {
+        "not_found": "Antigravity CLI (agy) PATH ላይ አልተገኘም። መጀመሪያ ይጫኑት: https://antigravity.google/docs/cli/tutorial",
+        "execution": "agy ዝማኔን ማስኬድ አልተቻለም {message}",
+        "signal": "agy ዝማኔ በ {signal} ተቋርጧል።"
+      }
+    }
   },
   "repl": {
     "description": "ከLLM ጋር በይነተገናኝ ባለብዙ-ዙር REPL",

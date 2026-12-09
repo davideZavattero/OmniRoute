@@ -186,6 +186,17 @@
       "provider": "Filtrer etter leverandør-ID",
       "check": "Vis om kvote er tilgjengelig for en ny forespørsel"
     },
+    "agy": {
+      "json": "Skriv det opprinnelige kvotesvaret som JSON",
+      "error": {
+        "output": "Antigravitasjonsbruk støtter tekst og JSON. Bruk --output json for JSON.",
+        "timeout_value": "Antigravitasjonsbruk krever en positiv --timeout i millisekunder.",
+        "not_found": "Antigravity CLI (agy) ble ikke funnet på PATH. Installer den på https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Antigravity-kvoteoppslag ble tidsavbrutt.",
+        "execution": "Kunne ikke kjøre gammel bruk. {message}",
+        "signal": "agy-bruken ble avbrutt av {signal}."
+      }
+    },
     "logs": {
       "description": "Vis logger over forespørselskall",
       "limit": "Antall loggoppføringer som skal returneres (standard: 100)",
@@ -1287,7 +1298,14 @@
     "repair": "Installer native avhengigheter på nytt i kjøretidskatalogen",
     "repair_force": "Tving ny installasjon selv om de er gyldige",
     "clean": "Fjern kjøretidskatalogen (frigjør diskplass)",
-    "clean_yes": "Hopp over bekreftelse"
+    "clean_yes": "Hopp over bekreftelse",
+    "agy": {
+      "description": "Oppdater den installerte Antigravity CLI med den offisielle oppdateringen",
+      "error": {
+        "not_found": "Antigravity CLI (agy) ble ikke funnet på PATH. Installer det først: https://antigravity.google/docs/cli/tutorial",
+        "signal": "agy-oppdateringen ble avbrutt av {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktiv REPL med flere runder og LLM",

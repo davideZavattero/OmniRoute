@@ -186,6 +186,18 @@
       "provider": "Filtrēt pēc pakalpojuma sniedzēja ID",
       "check": "Rādīt, vai kvota ir pieejama jaunam pieprasījumam"
     },
+    "agy": {
+      "description": "Rādīt kvotu lokāli pierakstītam Antigravity CLI kontam",
+      "json": "Ierakstiet vietējās kvotas atbildi kā JSON",
+      "error": {
+        "output": "Antigravitācijas izmantošana atbalsta tekstu un JSON. JSON izmantojiet --output json.",
+        "timeout_value": "Antigravitācijas izmantošanai ir nepieciešams pozitīvs --timeout milisekundēs.",
+        "not_found": "Antigravitācijas CLI (agy) netika atrasta uz PATH. Instalējiet to vietnē https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Antigravitācijas kvotas uzmeklēšanas noildze.",
+        "execution": "Nevarēja palaist agy lietojumu. {message}",
+        "signal": "agy lietošanu pārtrauca {signal}."
+      }
+    },
     "logs": {
       "description": "Rādīt pieprasījumu zvanu žurnālus",
       "limit": "Žurnāla ierakstu skaits, ko atgriezt (noklusējums: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Pārinstalēt natīvās atkarības runtime direktorijā",
     "repair_force": "Piespiedu pārinstalēšana pat ja derīgs",
     "clean": "Izņemt runtime direktoriju (atbrīvo diska vietu)",
-    "clean_yes": "Izlaidīt apstiprināšanu"
+    "clean_yes": "Izlaidīt apstiprināšanu",
+    "agy": {
+      "description": "Atjauniniet instalēto Antigravity CLI, izmantojot tā oficiālo atjauninātāju",
+      "error": {
+        "not_found": "Antigravitācijas CLI (agy) netika atrasta uz PATH. Vispirms instalējiet to: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Nevarēja palaist agy atjauninājumu: {message}",
+        "signal": "agy atjaunināšanu pārtrauca {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktīva daudzposmu REPL ar LLM",

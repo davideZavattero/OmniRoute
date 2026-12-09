@@ -186,6 +186,18 @@
       "provider": "Filter berdasarkan ID provider",
       "check": "Tampilkan apakah kuota tersedia untuk permintaan baru"
     },
+    "agy": {
+      "description": "Tampilkan kuota untuk akun CLI Antigravitasi yang masuk secara lokal",
+      "json": "Tulis respons kuota asli sebagai JSON",
+      "error": {
+        "output": "Penggunaan antigravitasi mendukung text dan JSON. Gunakan --output json untuk JSON.",
+        "timeout_value": "Penggunaan antigravitasi memerlukan --timeout positif dalam milidetik.",
+        "not_found": "Antigravitasi CLI (agy) tidak ditemukan di PATH. Instal di https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Waktu pencarian kuota antigravitasi telah habis.",
+        "execution": "Tidak dapat menjalankan penggunaan lama. {message}",
+        "signal": "penggunaan agy terganggu oleh {signal}."
+      }
+    },
     "logs": {
       "description": "Tampilkan log panggilan permintaan",
       "limit": "Jumlah entri log yang akan dikembalikan (default: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Instal ulang dependensi native di direktori runtime",
     "repair_force": "Paksa instal ulang meskipun valid",
     "clean": "Hapus direktori runtime (mengosongkan ruang disk)",
-    "clean_yes": "Lewati konfirmasi"
+    "clean_yes": "Lewati konfirmasi",
+    "agy": {
+      "description": "Perbarui CLI Antigravitasi yang terinstal menggunakan pembaru resminya",
+      "error": {
+        "not_found": "Antigravitasi CLI (agy) tidak ditemukan di PATH. Instal dulu: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Tidak dapat menjalankan pembaruan agy: {message}",
+        "signal": "pembaruan agy terganggu oleh {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL multi-giliran interaktif dengan LLM",

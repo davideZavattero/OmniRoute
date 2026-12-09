@@ -186,6 +186,18 @@
       "provider": "Provayder identifikatori boʻyicha filtrlash",
       "check": "Yangi soʻrov uchun kvota mavjudligini koʻrsatish"
     },
+    "agy": {
+      "description": "Mahalliy tizimga kirgan Antigravity CLI hisobi uchun kvotani ko'rsatish",
+      "json": "Mahalliy kvota javobini JSON sifatida yozing",
+      "error": {
+        "output": "Antigravitatsiyadan foydalanish matn va JSON ni qo'llab-quvvatlaydi. JSON uchun --output json dan foydalaning.",
+        "timeout_value": "Antigravitatsiyadan foydalanish millisekundlarda ijobiy --timeout talab qiladi.",
+        "not_found": "Antigravity CLI (agy) PATH da topilmadi. Uni https://antigravity.google/docs/cli/tutorial-ga o'rnating",
+        "timeout": "Gravitatsiyaga qarshi kvotani qidirish vaqti tugadi.",
+        "execution": "Agy foydalanishni ishga tushirib bo'lmadi. {message}",
+        "signal": "agy foydalanish {signal} tomonidan to'xtatildi."
+      }
+    },
     "logs": {
       "description": "Soʻrov chaqiruvlari jurnallarini koʻrsatish",
       "limit": "Qaytariladigan jurnal yozuvlari soni (standart: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Bajarilish muhiti katalogidagi mahalliy bog‘liqliklarni qayta o‘rnatish",
     "repair_force": "Yaroqli bo‘lsa ham majburan qayta o‘rnatish",
     "clean": "Bajarilish muhiti katalogini o‘chirish (diskdagi joyni bo‘shatadi)",
-    "clean_yes": "Tasdiqlashni o‘tkazib yuborish"
+    "clean_yes": "Tasdiqlashni o‘tkazib yuborish",
+    "agy": {
+      "description": "O'rnatilgan Antigravity CLI rasmiy yangilash dasturidan foydalanib yangilang",
+      "error": {
+        "not_found": "Antigravity CLI (agy) PATH da topilmadi. Avval uni o'rnating: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Agy yangilanishini ishga tushirib bo'lmadi: {message}",
+        "signal": "agy yangilanishi {signal} tomonidan to'xtatildi."
+      }
+    }
   },
   "repl": {
     "description": "LLM bilan interaktiv ko‘p bosqichli REPL",

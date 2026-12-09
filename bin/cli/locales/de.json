@@ -186,6 +186,18 @@
       "provider": "Nach Anbieter-ID filtern",
       "check": "Anzeigen, ob Kontingent für eine neue Anfrage verfügbar ist"
     },
+    "agy": {
+      "description": "Kontingent für das lokal angemeldete Antigravity- CLI Konto anzeigen",
+      "json": "Schreiben Sie die native Quotenantwort als JSON",
+      "error": {
+        "output": "Die Verwendung von Antigravity unterstützt Text und JSON. Verwenden Sie --output json für JSON.",
+        "timeout_value": "Für die Nutzung der Antigravitation ist ein positiver --timeout in Millisekunden erforderlich.",
+        "not_found": "Antigravity CLI (agy) wurde auf PATH nicht gefunden. Installieren Sie es bei https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Zeitüberschreitung bei der Antigravitationskontingentsuche.",
+        "execution": "AGY-Nutzung konnte nicht ausgeführt werden. {message}",
+        "signal": "Die Nutzung von agy wurde durch {signal} unterbrochen."
+      }
+    },
     "logs": {
       "description": "Protokolle der Anfrageaufrufe anzeigen",
       "limit": "Anzahl der zurückzugebenden Protokolleinträge (Standard: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Native Abhängigkeiten im Laufzeitverzeichnis neu installieren",
     "repair_force": "Neuinstallation erzwingen, auch wenn sie gültig sind",
     "clean": "Laufzeitverzeichnis entfernen (gibt Speicherplatz frei)",
-    "clean_yes": "Bestätigung überspringen"
+    "clean_yes": "Bestätigung überspringen",
+    "agy": {
+      "description": "Aktualisieren Sie das installierte Antigravity CLI mit seinem offiziellen Updater",
+      "error": {
+        "not_found": "Antigravity CLI (agy) wurde auf PATH nicht gefunden. Installieren Sie es zuerst: https://antigravity.google/docs/cli/tutorial",
+        "execution": "agy update: {message} konnte nicht ausgeführt werden",
+        "signal": "Das agy-Update wurde durch {signal} unterbrochen."
+      }
+    }
   },
   "repl": {
     "description": "Interaktive mehrstufige REPL mit LLM",

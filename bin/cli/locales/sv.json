@@ -186,6 +186,18 @@
       "provider": "Filtrera efter leverantörs-ID",
       "check": "Visa om kvoten är tillgänglig för en ny begäran"
     },
+    "agy": {
+      "description": "Visa kvot för det lokalt inloggade Antigravity CLI kontot",
+      "json": "Skriv det ursprungliga kvotsvaret som JSON",
+      "error": {
+        "output": "Antigravitationsanvändning stöder text och JSON. Använd --output json för JSON.",
+        "timeout_value": "Antigravitationsanvändning kräver en positiv --timeout i millisekunder.",
+        "not_found": "Antigravity CLI (agy) hittades inte på PATH. Installera den på https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Tidsgräns för sökning av antigravitationskvot togs.",
+        "execution": "Kunde inte köra äldre användning. {message}",
+        "signal": "agy-användning avbröts av {signal}."
+      }
+    },
     "logs": {
       "description": "Visa anropsloggar för begäranden",
       "limit": "Antal loggposter som ska returneras (standard: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Installera om inbyggda beroenden i körningskatalogen",
     "repair_force": "Tvinga ominstallation även om de är giltiga",
     "clean": "Ta bort körningskatalogen (frigör diskutrymme)",
-    "clean_yes": "Hoppa över bekräftelse"
+    "clean_yes": "Hoppa över bekräftelse",
+    "agy": {
+      "description": "Uppdatera den installerade Antigravity CLI med dess officiella uppdatering",
+      "error": {
+        "not_found": "Antigravity CLI (agy) hittades inte på PATH. Installera det först: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Kunde inte köra agy update: {message}",
+        "signal": "agy-uppdateringen avbröts av {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktiv REPL med flera turer och LLM",

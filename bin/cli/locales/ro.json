@@ -186,6 +186,18 @@
       "provider": "Filtrează după ID-ul furnizorului",
       "check": "Afișează dacă există cotă disponibilă pentru o solicitare nouă"
     },
+    "agy": {
+      "description": "Afișați cota pentru contul Antigravity CLI conectat local",
+      "json": "Scrieți răspunsul cotei native ca JSON",
+      "error": {
+        "output": "Utilizarea antigravitațională acceptă text și JSON. Utilizați --output json pentru JSON.",
+        "timeout_value": "Utilizarea antigravitațională necesită un --timeout pozitiv în milisecunde.",
+        "not_found": "Antigravitația CLI (agy) nu a fost găsită pe PATH. Instalați-l la https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Căutarea cotei antigravitaționale a expirat.",
+        "execution": "Nu s-a putut rula utilizarea agy. {message}",
+        "signal": "utilizarea agy a fost întreruptă de {signal}."
+      }
+    },
     "logs": {
       "description": "Afișează jurnalele apelurilor de solicitare",
       "limit": "Numărul de intrări de jurnal returnate (implicit: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Reinstalează dependențele native în directorul de execuție",
     "repair_force": "Forțează reinstalarea chiar dacă sunt valide",
     "clean": "Elimină directorul de execuție (eliberează spațiu pe disc)",
-    "clean_yes": "Omite confirmarea"
+    "clean_yes": "Omite confirmarea",
+    "agy": {
+      "description": "Actualizați Antigravity CLI instalat folosind actualizatorul său oficial",
+      "error": {
+        "not_found": "Antigravitația CLI (agy) nu a fost găsită pe PATH. Instalează-l mai întâi: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Nu s-a putut rula agy update: {message}",
+        "signal": "agy update a fost întreruptă de {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL interactiv cu LLM, în mai multe etape",

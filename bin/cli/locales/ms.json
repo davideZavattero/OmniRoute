@@ -186,6 +186,18 @@
       "provider": "Tapis mengikut ID penyedia",
       "check": "Tunjukkan sama ada kuota tersedia untuk permintaan baharu"
     },
+    "agy": {
+      "description": "Tunjukkan kuota untuk akaun CLI Antigraviti yang dilog masuk secara tempatan",
+      "json": "Tulis respons kuota asli sebagai JSON",
+      "error": {
+        "output": "Penggunaan antigraviti menyokong teks dan JSON. Gunakan --output json untuk JSON.",
+        "timeout_value": "Penggunaan antigraviti memerlukan --timeout positif dalam milisaat.",
+        "not_found": "Antigraviti CLI (agy) tidak ditemui pada PATH. Pasang di https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Pencarian kuota antigraviti tamat masa.",
+        "execution": "Tidak dapat menjalankan penggunaan agy. {message}",
+        "signal": "penggunaan agy telah diganggu oleh {signal}."
+      }
+    },
     "logs": {
       "description": "Tunjukkan log panggilan permintaan",
       "limit": "Bilangan entri log untuk dikembalikan (lalai: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Pasang semula kebergantungan natif dalam direktori masa jalan",
     "repair_force": "Paksa pemasangan semula walaupun sah",
     "clean": "Alih keluar direktori masa jalan (mengosongkan ruang cakera)",
-    "clean_yes": "Langkau pengesahan"
+    "clean_yes": "Langkau pengesahan",
+    "agy": {
+      "description": "Kemas kini CLI Antigraviti yang dipasang menggunakan pengemas kini rasminya",
+      "error": {
+        "not_found": "Antigraviti CLI (agy) tidak ditemui pada PATH. Pasang dahulu: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Tidak dapat menjalankan kemas kini agy: {message}",
+        "signal": "kemas kini agy telah diganggu oleh {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL berbilang giliran interaktif dengan LLM",

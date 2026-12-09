@@ -186,6 +186,18 @@
       "provider": "Szűrés szolgáltatóazonosító alapján",
       "check": "Annak megjelenítése, hogy rendelkezésre áll-e kvóta egy új kéréshez"
     },
+    "agy": {
+      "description": "Kvóta megjelenítése a helyileg bejelentkezett Antigravity CLI fiókhoz",
+      "json": "A natív kvótaválaszt JSON ként írja be",
+      "error": {
+        "output": "Az antigravitációs használat támogatja a szöveget és JSON. Használja --output json fájlt JSON.",
+        "timeout_value": "Az antigravitáció használatához pozitív --timeout szükséges ezredmásodpercben.",
+        "not_found": "Antigravitációs CLI (agy) nem található a PATH. Telepítse a https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Az antigravitációs kvóta keresése időtúllépést szenvedett.",
+        "execution": "Az agy használatot nem sikerült futtatni. {message}",
+        "signal": "agy használatát a {signal} megszakította."
+      }
+    },
     "logs": {
       "description": "Kéréshívási naplók megjelenítése",
       "limit": "Visszaadandó naplóbejegyzések száma (alapértelmezett: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "A natív függőségek újratelepítése a futtatókörnyezet könyvtárában",
     "repair_force": "Kényszerített újratelepítés akkor is, ha érvényesek",
     "clean": "A futtatókörnyezet könyvtárának eltávolítása (lemezterületet szabadít fel)",
-    "clean_yes": "Megerősítés kihagyása"
+    "clean_yes": "Megerősítés kihagyása",
+    "agy": {
+      "description": "Frissítse a telepített Antigravity CLI a hivatalos frissítő segítségével",
+      "error": {
+        "not_found": "Antigravitációs CLI (agy) nem található a PATH. Először telepítse: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Nem sikerült futtatni az agy frissítést: {message}",
+        "signal": "agy frissítést megszakította a {signal}."
+      }
+    }
   },
   "repl": {
     "description": "Interaktív, többfordulós REPL LLM-mel",

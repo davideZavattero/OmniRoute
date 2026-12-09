@@ -186,6 +186,18 @@
       "provider": "Chuja kwa kitambulisho cha mtoa huduma",
       "check": "Onyesha ikiwa kiwango kinapatikana kwa ombi jipya"
     },
+    "agy": {
+      "description": "Onyesha kiasi cha akaunti ya Antigravity CLI iliyoingia ndani ya nchi",
+      "json": "Andika jibu la kiasi asilia kama JSON",
+      "error": {
+        "output": "Matumizi ya Antigravity inasaidia maandishi na JSON. Tumia --output json kwa JSON.",
+        "timeout_value": "Matumizi ya antigravity yanahitaji --timeout chanya katika milisekunde.",
+        "not_found": "Antigravity CLI (agy) haikupatikana kwenye PATH. Isakinishe kwa https://antigravity.google/docs/cli/tutorial",
+        "timeout": "Utafutaji wa mgawo wa Antigravity umekwisha.",
+        "execution": "Haikuweza kuendesha matumizi ya agy. {message}",
+        "signal": "matumizi ya agy yalikatizwa na {signal}."
+      }
+    },
     "logs": {
       "description": "Onyesha kumbukumbu za miito ya maombi",
       "limit": "Idadi ya maingizo ya kumbukumbu ya kurejesha (chaguo-msingi: 100)",
@@ -1287,7 +1299,15 @@
     "repair": "Sakinisha upya vitegemezi asilia katika saraka ya mazingira ya utekelezaji",
     "repair_force": "Lazimisha usakinishaji upya hata kama ni halali",
     "clean": "Ondoa saraka ya mazingira ya utekelezaji (huongeza nafasi huru ya diski)",
-    "clean_yes": "Ruka uthibitisho"
+    "clean_yes": "Ruka uthibitisho",
+    "agy": {
+      "description": "Sasisha Antigravity CLI iliyosakinishwa kwa kutumia kiboreshaji chake rasmi",
+      "error": {
+        "not_found": "Antigravity CLI (agy) haikupatikana kwenye PATH. Isakinishe kwanza: https://antigravity.google/docs/cli/tutorial",
+        "execution": "Haikuweza kutekeleza sasisho la agy: {message}",
+        "signal": "sasisho la agy lilikatizwa na {signal}."
+      }
+    }
   },
   "repl": {
     "description": "REPL shirikishi ya hatua nyingi kwa kutumia LLM",
